@@ -7,20 +7,25 @@
 
       <section class="workbench" id="model" aria-label="Joint views">
         <div class="view-bar" role="group" aria-label="Choose a joint view" hidden>
-          <button type="button" data-view="assembled" aria-pressed="true">Assembled</button>
-          <button type="button" data-view="exploded" aria-pressed="false">Exploded</button>
-          <button type="button" data-view="section" aria-pressed="false">Cross-section</button>
-          <button type="button" data-view="assembly" aria-pressed="false">Assembly</button>
+          <button type="button" data-view="assembled" aria-pressed="true" aria-controls="joint-view">Assembled</button>
+          <button type="button" data-view="exploded" aria-pressed="false" aria-controls="joint-view">Exploded</button>
+          <button type="button" data-view="section" aria-pressed="false" aria-controls="joint-view">Cross-section</button>
+          <button type="button" data-view="assembly" aria-pressed="false" aria-controls="joint-view">Assembly</button>
         </div>
-        <div class="bench-grid">
+        <div class="bench-grid" id="joint-view">
           <figure class="model-figure">
             <div id="viewport" class="viewport" data-manifest="{{manifest}}">
               <img id="poster" class="view-image" src="{{poster}}" width="1000" height="650" alt="{{posterAlt}}">
               <img id="section-image" class="view-image" src="{{section}}" width="1000" height="650" alt="{{sectionAlt}}" loading="lazy" hidden>
               <p id="status" role="status" hidden>Loading interactive model…</p>
-              <button type="button" id="reset-camera" class="reset" hidden>Reset camera</button>
             </div>
-            <figcaption id="view-caption">{{caption}}</figcaption>
+            <figcaption class="model-caption">
+              <span id="view-caption">{{caption}}</span>
+              <span class="camera-controls" id="camera-controls" role="group" aria-label="Camera controls" hidden>
+                <button type="button" id="toggle-orbit" aria-controls="viewport" hidden>Rotate in 3D</button>
+                <button type="button" id="reset-camera" aria-controls="viewport">Reset camera</button>
+              </span>
+            </figcaption>
           </figure>
 
           <div class="view-sidebar">
@@ -35,8 +40,7 @@
 
             <div id="assembly-panel" hidden>
               <p class="eyebrow" id="step-count">Assembly</p>
-              <h2>Putting it together</h2>
-              <ol id="step-list" class="step-list" aria-label="Assembly steps"></ol>
+              <h2 id="step-title">Putting it together</h2>
               <p id="instruction" aria-live="polite"></p>
               <div id="scrub" hidden>
                 <div class="progress-label">
@@ -46,9 +50,10 @@
                 <input id="progress" type="range" min="0" max="100" value="100">
               </div>
               <div class="step-actions">
-                <button type="button" id="previous">Previous</button>
+                <button type="button" id="previous"><span aria-hidden="true">←</span> Previous</button>
                 <button type="button" id="next">Next step <span aria-hidden="true">→</span></button>
               </div>
+              <ol id="step-list" class="step-list" aria-label="Assembly steps"></ol>
             </div>
           </div>
         </div>
