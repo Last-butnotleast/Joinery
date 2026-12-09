@@ -1,4 +1,28 @@
-import { Box3, Matrix4, Vector3 } from 'three';
+import { Box3, Matrix4, RepeatWrapping, SRGBColorSpace, TextureLoader, Vector3 } from 'three';
+import colorUrl from './assets/wood/oak-color.webp';
+import roughnessUrl from './assets/wood/oak-roughness.webp';
+
+let oakTextures;
+
+export function loadOakTextures() {
+  oakTextures ??= (async () => {
+    const loader = new TextureLoader();
+    const maps = await Promise.allSettled([loader.loadAsync(colorUrl), loader.loadAsync(roughnessUrl)]);
+    if (maps.some(map => map.status === 'rejected')) {
+      maps.forEach(map => { if (map.status === 'fulfilled') map.value.dispose(); });
+      return null;
+    }
+
+    const [color, roughness] = maps.map(({ value }) => value);
+    color.colorSpace = SRGBColorSpace;
+    for (const texture of [color, roughness]) {
+      texture.wrapS = texture.wrapT = RepeatWrapping;
+      texture.anisotropy = 4;
+    }
+    return { color, roughness };
+  })();
+  return oakTextures;
+}
 
 const grainShader = `
 varying vec3 vTimber;
@@ -34,26 +58,72 @@ float timberGrain(vec3 p) {
 }
 `;
 
-function woodMaterial(source, timberFromLocal) {
+const oakShader = `
+uniform sampler2D oakColor;
+uniform sampler2D oakRoughness;
+uniform vec2 oakOffset;
+varying vec3 vTimberNormal;
+
+vec3 oakWeights() {
+  vec3 weights = pow(abs(normalize(vTimberNormal)), vec3(6.0));
+  return weights / (weights.x + weights.y + weights.z);
+}
+
+vec4 oakAlongGrain(sampler2D map, vec3 weights) {
+  // The scanned tile is one metre across; the grain follows its horizontal axis.
+  vec3 tile = vTimber * 0.001;
+  return weights.x * texture2D(map, tile.yz + oakOffset)
+       + weights.z * texture2D(map, tile.yx + oakOffset);
+}
+`;
+
+function woodMaterial(source, timberFromLocal, oak, oakOffset) {
   if (!source.isMeshStandardMaterial) return source;
   const material = source.clone();
   material.roughness = 0.82;
   material.metalness = 0;
+  material.customProgramCacheKey = () => oak ? 'oak-face-end-grain' : 'procedural-grain';
   material.onBeforeCompile = shader => {
     shader.uniforms.timberFromLocal = { value: timberFromLocal };
+    if (oak) {
+      shader.uniforms.oakColor = { value: oak.color };
+      shader.uniforms.oakRoughness = { value: oak.roughness };
+      shader.uniforms.oakOffset = { value: oakOffset };
+    }
     shader.vertexShader = `
 uniform mat4 timberFromLocal;
 varying vec3 vTimber;
+${oak ? 'varying vec3 vTimberNormal;' : ''}
 ${shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
-  vTimber = (timberFromLocal * vec4(position, 1.0)).xyz * 1000.0;`)}
+  vTimber = (timberFromLocal * vec4(position, 1.0)).xyz * 1000.0;
+  ${oak ? 'vTimberNormal = mat3(timberFromLocal) * normal;' : ''}`)}
 `;
-    shader.fragmentShader = grainShader + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
-  diffuseColor.rgb *= timberGrain(vTimber);`);
+    const color = oak ? `
+  vec3 timberWeights = oakWeights();
+  // Blend scanned side grain into the ring pattern on saw-cut ends.
+  vec3 wood = oakAlongGrain(oakColor, timberWeights).rgb;
+  wood += timberWeights.y * vec3(0.55, 0.43, 0.30) * timberGrain(vTimber);
+  diffuseColor.rgb = wood * mix(vec3(1.0), diffuseColor.rgb, 0.46);`
+      : 'diffuseColor.rgb *= timberGrain(vTimber);';
+    shader.fragmentShader = grainShader + (oak ? oakShader : '')
+      + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\n  ${color}`);
+    if (oak) {
+      shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+  float scannedRoughness = oakAlongGrain(oakRoughness, timberWeights).r;
+  roughnessFactor = 0.65 * (1.0 - timberWeights.y) + 0.35 * scannedRoughness + 0.85 * timberWeights.y;`);
+    }
   };
   return material;
 }
 
-export function applyWoodGrain(model, directions = {}) {
+function textureOffset(partId) {
+  // Use different crops of the scan for different pieces, fixed across poses.
+  let hash = 0;
+  for (const char of partId) hash = (Math.imul(hash, 31) + char.codePointAt(0)) >>> 0;
+  return [(hash & 0xffff) / 65536, (hash >>> 16) / 65536];
+}
+
+export function applyWoodGrain(model, directions = {}, oak = null) {
   model.updateWorldMatrix(true, true);
   for (const [partId, direction] of Object.entries(directions)) {
     const part = model.getObjectByName(partId);
@@ -65,12 +135,13 @@ export function applyWoodGrain(model, directions = {}) {
     const depth = new Vector3().crossVectors(across, along);
     const center = new Box3().setFromObject(part).getCenter(new Vector3());
     const timberFromWorld = new Matrix4().makeBasis(across, along, depth).setPosition(center).invert();
+    const oakOffset = textureOffset(partId);
 
     part.traverse(mesh => {
       if (!mesh.isMesh) return;
       // Capture the transform in the assembled pose so the grain moves with the wood.
       const timberFromLocal = timberFromWorld.clone().multiply(mesh.matrixWorld);
-      const finish = source => woodMaterial(source, timberFromLocal);
+      const finish = source => woodMaterial(source, timberFromLocal, oak, oakOffset);
       mesh.material = Array.isArray(mesh.material) ? mesh.material.map(finish) : finish(mesh.material);
     });
   }

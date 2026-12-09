@@ -26,4 +26,10 @@ With `solidcraft-cli` installed, run `npm run export:joint` from `web/` to regen
 
 The bundle includes the assembled GLB, STEP and SolidCraft CAD files, the two illustrations, and `joint.json`. Each named pose is a snapshot of offsets from the assembled model in glTF world coordinates (Y-up, metres). An omitted part has zero offset. Assembly steps reference poses and carry their own instructions. A `linear` transition on a step opts in to animation from the previous step; other transitions jump to the target pose. The exploded view is independent of the order of the assembly steps.
 
-The optional `woodGrain` directions in the manifest use the same axes. The viewer adds procedural grain and studio shadows; neither changes the GLB geometry or requires external textures.
+The optional `woodGrain` directions in the manifest use the same axes. The viewer adds [CC0 oak textures](src/assets/wood/README.md) along the grain, procedural end grain, and studio shadows. The maps are served with the site and shared across entries. They do not change the downloadable GLB or CAD files.
+
+## Deploy to GitHub Pages
+
+In the repository's **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**. The [Deploy Joinery Wiki workflow](../.github/workflows/pages.yml) tests the checked-in joint bundles and publishes only `web/dist/` on pushes to `main`. It can also be run manually from **Actions** on `main`. CI does not need SolidCraft.
+
+The production build uses relative URLs so the catalogue, nested joint pages and downloads work on project sites such as `https://last-butnotleast.github.io/Joinery/`.

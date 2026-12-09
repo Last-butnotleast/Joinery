@@ -5,13 +5,16 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createPoseApplier } from './assembly.js';
 import { addStudioLighting } from './studio.js';
-import { applyWoodGrain } from './wood.js';
+import { applyWoodGrain, loadOakTextures } from './wood.js';
 
 export async function createViewer(viewport, joint, modelUrl) {
-  const { scene: model } = await new GLTFLoader().loadAsync(modelUrl);
+  const [{ scene: model }, oak] = await Promise.all([
+    new GLTFLoader().loadAsync(modelUrl),
+    joint.woodGrain ? loadOakTextures() : null,
+  ]);
   const scene = new Scene();
   scene.add(model);
-  applyWoodGrain(model, joint.woodGrain);
+  applyWoodGrain(model, joint.woodGrain, oak);
 
   const applyPose = createPoseApplier(model, joint.poses);
   const bounds = new Box3();
