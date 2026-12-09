@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "id": "sagekama",
+  "title": "Terminating nuki with sagekama (下げ鎌／下鎌)",
+  "family": "Hooked mortise and tenon",
+  "summary": "A rail ends inside a post. Its integral downward hook drops into a blind pocket, and a wedge driven in above the rail keeps the hook seated.",
+  "tags": [
+    "Japanese timber framing",
+    "terminating rail",
+    "hooked tenon",
+    "wedge"
+  ],
+  "parts": [
+    {
+      "id": "post",
+      "label": "Post",
+      "description": "A blind pocket has a raised catch at the near end of its sloping floor and room above the rail for seating and wedging."
+    },
+    {
+      "id": "rail",
+      "label": "Terminating nuki",
+      "description": "The downward hook is cut into the underside of the rail end. Its shoulder catches on the pocket rather than on a separate key or another rail."
+    },
+    {
+      "id": "wedge",
+      "label": "Hold-down wedge",
+      "description": "The thin end goes into the same mouth as the rail. The flat upper face follows the pocket roof; the thick heel bears on the rail at the mouth."
+    }
+  ],
+  "dimensions": [
+    {
+      "label": "Square post",
+      "value": "120 mm × 120 mm"
+    },
+    {
+      "label": "Rail cross-section",
+      "value": "30 mm × 120 mm"
+    },
+    {
+      "label": "Blind insertion depth (L₁)",
+      "value": "90 mm"
+    },
+    {
+      "label": "Hook drop (e)",
+      "value": "15 mm"
+    },
+    {
+      "label": "Shoulder setback (d)",
+      "value": "15 mm"
+    },
+    {
+      "label": "Modeled headroom above seated rail",
+      "value": "16 mm"
+    }
+  ],
+  "views": {
+    "assembled": {
+      "title": "The rail stops inside the post",
+      "text": "The rail end and the catch are hidden. The blunt heel of the wedge is visible above the rail at the same opening.",
+      "caption": "There is no exit mortise on the far face."
+    },
+    "exploded": {
+      "title": "The hook is part of the rail",
+      "text": "The rail is pulled clear to expose its square shoulder and sloping underside. The wedge is lifted apart so its taper is visible.",
+      "caption": "These display offsets reveal the cuts; they do not show how to take the joint apart."
+    },
+    "section": {
+      "title": "Along the rail centerline",
+      "text": "The cut passes through the wedge, blind pocket, and hook. The square shoulder sits behind the catch, and the floor slopes downward toward the blind end. The wedge fills the gap where it enters above the rail.",
+      "caption": "The hook catches against the post; the wedge blocks the lift that would release it.",
+      "alt": "Longitudinal section showing a rail ending inside a post, its downward hook behind the pocket shoulder, and a wedge tapering inward above the rail."
+    },
+    "assembly": {
+      "caption": "The feed into the blind pocket is shown as a jump. Only the vertical seating and straight wedge drive are animated."
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "rail": [
+        0.125,
+        0,
+        0
+      ],
+      "wedge": [
+        0.062,
+        0.08,
+        0.045
+      ]
+    },
+    "offered": {
+      "rail": [
+        0.115,
+        0.0155,
+        0
+      ],
+      "wedge": [
+        0.1,
+        0,
+        0.08
+      ]
+    },
+    "above-catch": {
+      "rail": [
+        0,
+        0.0155,
+        0
+      ],
+      "wedge": [
+        0.1,
+        0,
+        0.08
+      ]
+    },
+    "hook-seated": {
+      "wedge": [
+        0.1,
+        0,
+        0.08
+      ]
+    },
+    "wedge-offered": {
+      "wedge": [
+        0.1,
+        0,
+        0
+      ]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "offer-rail",
+        "title": "Offer the hooked end from the side",
+        "instruction": "Keep the wedge clear. Present the rail to the mouth with the hook underneath, high enough to pass above the catch.",
+        "pose": "offered"
+      },
+      {
+        "id": "feed-rail",
+        "title": "Bring the hook above its pocket",
+        "instruction": "Bring the raised end in from the side until the shoulder is past the catch. The sources do not show the exact handling on the way in, so this step jumps to the position just before the drop.",
+        "pose": "above-catch"
+      },
+      {
+        "id": "seat-hook",
+        "title": "Lower the hook into the pocket",
+        "instruction": "Drop the modeled rail vertically. The sloping underside settles into the pocket and the shoulder catches behind the post's raised floor.",
+        "pose": "hook-seated",
+        "transition": "linear"
+      },
+      {
+        "id": "offer-wedge",
+        "title": "Line up the wedge above the rail",
+        "instruction": "Bring the wedge to the rail-side mouth, thin end in and flat face against the roof. Leave the seated rail in place.",
+        "pose": "wedge-offered"
+      },
+      {
+        "id": "drive-wedge",
+        "title": "Drive the wedge inward",
+        "instruction": "Drive the wedge horizontally into the space above the rail. Its thick heel takes up the gap at the mouth so the seated hook cannot lift.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  },
+  "woodGrain": {
+    "post": [
+      0,
+      1,
+      0
+    ],
+    "rail": [
+      1,
+      0,
+      0
+    ],
+    "wedge": [
+      1,
+      0,
+      0
+    ]
+  },
+  "model": "joint.glb",
+  "poster": "poster.png",
+  "section": "section.png",
+  "downloads": {
+    "step": "joint.step",
+    "solidcraft": "joint.sc"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Sakakibara farmhouse joist seat (neda–ōbiki)",
+  "family": "Notched crossing joints",
+  "summary": "A roundish chestnut joist (根太) crosses a chestnut sleeper (大引) and rests in an open notch in its top. The joist top stands 36 mm above the sleeper top.",
+  "tags": ["Japanese joinery", "Floor framing", "Illustrative model"],
+  "parts": [
+    {"id": "obiki", "label": "Sleeper (ōbiki, 大引)", "description": "Chestnut sleeper with an adzed top and a notch open across it", "grainDirection": [1, 0, 0]},
+    {"id": "neda", "label": "Joist (neda, 根太)", "description": "Roundish chestnut joist with no reciprocal notch", "grainDirection": [0, 1, 0]}
+  ],
+  "dimensions": [
+    {"label": "Sleeper stock (approx.)", "format": "{obiki_diameter} nominal round size"},
+    {"label": "Joist stock (approx.)", "format": "{neda_diameter} nominal diameter"},
+    {"label": "Top elevation difference", "format": "Joist {top_difference} above sleeper"},
+    {"label": "Notch depth (illustrative)", "format": "{seat_depth} below sleeper top"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "One joist bearing on one sleeper",
+      "text": "The joist passes across the sleeper, with its rounded underside seated in the top notch. Its top is higher than the sleeper’s flat shoulders.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "The notch is in the sleeper only",
+      "text": "The lifted and offset joist exposes the open notch below. The joist’s section continues unchanged through the crossing.",
+      "caption": "Display pose · Not an assembly path"
+    },
+    "section": {
+      "title": "The joist is higher than the sleeper",
+      "text": "The section runs along the sleeper and shows the joist end-on. Its underside bears in the open notch; its flat top lies above the sleeper top on either side.",
+      "caption": "Centre section · XZ plane at Y = 0",
+      "alt": "Section through the crossing showing the rounded joist seated in the open sleeper notch, with the joist top 36 mm higher than the sleeper top."
+    },
+    "assembly": {"caption": "Illustrative seating motion · Fastener and installation not shown"}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"neda": [45, 28, 132]},
+    "aligned": {"neda": [0, 0, 65]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Line up the crossing",
+        "instruction": "Keep the joist at right angles to the sleeper and centre its rounded underside over the top notch.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Lower the joist into bearing",
+        "instruction": "Lower the joist straight into the notch. Its top remains above the sleeper top. The study records nailing at the crossing; the fastener and its installation are not modeled.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

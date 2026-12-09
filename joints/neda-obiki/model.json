@@ -1,0 +1,52 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "obiki_diameter", "expression": "150 mm", "favorite": true, "comment": "Nominal round stock size, based on approximately 150 mm in Mifune p. 476."}},
+    {"command": "parameters.add", "params": {"name": "neda_diameter", "expression": "90 mm", "favorite": true, "comment": "Nominal round stock diameter, approximately 90 mm in Mifune p. 476."}},
+    {"command": "parameters.add", "params": {"name": "top_difference", "expression": "36 mm", "favorite": true, "comment": "Neda top above the obiki top (Mifune p. 476 and early phase in Fig. 5)."}},
+    {"command": "parameters.add", "params": {"name": "obiki_length", "expression": "380 mm", "favorite": true, "comment": "Illustrative crop along X."}},
+    {"command": "parameters.add", "params": {"name": "neda_length", "expression": "310 mm", "favorite": true, "comment": "Illustrative crop along Y; keep longer than the sleeper stock diameter."}},
+    {"command": "parameters.add", "params": {"name": "obiki_top_trim", "expression": "20 mm", "comment": "Illustrative amount removed from the circular blank to represent the adzed top."}},
+    {"command": "parameters.add", "params": {"name": "neda_top_trim", "expression": "16 mm", "comment": "Illustrative flat above the round underside; keep between zero and the stock radius."}},
+
+    {"command": "parameters.add", "params": {"name": "obiki_top", "expression": "obiki_diameter - obiki_top_trim"}},
+    {"command": "parameters.add", "params": {"name": "obiki_top_half", "expression": "sqrt(obiki_top_trim * (obiki_diameter - obiki_top_trim))"}},
+    {"command": "parameters.add", "params": {"name": "neda_radius", "expression": "neda_diameter / 2"}},
+    {"command": "parameters.add", "params": {"name": "neda_top", "expression": "obiki_top + top_difference"}},
+    {"command": "parameters.add", "params": {"name": "neda_axis_z", "expression": "neda_top - neda_radius + neda_top_trim", "comment": "Keep above the sleeper top so the seat is open to vertical placement."}},
+    {"command": "parameters.add", "params": {"name": "neda_bottom", "expression": "neda_axis_z - neda_radius", "comment": "Keep below the sleeper top and above its bottom."}},
+    {"command": "parameters.add", "params": {"name": "neda_top_half", "expression": "sqrt(neda_top_trim * (neda_diameter - neda_top_trim))"}},
+    {"command": "parameters.add", "params": {"name": "seat_depth", "expression": "obiki_top - neda_bottom"}},
+
+    {"command": "sketch.create", "params": {"plane": "YZ", "name": "Sleeper section with adzed top"}},
+    {"command": "sketch.arc.three_point", "params": {
+      "start": ["-obiki_top_half", "obiki_top"], "through": "origin", "end": ["obiki_top_half", "obiki_top"]
+    }},
+    {"command": "sketch.line", "params": {"points": ["a1.end", "a1.start"], "infer": false}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Form round sleeper with flat top", "body_name": "obiki",
+      "operation": "new", "direction": "symmetric", "distance": "obiki_length"
+    }},
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Circular envelope of joist underside (X, −Z)"}},
+    {"command": "sketch.circle.center", "params": {"center": [0, "-neda_axis_z"], "radius": "neda_radius"}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Cut open bearing across sleeper top", "operation": "cut", "targets": ["obiki"],
+      "direction": "symmetric", "distance": "obiki_diameter + 2 mm"
+    }},
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Joist section, rounded below a flat top (X, −Z)"}},
+    {"command": "sketch.arc.three_point", "params": {
+      "start": ["-neda_top_half", "-neda_top"], "through": [0, "-neda_bottom"], "end": ["neda_top_half", "-neda_top"]
+    }},
+    {"command": "sketch.line", "params": {"points": ["a1.end", "a1.start"], "infer": false}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Form the continuous joist", "body_name": "neda",
+      "operation": "new", "direction": "symmetric", "distance": "neda_length"
+    }},
+    {"command": "appearance.assign", "params": {"bodies": ["obiki"], "color": "#ae784a"}},
+    {"command": "appearance.assign", "params": {"bodies": ["neda"], "color": "#e0b685"}}
+  ]
+}

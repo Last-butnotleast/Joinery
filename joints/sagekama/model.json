@@ -1,0 +1,77 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "post_width", "expression": "120 mm", "favorite": true, "comment": "Sheet 17 L: side of the square post."}},
+    {"command": "parameters.add", "params": {"name": "post_height", "expression": "300 mm", "favorite": true, "comment": "Illustrative height of the post segment; the test fixture is not modeled."}},
+    {"command": "parameters.add", "params": {"name": "rail_projection", "expression": "190 mm", "favorite": true, "comment": "Illustrative exposed length of the rail."}},
+    {"command": "parameters.add", "params": {"name": "rail_width", "expression": "30 mm", "favorite": true, "comment": "Sheet 17 w: rail thickness along Y."}},
+    {"command": "parameters.add", "params": {"name": "rail_height", "expression": "120 mm", "favorite": true, "comment": "Sheet 17 h: rail height along Z."}},
+    {"command": "parameters.add", "params": {"name": "insertion_depth", "expression": "90 mm", "favorite": true, "comment": "Sheet 17 L1: penetration into the post. Keep it less than the post width and greater than shoulder_setback and wedge_end_gap."}},
+    {"command": "parameters.add", "params": {"name": "hook_drop", "expression": "15 mm", "favorite": true, "comment": "Sheet 17 e: vertical height of the catch, from the heel of the ramp to the tip."}},
+    {"command": "parameters.add", "params": {"name": "shoulder_setback", "expression": "15 mm", "favorite": true, "comment": "Sheet 17 d: distance from the post face to the hook shoulder."}},
+    {"command": "parameters.add", "params": {"name": "lift_allowance", "expression": "1 mm", "comment": "Illustrative extra space above the raised rail, not a fit specification."}},
+    {"command": "parameters.add", "params": {"name": "cheek_clearance", "expression": "0.5 mm", "comment": "Illustrative clearance at each pocket cheek, not a fit specification."}},
+    {"command": "parameters.add", "params": {"name": "wedge_projection", "expression": "18 mm", "favorite": true, "comment": "Illustrative length of the flat heel outside the pocket."}},
+    {"command": "parameters.add", "params": {"name": "wedge_tip", "expression": "2 mm", "comment": "Illustrative thickness at the truncated leading end."}},
+    {"command": "parameters.add", "params": {"name": "wedge_end_gap", "expression": "5 mm", "comment": "Illustrative distance from seated wedge tip to the blind wall."}},
+
+    {"command": "parameters.add", "params": {"name": "mouth_x", "expression": "post_width / 2"}},
+    {"command": "parameters.add", "params": {"name": "shoulder_x", "expression": "mouth_x - shoulder_setback"}},
+    {"command": "parameters.add", "params": {"name": "end_x", "expression": "mouth_x - insertion_depth"}},
+    {"command": "parameters.add", "params": {"name": "rail_top", "expression": "rail_height / 2"}},
+    {"command": "parameters.add", "params": {"name": "rail_bottom", "expression": "-rail_top"}},
+    {"command": "parameters.add", "params": {"name": "headroom", "expression": "hook_drop + lift_allowance"}},
+    {"command": "parameters.add", "params": {"name": "roof", "expression": "rail_top + headroom"}},
+
+    {"command": "solid.box", "params": {
+      "name": "Post blank", "body_name": "post", "operation": "new",
+      "length": "post_width", "width": "post_width", "height": "post_height", "center": [0, 0, 0]
+    }},
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Blind pocket profile (X, -Z)"}},
+    {"command": "sketch.line", "params": {"closed": true, "infer": false, "points": [
+      ["mouth_x + 1 mm", "-roof"],
+      ["end_x", "-roof"],
+      ["end_x", "-rail_bottom"],
+      ["shoulder_x", "-(rail_bottom + hook_drop)"],
+      ["shoulder_x", "-rail_bottom"],
+      ["mouth_x + 1 mm", "-rail_bottom"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Cut pocket with sloping floor and square catch", "operation": "cut", "targets": ["post"],
+      "direction": "symmetric", "distance": "rail_width + 2 * cheek_clearance"
+    }},
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Rail and integral hook profile (X, -Z)"}},
+    {"command": "sketch.line", "params": {"closed": true, "infer": false, "points": [
+      ["mouth_x + rail_projection", "-rail_top"],
+      ["end_x", "-rail_top"],
+      ["end_x", "-rail_bottom"],
+      ["shoulder_x", "-(rail_bottom + hook_drop)"],
+      ["shoulder_x", "-rail_bottom"],
+      ["mouth_x + rail_projection", "-rail_bottom"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Form terminating hooked rail", "body_name": "rail", "operation": "new",
+      "direction": "symmetric", "distance": "rail_width"
+    }},
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Wedge with flat roof face (X, -Z)"}},
+    {"command": "sketch.line", "params": {"closed": true, "infer": false, "points": [
+      ["mouth_x + wedge_projection", "-roof"],
+      ["end_x + wedge_end_gap", "-roof"],
+      ["end_x + wedge_end_gap", "-(roof - wedge_tip)"],
+      ["mouth_x", "-rail_top"],
+      ["mouth_x + wedge_projection", "-rail_top"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Form single hold-down wedge", "body_name": "wedge", "operation": "new",
+      "direction": "symmetric", "distance": "rail_width"
+    }},
+
+    {"command": "appearance.assign", "params": {"bodies": ["post"], "color": "#c38e56"}},
+    {"command": "appearance.assign", "params": {"bodies": ["rail"], "color": "#e9c78e"}},
+    {"command": "appearance.assign", "params": {"bodies": ["wedge"], "color": "#86522d"}}
+  ]
+}

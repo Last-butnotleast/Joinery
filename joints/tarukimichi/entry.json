@@ -1,0 +1,57 @@
+{
+  "title": "Tarukimichi (垂木道)",
+  "family": "Roof framing",
+  "summary": "A common rafter rests at roof pitch in an open seat cut across the crown of a purlin. This model isolates the bearing detail from a Kyoto machiya roof repair.",
+  "tags": ["Kyoto machiya", "Rafter bearing", "Illustrative model"],
+  "parts": [
+    {"id": "purlin", "label": "Purlin (moya)", "description": "Horizontal receiving timber with an open, sloping rafter way", "grainDirection": [0, 1, 0]},
+    {"id": "rafter", "label": "Common rafter (taruki)", "description": "Unnotched, pitched timber bearing in the way", "grainDirection": [0.9510565, 0, 0.309017]}
+  ],
+  "dimensions": [
+    {"label": "Illustrative local pitch", "format": "{pitch}"},
+    {"label": "Idealized purlin", "format": "{purlin_diameter} diameter × {purlin_length} long"},
+    {"label": "Illustrative rafter", "format": "{rafter_width} wide × {rafter_depth} deep × {rafter_length} long"},
+    {"label": "Illustrative way", "format": "{way_width} wide × {seat_depth} deep at the uncut crown"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "The rafter bearing on the purlin",
+      "text": "The rafter crosses the purlin at roof pitch. Its plain underside bears on the way cut into the timber below.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "The open rafter way",
+      "text": "Lifting the rafter aside exposes the sloping floor and two cheeks cut into the purlin crown.",
+      "caption": "Exploded pose · Lifted and offset to expose the cut"
+    },
+    "section": {
+      "title": "Through the rafter and its seat",
+      "text": "The cut follows the rafter centreline. Its straight underside meets the sloping floor cut below the purlin’s uncut crown.",
+      "caption": "Centre section · XZ plane at Y = 0",
+      "alt": "Section along the sloping rafter, showing its unnotched underside bearing on an inclined cut in the rounded purlin."
+    },
+    "assembly": {"caption": "Illustrative seating motion · Keep the rafter at pitch"}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"rafter": [0, 86, 128]},
+    "aligned": {"rafter": [0, 0, 88]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align over the way",
+        "instruction": "Orient the rafter to the local roof pitch before lowering it. Centre it above the opening between the purlin’s two cheeks.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Lower onto the seat",
+        "instruction": "Keep the pitch fixed and lower the rafter straight down until its underside bears on the sloping floor. No fastening is shown.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}
