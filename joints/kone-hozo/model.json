@@ -1,0 +1,124 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "post_width", "expression": "120 mm", "favorite": true, "comment": "Square post; its entry face is X = 0."}},
+    {"command": "parameters.add", "params": {"name": "post_height", "expression": "360 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "beam_length", "expression": "250 mm", "favorite": true, "comment": "Length outside the post, not including the tenon."}},
+    {"command": "parameters.add", "params": {"name": "beam_width", "expression": "120 mm", "favorite": true, "comment": "Keep the housing narrower than the post."}},
+    {"command": "parameters.add", "params": {"name": "beam_height", "expression": "180 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "housing_depth", "expression": "15 mm", "favorite": true, "comment": "Depth of the broad recess immediately behind the beam shoulder."}},
+    {"command": "parameters.add", "params": {"name": "haunch_extension", "expression": "18 mm", "favorite": true, "comment": "Additional reach of the lower haunch beyond the housing; keep the haunch blind."}},
+    {"command": "parameters.add", "params": {"name": "tenon_thickness", "expression": "36 mm", "favorite": true, "comment": "Across the grain; keep it narrower than the housing and shorter than the pin."}},
+    {"command": "parameters.add", "params": {"name": "nose_projection", "expression": "85 mm", "favorite": true, "comment": "Exposed tenon length beyond the post; must exceed the pin slot width."}},
+    {"command": "parameters.add", "params": {"name": "pin_length", "expression": "84 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "pin_height", "expression": "15 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "pin_thick_end", "expression": "19 mm"}},
+    {"command": "parameters.add", "params": {"name": "pin_thin_end", "expression": "11 mm"}},
+    {"command": "parameters.add", "params": {"name": "clearance", "expression": "0.3 mm", "comment": "Illustrative clearance at the mortise walls and blind ends, and above and below the pin."}},
+
+    {"command": "parameters.add", "params": {"name": "beam_base", "expression": "(post_height - beam_height) / 2"}},
+    {"command": "parameters.add", "params": {"name": "housing_width", "expression": "beam_width * 0.75"}},
+    {"command": "parameters.add", "params": {"name": "haunch_depth", "expression": "housing_depth + haunch_extension"}},
+    {"command": "parameters.add", "params": {"name": "upper_height", "expression": "beam_height / 2"}},
+    {"command": "parameters.add", "params": {"name": "upper_base", "expression": "beam_base + beam_height - upper_height"}},
+    {"command": "parameters.add", "params": {"name": "pin_base", "expression": "upper_base + (upper_height - pin_height) / 2"}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Post blank", "body_name": "post", "operation": "new",
+        "length": "post_width", "width": "post_width", "height": "post_height",
+        "corner": [0, "-post_width / 2", 0]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Broad shoulder housing", "operation": "cut", "targets": ["post"],
+        "length": "housing_depth + clearance + 1 mm", "width": "housing_width + 2 * clearance", "height": "beam_height + 2 * clearance",
+        "corner": [-1, "-housing_width / 2 - clearance", "beam_base - clearance"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Blind haunch recess", "operation": "cut", "targets": ["post"],
+        "length": "haunch_extension + clearance + 1 mm", "width": "tenon_thickness + 2 * clearance", "height": "beam_height + 2 * clearance",
+        "corner": ["housing_depth - 1 mm", "-tenon_thickness / 2 - clearance", "beam_base - clearance"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Upper through mortise", "operation": "cut", "targets": ["post"],
+        "length": "post_width - haunch_depth + 2 mm", "width": "tenon_thickness + 2 * clearance", "height": "upper_height + 2 * clearance",
+        "corner": ["haunch_depth - 1 mm", "-tenon_thickness / 2 - clearance", "upper_base - clearance"]
+      }
+    },
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Beam to the shoulder", "body_name": "beam", "operation": "new",
+        "length": "beam_length", "width": "beam_width", "height": "beam_height",
+        "corner": ["-beam_length", "-beam_width / 2", "beam_base"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Housed shoulder step", "operation": "join", "targets": ["beam"],
+        "length": "housing_depth + 1 mm", "width": "housing_width", "height": "beam_height",
+        "corner": [-1, "-housing_width / 2", "beam_base"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Short lower haunch", "operation": "join", "targets": ["beam"],
+        "length": "haunch_extension + 1 mm", "width": "tenon_thickness", "height": "beam_height",
+        "corner": ["housing_depth - 1 mm", "-tenon_thickness / 2", "beam_base"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Long upper tenon and nose", "operation": "join", "targets": ["beam"],
+        "length": "post_width + nose_projection - haunch_depth + 1 mm", "width": "tenon_thickness", "height": "upper_height",
+        "corner": ["haunch_depth - 1 mm", "-tenon_thickness / 2", "upper_base"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Transverse pin slot in the nose", "operation": "cut", "targets": ["beam"],
+        "length": "pin_thick_end", "width": "tenon_thickness + 2 mm", "height": "pin_height + 2 * clearance",
+        "corner": ["post_width", "-tenon_thickness / 2 - 1 mm", "pin_base - clearance"]
+      }
+    },
+
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "pin_base", "name": "Hanasen plan"}},
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          ["post_width", "-pin_length / 2"],
+          ["post_width + pin_thick_end", "-pin_length / 2"],
+          ["post_width + pin_thin_end", "pin_length / 2"],
+          ["post_width", "pin_length / 2"]
+        ],
+        "closed": true, "infer": false
+      }
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "External tapered pin", "body_name": "hanasen", "sketch": "Hanasen plan",
+        "distance": "pin_height", "operation": "new"
+      }
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["post"], "color": "#a66e40"}},
+    {"command": "appearance.assign", "params": {"bodies": ["beam"], "color": "#d9ad71"}},
+    {"command": "appearance.assign", "params": {"bodies": ["hanasen"], "color": "#7d4227"}}
+  ]
+}

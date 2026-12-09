@@ -1,0 +1,89 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "beam_width", "expression": "120 mm", "favorite": true, "comment": "Width across Y, the direction of the pins."}},
+    {"command": "parameters.add", "params": {"name": "beam_depth", "expression": "180 mm", "favorite": true, "comment": "Vertical depth H from the D1-11 drawing."}},
+    {"command": "parameters.add", "params": {"name": "scarf_length", "expression": "300 mm", "favorite": true, "comment": "Drawing length L between the nominal shoulders, not the tips of the hooked rabbets."}},
+    {"command": "parameters.add", "params": {"name": "plain_end", "expression": "120 mm", "favorite": true, "comment": "Illustrative length outside each nominal scarf shoulder."}},
+    {"command": "parameters.add", "params": {"name": "rabbet_run", "expression": "15 mm", "favorite": true, "comment": "Lengthwise leg of each side-open hooked rabbet."}},
+    {"command": "parameters.add", "params": {"name": "rabbet_width", "expression": "15 mm", "favorite": true, "comment": "Crosswise leg of each side-open hooked rabbet."}},
+    {"command": "parameters.add", "params": {"name": "table_step", "expression": "15 mm", "favorite": true, "comment": "Crosswise step e between the two opposed oblique tables at mid-length."}},
+    {"command": "parameters.add", "params": {"name": "pin_side", "expression": "15 mm", "favorite": true, "comment": "Side of each untapered square pin, the D1-11 option."}},
+    {"command": "parameters.add", "params": {"name": "pin_projection", "expression": "10 mm", "favorite": true, "comment": "Illustrative pin projection at each side of the beam."}},
+    {"command": "parameters.add", "params": {"name": "pin_clearance", "expression": "0.2 mm", "favorite": true, "comment": "Demonstration clearance per mortise wall, not installation guidance."}},
+
+    {"command": "parameters.add", "params": {"name": "half_width", "expression": "beam_width / 2"}},
+    {"command": "parameters.add", "params": {"name": "shoulder", "expression": "scarf_length / 2"}},
+    {"command": "parameters.add", "params": {"name": "rabbet_tip", "expression": "shoulder + rabbet_run"}},
+    {"command": "parameters.add", "params": {"name": "pin_station", "expression": "scarf_length / 4"}},
+    {"command": "parameters.add", "params": {"name": "pin_length", "expression": "beam_width + 2 * pin_projection"}},
+    {"command": "parameters.add", "params": {"name": "mortise_side", "expression": "pin_side + 2 * pin_clearance"}},
+    {"command": "parameters.add", "params": {"name": "cut_margin", "expression": "1 mm", "comment": "Mortise tooling extends past each outer face."}},
+
+    {"command": "sketch.create", "params": {"name": "Plan of the hooked scarf", "plane": "XY"}},
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          ["-shoulder - plain_end", "-half_width"],
+          ["shoulder", "-half_width"],
+          ["shoulder", "-rabbet_width"],
+          ["rabbet_tip", "-rabbet_width"],
+          ["rabbet_tip", 0],
+          [0, "table_step / 2"],
+          [0, "-table_step / 2"],
+          ["-rabbet_tip", 0],
+          ["-rabbet_tip", "rabbet_width"],
+          ["-shoulder", "rabbet_width"],
+          ["-shoulder", "half_width"],
+          ["-shoulder - plain_end", "half_width"]
+        ],
+        "closed": true, "infer": false
+      }
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Oblique tables and open hooked rabbets", "sketch": "Plan of the hooked scarf",
+        "operation": "new", "direction": "symmetric", "distance": "beam_depth", "body_name": "left-timber"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Mortise at the left quarter point", "operation": "cut", "targets": ["left-timber"],
+        "center": ["-pin_station", 0, 0],
+        "length": "mortise_side", "width": "beam_width + 2 * cut_margin", "height": "mortise_side"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Mortise at the right quarter point", "operation": "cut", "targets": ["left-timber"],
+        "center": ["pin_station", 0, 0],
+        "length": "mortise_side", "width": "beam_width + 2 * cut_margin", "height": "mortise_side"
+      }
+    },
+    {
+      "command": "solid.pattern.circular",
+      "params": {"bodies": ["left-timber"], "count": 2, "axis": "Z", "body_name_template": "right-timber"}
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Left daisen", "operation": "new", "body_name": "left-pin",
+        "center": ["-pin_station", 0, 0], "length": "pin_side", "width": "pin_length", "height": "pin_side"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Right daisen", "operation": "new", "body_name": "right-pin",
+        "center": ["pin_station", 0, 0], "length": "pin_side", "width": "pin_length", "height": "pin_side"
+      }
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["left-timber"], "color": "#c38f5b"}},
+    {"command": "appearance.assign", "params": {"bodies": ["right-timber"], "color": "#ebc68e"}},
+    {"command": "appearance.assign", "params": {"bodies": ["left-pin", "right-pin"], "color": "#6f432a"}}
+  ]
+}

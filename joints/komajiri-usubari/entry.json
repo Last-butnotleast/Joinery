@@ -1,0 +1,66 @@
+{
+  "title": "Komajiri–usubari (駒尻・ウスバリ)",
+  "family": "Roof framing",
+  "summary": "The pencil-like foot of one inclined principal rafter rests in a hollow near the end of a thin tie in Shirakawa-gō and Gokayama gasshō houses.",
+  "tags": ["Japanese joinery", "Roof framing", "Illustrative model"],
+  "parts": [
+    {"id": "usubari", "label": "Tie (usubari ウスバリ)", "description": "Cropped tie end with a blind, bowl-shaped socket", "grainDirection": [1, 0, 0]},
+    {"id": "sasu", "label": "Principal rafter (sasu 叉首)", "description": "Cropped inclined timber with a faceted foot (komajiri 駒尻)", "grainDirection": [0.5735764364, 0, 0.8191520443]}
+  ],
+  "dimensions": [
+    {"label": "Rafter pitch", "format": "{roof_pitch} from horizontal"},
+    {"label": "Tie thickness", "format": "{tie_thickness}"},
+    {"label": "Socket depth", "format": "{socket_depth} vertically from the tie top"},
+    {"label": "Rafter section", "format": "{rafter_width} wide × {rafter_depth} deep"},
+    {"label": "Foot taper", "format": "{taper_length} measured along the rafter axis"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "One rafter foot in its tie",
+      "text": "The tip is hidden below the top of the tie. Only one junction is shown; the two timbers stop well short of the rest of the roof frame.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "The point and the hollow",
+      "text": "The rafter is lifted and shifted sideways so you can see both the tapered foot and the socket. This is a display pose, not an assembly step.",
+      "caption": "Exploded pose · Point and socket exposed"
+    },
+    "section": {
+      "title": "Through the point and the socket",
+      "text": "Follow the two sloping edges of the taper to the point. In this model it reaches the floor of a rounded, blind dish; wood remains below it.",
+      "caption": "Centre section · XZ plane at Y = 0 · Hidden profiles are illustrative",
+      "alt": "Section along the sloping rafter showing the pointed foot at the bottom of a rounded hollow in the horizontal tie."
+    },
+    "assembly": {"caption": "Isolated seating at fixed pitch · Not the raising of a roof frame"}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"sasu": [0, -180, 105]},
+    "aligned": {"sasu": [51.62187927, 0, 73.72368399]},
+    "entered": {"sasu": [13.76583447, 0, 19.65964906]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Hold at the final pitch",
+        "instruction": "Keep the tie still and hold the rafter above it, already at its roof pitch. Align the point so it can travel down the slope into the socket.",
+        "pose": "aligned"
+      },
+      {
+        "id": "enter",
+        "title": "Guide the point into the socket",
+        "instruction": "Move the rafter down along its length without turning it. The point enters the hollow before reaching the bottom.",
+        "pose": "entered",
+        "transition": "linear"
+      },
+      {
+        "id": "seat",
+        "title": "Seat the point",
+        "instruction": "Continue along the same line until the point reaches the bottom of the modeled socket. Switch to the section to see where it ends.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

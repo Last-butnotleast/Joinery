@@ -1,0 +1,57 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "pitch", "expression": "16 deg", "favorite": true, "comment": "Illustrative rise above horizontal in +X. Keep the beam envelopes outside the step at both tables."}},
+    {"command": "parameters.add", "params": {"name": "beam_width", "expression": "150 mm", "favorite": true, "comment": "Shared width along Y."}},
+    {"command": "parameters.add", "params": {"name": "beam_depth", "expression": "160 mm", "favorite": true, "comment": "Vertical depth of the squared beams, not measured normal to pitch. Keep greater than step_rise."}},
+    {"command": "parameters.add", "params": {"name": "beam_span", "expression": "800 mm", "favorite": true, "comment": "Total horizontal span of these short beam segments. Keep each end beyond the outer shoulder."}},
+    {"command": "parameters.add", "params": {"name": "seat_span", "expression": "300 mm", "favorite": true, "comment": "Horizontal distance from the outer end of the lower table to the outer end of the higher table."}},
+    {"command": "parameters.add", "params": {"name": "step_rise", "expression": "36 mm", "favorite": true, "comment": "Vertical difference between the two level tables. Between them the step leans uphill as it rises."}},
+    {"command": "parameters.add", "params": {"name": "shoulder_lean", "expression": "15 deg", "favorite": true, "comment": "Illustrative angle off plumb. The two outer shoulders lean downhill as they rise. Keep positive with the step between the ends of the tables."}},
+
+    {"command": "parameters.add", "params": {"name": "grade", "expression": "tan(pitch)"}},
+    {"command": "parameters.add", "params": {"name": "end_x", "expression": "beam_span / 2"}},
+    {"command": "parameters.add", "params": {"name": "end_rise", "expression": "end_x * grade"}},
+    {"command": "parameters.add", "params": {"name": "half_depth", "expression": "beam_depth / 2"}},
+    {"command": "parameters.add", "params": {"name": "table_end_x", "expression": "seat_span / 2"}},
+    {"command": "parameters.add", "params": {"name": "table_z", "expression": "step_rise / 2"}},
+    {"command": "parameters.add", "params": {"name": "step_half_run", "expression": "table_z * tan(shoulder_lean)"}},
+    {"command": "parameters.add", "params": {"name": "outer_x", "expression": "(table_end_x + (half_depth + table_z) * tan(shoulder_lean)) / (1 + grade * tan(shoulder_lean))", "comment": "Intersection of the right-hand shoulder with the rising underside. The opposite point on the top edge is its reflection through the section centre."}},
+    {"command": "parameters.add", "params": {"name": "outer_z", "expression": "half_depth - outer_x * grade", "comment": "Height of the top edge at -outer_x. Both outlines use the same six scarf vertices."}},
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Downhill beam with bearing tables (X, −Z)"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "points": [
+        ["-end_x", "half_depth + end_rise"],
+        ["-end_x", "end_rise - half_depth"],
+        ["-outer_x", "-outer_z"],
+        ["-table_end_x", "table_z"],
+        ["-step_half_run", "table_z"],
+        ["step_half_run", "-table_z"],
+        ["table_end_x", "-table_z"],
+        ["outer_x", "outer_z"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"name": "Extrude downhill beam", "body_name": "downhill-beam", "operation": "new", "direction": "symmetric", "distance": "beam_width"}},
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Uphill beam with matching scarf (X, −Z)"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "points": [
+        ["-outer_x", "-outer_z"],
+        ["-table_end_x", "table_z"],
+        ["-step_half_run", "table_z"],
+        ["step_half_run", "-table_z"],
+        ["table_end_x", "-table_z"],
+        ["outer_x", "outer_z"],
+        ["end_x", "half_depth - end_rise"],
+        ["end_x", "-half_depth - end_rise"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"name": "Extrude uphill beam", "body_name": "uphill-beam", "operation": "new", "direction": "symmetric", "distance": "beam_width"}},
+    {"command": "appearance.assign", "params": {"bodies": ["downhill-beam"], "color": "#bc8c5a"}},
+    {"command": "appearance.assign", "params": {"bodies": ["uphill-beam"], "color": "#e6bb86"}}
+  ]
+}

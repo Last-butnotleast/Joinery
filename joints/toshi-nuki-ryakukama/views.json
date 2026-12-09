@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "XZ", "at": 0, "flip": true, "save": "Longitudinal section through both hooks and wedges"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "post_width", "expression": "120 mm", "favorite": true, "comment": "H1 L: square post; X follows the rail."}},
+    {"command": "parameters.add", "params": {"name": "post_height", "expression": "320 mm", "favorite": true, "comment": "Illustrative height of the post segment."}},
+    {"command": "parameters.add", "params": {"name": "rail_projection", "expression": "190 mm", "favorite": true, "comment": "Illustrative length outside each post face."}},
+    {"command": "parameters.add", "params": {"name": "rail_width", "expression": "30 mm", "favorite": true, "comment": "H1 D: rail width across Y."}},
+    {"command": "parameters.add", "params": {"name": "rail_height", "expression": "120 mm", "favorite": true, "comment": "H1 h: rail depth along Z."}},
+    {"command": "parameters.add", "params": {"name": "nose_height", "expression": "30 mm", "favorite": true, "comment": "Thickness of the end of each hook in the test description."}},
+    {"command": "parameters.add", "params": {"name": "jaw_rise", "expression": "15 mm", "favorite": true, "comment": "H1 e: vertical height of the rising jaw."}},
+    {"command": "parameters.add", "params": {"name": "jaw_angle", "expression": "45 deg", "favorite": true, "comment": "The reported hook angle, applied to the rising jaw."}},
+    {"command": "parameters.add", "params": {"name": "engagement_length", "expression": "30 mm", "favorite": true, "comment": "H1 L1: from the jaw heel to where the next scarf returns to the heel height."}},
+    {"command": "parameters.add", "params": {"name": "wedge_space", "expression": "15 mm", "favorite": true, "comment": "H1 headroom for engagement and the opposed wedge pair."}},
+    {"command": "parameters.add", "params": {"name": "wedge_projection", "expression": "22 mm", "favorite": true, "comment": "Illustrative wedge head projection outside the mortise."}},
+    {"command": "parameters.add", "params": {"name": "wedge_tip", "expression": "3 mm", "favorite": true, "comment": "Illustrative tip thickness at the far mouth of the mortise."}},
+    {"command": "parameters.add", "params": {"name": "cheek_clearance", "expression": "0.4 mm", "comment": "Illustrative clearance at each side of the mortise, not a fit specification."}},
+
+    {"command": "parameters.add", "params": {"name": "post_half", "expression": "post_width / 2"}},
+    {"command": "parameters.add", "params": {"name": "rail_half_height", "expression": "rail_height / 2"}},
+    {"command": "parameters.add", "params": {"name": "nose_z", "expression": "rail_half_height - nose_height", "comment": "Z at the upper nose; the lower nose is its half-turn counterpart."}},
+    {"command": "parameters.add", "params": {"name": "jaw_run", "expression": "jaw_rise / tan(jaw_angle)"}},
+    {"command": "parameters.add", "params": {"name": "scarf_slope", "expression": "jaw_rise / (engagement_length - jaw_run)", "unit": "", "comment": "The descending scarf returns to the heel height at L1. Keep L1 greater than the jaw run."}},
+    {"command": "parameters.add", "params": {"name": "splice_length", "expression": "jaw_run + (2 * nose_z + jaw_rise) / scarf_slope", "comment": "Illustrative L2 from a symmetric straight-sided profile; keep it shorter than the post."}},
+    {"command": "parameters.add", "params": {"name": "mortise_width", "expression": "rail_width + 2 * cheek_clearance"}},
+    {"command": "parameters.add", "params": {"name": "mortise_height", "expression": "rail_height + wedge_space"}},
+    {"command": "parameters.add", "params": {"name": "wedge_slope", "expression": "(wedge_space - 2 * wedge_tip) / post_width", "unit": ""}},
+    {"command": "parameters.add", "params": {"name": "wedge_head", "expression": "wedge_tip + wedge_slope * (post_width + wedge_projection)"}},
+
+    {"command": "solid.box", "params": {
+      "name": "Post blank", "body_name": "post", "operation": "new",
+      "length": "post_width", "width": "post_width", "height": "post_height", "center": [0, 0, 0]
+    }},
+    {"command": "solid.box", "params": {
+      "name": "Cut straight through mortise", "operation": "cut", "targets": ["post"],
+      "length": "post_width + 2 mm", "width": "mortise_width", "height": "mortise_height",
+      "corner": ["-post_half - 1 mm", "-mortise_width / 2", "-rail_half_height"]
+    }},
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Lower hook: longitudinal profile (X, -Z)"}},
+    {"command": "sketch.line", "params": {"closed": true, "infer": false, "points": [
+      ["-post_half - rail_projection", "-rail_half_height"],
+      ["-splice_length / 2", "-rail_half_height"],
+      ["-splice_length / 2", "-nose_z"],
+      ["-jaw_run / 2", "jaw_rise / 2"],
+      ["jaw_run / 2", "-jaw_rise / 2"],
+      ["splice_length / 2", "nose_z"],
+      ["splice_length / 2", "rail_half_height"],
+      ["-post_half - rail_projection", "rail_half_height"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Form lower-nosed rail", "body_name": "rail_left", "operation": "new",
+      "direction": "symmetric", "distance": "rail_width"
+    }},
+    {"command": "solid.pattern.circular", "params": {
+      "name": "Turn rail end over for the upper hook", "bodies": ["rail_left"], "body_name": "rail_right",
+      "count": 2, "angle": "180 deg", "axis": "Y"
+    }},
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Lower wedge: longitudinal taper (X, -Z)"}},
+    {"command": "sketch.line", "params": {"closed": true, "infer": false, "points": [
+      ["-post_half - wedge_projection", "-rail_half_height"],
+      ["post_half", "-rail_half_height"],
+      ["post_half", "-(rail_half_height + wedge_tip)"],
+      ["-post_half - wedge_projection", "-(rail_half_height + wedge_head)"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Form lower wedge", "body_name": "wedge_left", "operation": "new",
+      "direction": "symmetric", "distance": "rail_width"
+    }},
+    {"command": "solid.pattern.circular", "params": {
+      "name": "Turn wedge over for opposite insertion", "bodies": ["wedge_left"], "body_name": "wedge_right",
+      "count": 2, "angle": "180 deg",
+      "axis": {"origin": [0, 0, "rail_half_height + wedge_space / 2"], "dir": [0, 1, 0]}
+    }},
+
+    {"command": "appearance.assign", "params": {"bodies": ["post"], "color": "#c38e56"}},
+    {"command": "appearance.assign", "params": {"bodies": ["rail_left"], "color": "#e9c78e"}},
+    {"command": "appearance.assign", "params": {"bodies": ["rail_right"], "color": "#a65e36"}},
+    {"command": "appearance.assign", "params": {"bodies": ["wedge_left"], "color": "#86522d"}},
+    {"command": "appearance.assign", "params": {"bodies": ["wedge_right"], "color": "#dbaa68"}}
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "title": "Orioki eave joint with jūhozo",
+  "family": "Mortise and tenon",
+  "summary": "A single stepped tenon at the post head passes through a transverse beam and enters the longitudinal plate above it.",
+  "tags": ["Japanese", "roof framing", "stepped tenon"],
+  "parts": [
+    {
+      "id": "post",
+      "label": "Post",
+      "description": "A broad rectangular tenon rises from the shoulder and narrows on two opposite sides to form the tip.",
+      "grainDirection": [0, 0, 1]
+    },
+    {
+      "id": "beam",
+      "label": "Transverse beam",
+      "description": "The through mortise takes the broad stage. The beam bears on the post shoulder, with the narrow tip projecting above it.",
+      "grainDirection": [1, 0, 0]
+    },
+    {
+      "id": "plate",
+      "label": "Longitudinal plate",
+      "description": "Runs at right angles above the beam. A blind mortise in its underside receives the narrow tip.",
+      "grainDirection": [0, 1, 0]
+    }
+  ],
+  "dimensions": [
+    {"label": "Square post side × height to shoulder", "format": "{post_side} × {post_height}"},
+    {"label": "Beam length × width × height", "format": "{beam_length} × {beam_width} × {beam_height}"},
+    {"label": "Plate length × width × height", "format": "{plate_length} × {plate_width} × {plate_height}"},
+    {"label": "Broad stage width × thickness × height", "format": "{tenon_width} × {tenon_thickness} × {beam_height}"},
+    {"label": "Narrow tip width × thickness × projection", "format": "{tip_width} × {tenon_thickness} × {tip_height}"},
+    {"label": "Blind mortise depth", "format": "{socket_depth}"},
+    {"label": "Clearance per mortise wall / above tip", "format": "{side_clearance} / {end_clearance}"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "Plate over beam",
+      "text": "The transverse beam bears directly on the post. The longitudinal plate crosses above it; the same tenon registers both timbers.",
+      "caption": "One local eave node, with the timbers cropped and the beam–plate bearing faces simplified to a flat seat."
+    },
+    "exploded": {
+      "title": "One tenon, two receivers",
+      "text": "The offset beam exposes its wide through mortise. Orbit underneath the plate for the narrow socket, then compare both openings with the two stages of the post tenon.",
+      "caption": "The parts are offset for inspection, not along their insertion paths."
+    },
+    "section": {
+      "title": "Through both tenon stages",
+      "text": "Read the section from bottom to top: the beam sits on the post shoulder, the broad stage fills the depth of the beam, and the narrow tip continues into the plate without breaking through its top.",
+      "caption": "Vertical cut along the transverse beam through the centre of the post head.",
+      "alt": "Vertical cutaway showing the broad post tenon in the beam and its narrow tip in the blind mortise of the plate above."
+    },
+    "assembly": {
+      "caption": "For this isolated node, lower the beam over the post head first, then lower the plate over the exposed tip."
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "beam": [-110, -150, 55],
+      "plate": [129, 110, 120]
+    },
+    "aligned": {
+      "beam": [0, 0, 185],
+      "plate": [0, 0, 218]
+    },
+    "beam-seated": {
+      "plate": [0, 0, 218]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align both mortises above the post",
+        "instruction": "Keep the beam clear of the post head. Set the plate at right angles to the beam, with its blind mortise facing down and aligned with the narrow tip.",
+        "pose": "aligned"
+      },
+      {
+        "id": "lower-beam",
+        "title": "Seat the transverse beam",
+        "instruction": "Lower the beam straight down. Its through mortise passes over the narrow tip and then the broad stage. Stop at the post shoulder, with the tip still projecting.",
+        "pose": "beam-seated",
+        "transition": "linear"
+      },
+      {
+        "id": "lower-plate",
+        "title": "Lower the plate onto the beam",
+        "instruction": "Lower the plate straight down onto the exposed tip until the underside bears on the beam. The mortise is deeper than the tip, so it does not stop the plate short.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

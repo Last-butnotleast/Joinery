@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "ariotoshi",
+  "title": "Ariotoshi",
+  "family": "Dovetail joints",
+  "summary": "A housed, drop-in dovetail connects two sills at a right angle. The flared tenon enters an open-top socket, leaving solid wood below it.",
+  "tags": [
+    "Japanese joinery",
+    "Sill framing",
+    "Right angle",
+    "Illustrative model"
+  ],
+  "parts": [
+    {
+      "id": "receiving-sill",
+      "label": "Receiving sill",
+      "description": "Carries the shallow side housing and the stopped dovetail socket"
+    },
+    {
+      "id": "branch-sill",
+      "label": "Branch sill",
+      "description": "Carries the upper dovetail tenon and the square end below it"
+    }
+  ],
+  "dimensions": [
+    {
+      "label": "Receiving sill stock",
+      "value": "360 mm × 120 mm × 120 mm"
+    },
+    {
+      "label": "Branch sill stock",
+      "value": "220 mm to the shoulders × 120 mm × 120 mm"
+    },
+    {
+      "label": "Housing",
+      "value": "10 mm into the side face, full height"
+    },
+    {
+      "label": "Dovetail",
+      "value": "36 mm long × 60 mm high; 40 mm at the neck, 60 mm at the head"
+    }
+  ],
+  "views": {
+    "assembled": {
+      "title": "A housed T-junction",
+      "text": "The sills meet at right angles with their top faces flush. The dovetail is visible at the top and stops partway down the receiver.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "Dovetail above, square end below",
+      "text": "Look for the flat floor of the socket and the shallow rectangular housing in front of it. The dovetail projects from the upper half of the branch sill.",
+      "caption": "Display explosion · Branch sill lifted and pulled aside"
+    },
+    "section": {
+      "title": "The flare behind the neck",
+      "text": "A horizontal cut through the dovetail shows the wide head inside the receiver and the shallow housing in front of the narrow neck.",
+      "caption": "Horizontal section · Midway through the dovetail",
+      "alt": "Hatched horizontal section showing the flared dovetail in its matching socket behind the rectangular housing."
+    },
+    "assembly": {
+      "caption": "Assembly sequence · The receiving sill stays fixed"
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "branch-sill": [
+        -0.055,
+        0.155,
+        0.065
+      ]
+    },
+    "aligned": {
+      "branch-sill": [
+        0,
+        0.135,
+        0
+      ]
+    },
+    "engaged": {
+      "branch-sill": [
+        0,
+        0.04,
+        0
+      ]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align above the sill",
+        "instruction": "Keep the branch sill level and perpendicular to the receiving sill. Line up its square end with the housing and its flared tail with the open top of the socket.",
+        "pose": "aligned"
+      },
+      {
+        "id": "engage",
+        "title": "Lower the dovetail into the socket",
+        "instruction": "Lower the branch straight down. The square end enters the shallow housing before the dovetail reaches its socket. Do not push in from the side: the head is wider than the neck.",
+        "pose": "engaged",
+        "transition": "linear"
+      },
+      {
+        "id": "seat",
+        "title": "Seat the branch flush",
+        "instruction": "Continue straight down until the dovetail reaches the socket floor and the top faces are flush.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  },
+  "woodGrain": {
+    "receiving-sill": [
+      1,
+      0,
+      0
+    ],
+    "branch-sill": [
+      0,
+      0,
+      -1
+    ]
+  },
+  "model": "joint.glb",
+  "poster": "poster.png",
+  "section": "section.png",
+  "downloads": {
+    "step": "joint.step",
+    "solidcraft": "joint.sc"
+  }
+}

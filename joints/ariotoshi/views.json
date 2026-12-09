@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "XY", "at": 0, "save": "Dovetail plan section"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

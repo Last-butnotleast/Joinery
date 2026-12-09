@@ -1,0 +1,83 @@
+{
+  "title": "Plain wedged tōshi-nuki (通し貫)",
+  "family": "Mortise and tenon",
+  "summary": "An unbroken horizontal rail passes through a post, with one shallow wedge in the same mortise above it.",
+  "tags": ["Japanese timber framing", "through rail", "wedged"],
+  "parts": [
+    {
+      "id": "post",
+      "label": "Post",
+      "description": "A rectangular through mortise opens on opposite faces, with room for the wedge above the rail.",
+      "grainDirection": [0, 0, 1]
+    },
+    {
+      "id": "rail",
+      "label": "Through rail (nuki)",
+      "description": "One rectangular member crosses the post without a shoulder or notch at the joint.",
+      "grainDirection": [1, 0, 0]
+    },
+    {
+      "id": "wedge",
+      "label": "Wedge (kusabi)",
+      "description": "A single shallow wedge follows the rail in the same mortise and projects at both mouths.",
+      "grainDirection": [1, 0, 0]
+    }
+  ],
+  "dimensions": [
+    {"label": "Square post", "format": "{post_width} × {post_width}"},
+    {"label": "Rail cross-section", "format": "{rail_width} × {rail_height}"},
+    {"label": "Wedge length", "format": "{wedge_length}"},
+    {"label": "Wedge thickness, thick to thin", "format": "{wedge_thick_end} → {wedge_thin_end}"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "A continuous rail through the post",
+      "text": "The rail keeps the same section on both sides. The ends of one wedge project just above it.",
+      "caption": "Rail and wedge share a single through mortise."
+    },
+    "exploded": {
+      "title": "One post, one rail, one wedge",
+      "text": "The rail is drawn forward to uncover the mortise. The wedge is lifted apart so its shallow taper can be seen.",
+      "caption": "These offsets separate the parts for display; they are not the insertion paths."
+    },
+    "section": {
+      "title": "Longitudinal section through the mortise",
+      "text": "The cut passes down the middle of the rail and wedge. It shows the wedge above the unnotched rail and projecting beyond both faces of the post.",
+      "caption": "Both pieces run through the same opening, and the wedge thickens toward the side it was fed from.",
+      "alt": "Cutaway along the rail showing its constant rectangular section through the post and the shallow wedge spanning the mortise above it."
+    },
+    "assembly": {
+      "caption": "Slide the rail straight through the post, then feed the wedge in thin end first from the opposite side."
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"rail": [105, -110, 0], "wedge": [0, 0, 155]},
+    "rail-aligned": {"rail": [290, 0, 0], "wedge": [-200, 0, 0]},
+    "rail-through": {"wedge": [-200, 0, 0]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Line up the rail",
+        "instruction": "Line up the rectangular rail with the lower part of the mortise. Keep the wedge outside the opening on the far side.",
+        "pose": "rail-aligned"
+      },
+      {
+        "id": "rail",
+        "title": "Pass the rail through",
+        "instruction": "Slide the rail straight through the post until it projects on both sides. Leave the space above it clear.",
+        "pose": "rail-through",
+        "transition": "linear"
+      },
+      {
+        "id": "wedge",
+        "title": "Feed in the wedge",
+        "instruction": "Slide the wedge into the space above the rail, thin end first, until the tip emerges from the other mouth of the mortise.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

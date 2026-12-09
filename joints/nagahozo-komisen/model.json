@@ -1,0 +1,72 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "stock_size", "expression": "120 mm", "favorite": true, "comment": "Side of the square post and sill sections."}},
+    {"command": "parameters.add", "params": {"name": "sill_length", "expression": "500 mm", "favorite": true, "comment": "Displayed length of the sill along X."}},
+    {"command": "parameters.add", "params": {"name": "post_above_sill", "expression": "260 mm", "favorite": true, "comment": "Displayed post height above its bearing shoulder."}},
+    {"command": "parameters.add", "params": {"name": "tenon_width", "expression": "90 mm", "favorite": true, "comment": "Tenon span along X; keep smaller than the post stock for a shoulder."}},
+    {"command": "parameters.add", "params": {"name": "tenon_thickness", "expression": "30 mm", "favorite": true, "comment": "Tenon span across the sill along Y; with clearance, keep inside both sill cheeks."}},
+    {"command": "parameters.add", "params": {"name": "tip_setback", "expression": "3 mm", "favorite": true, "comment": "Tenon tip stops this far above the underside of the open mortise."}},
+    {"command": "parameters.add", "params": {"name": "peg_size", "expression": "18 mm", "favorite": true, "comment": "Side of the square peg; with clearance, keep the slot within the tenon."}},
+    {"command": "parameters.add", "params": {"name": "peg_drop", "expression": "60 mm", "favorite": true, "comment": "Depth from the sill top to the peg axis; keep the entire slot between the shoulder and tenon tip."}},
+    {"command": "parameters.add", "params": {"name": "side_clearance", "expression": "0.5 mm", "favorite": true, "comment": "Illustrative gap per side of the mortise and peg slot, not a fitting tolerance."}},
+
+    {"command": "parameters.add", "params": {"name": "tenon_projection", "expression": "stock_size - tip_setback"}},
+    {"command": "parameters.add", "params": {"name": "mortise_width", "expression": "tenon_width + 2 * side_clearance"}},
+    {"command": "parameters.add", "params": {"name": "mortise_thickness", "expression": "tenon_thickness + 2 * side_clearance"}},
+    {"command": "parameters.add", "params": {"name": "peg_z", "expression": "stock_size - peg_drop"}},
+    {"command": "parameters.add", "params": {"name": "peg_slot_size", "expression": "peg_size + 2 * side_clearance"}},
+    {"command": "parameters.add", "params": {"name": "eps", "expression": "0.1 mm", "comment": "Boolean overrun at open cuts and overlap at the joined tenon root."}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Sill blank", "body_name": "sill",
+        "length": "sill_length", "width": "stock_size", "height": "stock_size",
+        "corner": ["-sill_length / 2", "-stock_size / 2", 0]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Cut through mortise", "operation": "cut", "targets": ["sill"],
+        "length": "mortise_width", "width": "mortise_thickness", "height": "stock_size + 2 * eps",
+        "corner": ["-mortise_width / 2", "-mortise_thickness / 2", "-eps"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Post above shoulder", "body_name": "post",
+        "length": "stock_size", "width": "stock_size", "height": "post_above_sill",
+        "corner": ["-stock_size / 2", "-stock_size / 2", "stock_size"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Join long rectangular tenon", "operation": "join", "targets": ["post"],
+        "length": "tenon_width", "width": "tenon_thickness", "height": "tenon_projection + eps",
+        "corner": ["-tenon_width / 2", "-tenon_thickness / 2", "tip_setback"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Cut square peg slot through both cheeks and tenon", "operation": "cut", "targets": ["sill", "post"],
+        "length": "peg_slot_size", "width": "stock_size + 2 * eps", "height": "peg_slot_size",
+        "corner": ["-peg_slot_size / 2", "-stock_size / 2 - eps", "peg_z - peg_slot_size / 2"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Square komisen", "body_name": "peg",
+        "length": "peg_size", "width": "stock_size", "height": "peg_size",
+        "corner": ["-peg_size / 2", "-stock_size / 2", "peg_z - peg_size / 2"]
+      }
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["sill"], "color": "#b88452"}},
+    {"command": "appearance.assign", "params": {"bodies": ["post"], "color": "#e6bc89"}},
+    {"command": "appearance.assign", "params": {"bodies": ["peg"], "color": "#8d5434"}}
+  ]
+}

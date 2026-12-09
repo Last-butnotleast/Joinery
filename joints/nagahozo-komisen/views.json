@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "YZ", "at": 0, "save": "Centre section along the komisen"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

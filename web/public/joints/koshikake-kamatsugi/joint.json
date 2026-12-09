@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "koshikake-kamatsugi",
+  "title": "Koshikake kamatsugi",
+  "family": "Half-lap splice",
+  "summary": "A gooseneck-shaped tenon drops into an open mortise and rests on a half-depth seat, joining two timbers end to end.",
+  "tags": [
+    "Japanese",
+    "beam splice",
+    "gooseneck",
+    "half-lap"
+  ],
+  "parts": [
+    {
+      "id": "megi",
+      "label": "Megi (mortise timber)",
+      "description": "An open-topped mortise follows the neck and head of the tenon. The wood left below it forms the lap seat."
+    },
+    {
+      "id": "ogi",
+      "label": "Ogi (tenon timber)",
+      "description": "The upper half of the timber projects as a narrow neck and a broader, blunt-tipped head."
+    }
+  ],
+  "dimensions": [
+    {
+      "label": "Timber section (width × height)",
+      "value": "120 mm × 120 mm"
+    },
+    {
+      "label": "Splice length",
+      "value": "150 mm"
+    },
+    {
+      "label": "Lap depth",
+      "value": "60 mm"
+    },
+    {
+      "label": "Neck width",
+      "value": "30 mm"
+    },
+    {
+      "label": "Head width (shoulders to tip)",
+      "value": "45 mm → 35 mm"
+    }
+  ],
+  "views": {
+    "assembled": {
+      "title": "A straight, seated splice",
+      "text": "The gooseneck outline is visible on the top face, while the seat remains below the tenon.",
+      "caption": "The shoulders of the broad head hook behind the sides of the mortise mouth."
+    },
+    "exploded": {
+      "title": "Gooseneck tenon and open mortise",
+      "text": "Compare the narrow neck and broad head of the ogi with the matching recess in the megi.",
+      "caption": "The parts are offset for visibility, not positioned for insertion."
+    },
+    "section": {
+      "title": "Lengthwise section through a head shoulder",
+      "text": "The cut passes beside the narrow neck and through the wide head. The megi is left intact below the mortise, making a horizontal seat for the tenon.",
+      "caption": "The head reaches across the cut plane; the neck continues behind it.",
+      "alt": "Off-centre lengthwise section showing the gooseneck head above the half-depth seat."
+    },
+    "assembly": {
+      "caption": "Align the timbers end to end with the tenon above the mortise, then lower it straight onto the seat."
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "ogi": [
+        -0.165,
+        0.055,
+        0.05
+      ]
+    },
+    "above-seat": {
+      "ogi": [
+        0,
+        0.085,
+        0
+      ]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align the head over the mortise",
+        "instruction": "Keep the megi stationary, with its mortise facing up. Hold the ogi top face up, with the neck and head directly over their matching recesses.",
+        "pose": "above-seat"
+      },
+      {
+        "id": "seat",
+        "title": "Lower the tenon onto the seat",
+        "instruction": "Lower the ogi vertically without sliding it along the beam. The wider head enters from above; the underside of the tenon comes to rest on the lap seat.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  },
+  "woodGrain": {
+    "megi": [
+      1,
+      0,
+      0
+    ],
+    "ogi": [
+      1,
+      0,
+      0
+    ]
+  },
+  "model": "joint.glb",
+  "poster": "poster.png",
+  "section": "section.png",
+  "downloads": {
+    "step": "joint.step",
+    "solidcraft": "joint.sc"
+  }
+}

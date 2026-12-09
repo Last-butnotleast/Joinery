@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "id": "okkake-daisen-tsugi",
+  "title": "Okkake daisen-tsugi",
+  "family": "Scarf splice",
+  "summary": "Opposed oblique tables and hooked rabbets join two horizontal timbers end to end. Two square wooden pins cross the seated scarf.",
+  "tags": [
+    "Japanese",
+    "sill",
+    "beam splice",
+    "hooked scarf",
+    "pinned"
+  ],
+  "parts": [
+    {
+      "id": "left-timber",
+      "label": "Left timber",
+      "description": "Two oblique tables meet at a short step. The projecting hook and the rabbet at the shoulder open through the timber depth."
+    },
+    {
+      "id": "right-timber",
+      "label": "Right timber",
+      "description": "The same scarf cut turned end-for-end, with its hook facing the left timber’s rabbet."
+    },
+    {
+      "id": "left-pin",
+      "label": "Left daisen pin",
+      "description": "Square wooden pin crossing both timbers at the left quarter point of the overlap."
+    },
+    {
+      "id": "right-pin",
+      "label": "Right daisen pin",
+      "description": "Square wooden pin crossing both timbers at the right quarter point of the overlap."
+    }
+  ],
+  "dimensions": [
+    {
+      "label": "Timber section (width × depth)",
+      "value": "120 mm × 180 mm"
+    },
+    {
+      "label": "Scarf between shoulders",
+      "value": "300 mm"
+    },
+    {
+      "label": "Hooked rabbet (length × width)",
+      "value": "15 mm × 15 mm"
+    },
+    {
+      "label": "Step between tables",
+      "value": "15 mm"
+    },
+    {
+      "label": "Pin centres from splice midpoint",
+      "value": "±75 mm"
+    },
+    {
+      "label": "Square pin (side × length)",
+      "value": "15 mm × 140 mm"
+    }
+  ],
+  "views": {
+    "assembled": {
+      "title": "Hooked and pinned",
+      "text": "The zigzag seam is on the top and bottom of the beam. Two separate pins cross the beam from its side faces.",
+      "caption": "The two matching timber ends form one straight member."
+    },
+    "exploded": {
+      "title": "Two reversed scarf ends and two pins",
+      "text": "Find the oblique tables, the short step between them, the hooked tips and the open rabbets that receive them.",
+      "caption": "The offsets show the parts, not the insertion path."
+    },
+    "section": {
+      "title": "Horizontal section through the pin axes",
+      "text": "The cut shows the two oblique tables, their middle step and how each hook fits the open rabbet of the other timber.",
+      "caption": "Each square pin crosses both timbers, one on either side of the middle step.",
+      "alt": "Horizontal section along the beam showing two opposed oblique tables, hooked rabbets at the shoulders, and two transverse pins."
+    },
+    "assembly": {
+      "caption": "With the joint oriented as a beam, lower the right timber across the open side of the scarf, then insert both pins across the beam."
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "right-timber": [
+        0.066,
+        0.124,
+        -0.1
+      ],
+      "left-pin": [
+        0,
+        -0.02,
+        0.157
+      ],
+      "right-pin": [
+        0.036,
+        0.042,
+        0.127
+      ]
+    },
+    "above-scarf": {
+      "right-timber": [
+        0,
+        0.195,
+        0
+      ],
+      "left-pin": [
+        0,
+        0,
+        0.16
+      ],
+      "right-pin": [
+        0,
+        0,
+        0.16
+      ]
+    },
+    "scarf-seated": {
+      "left-pin": [
+        0,
+        0,
+        0.16
+      ],
+      "right-pin": [
+        0,
+        0,
+        0.16
+      ]
+    },
+    "left-pin-seated": {
+      "right-pin": [
+        0,
+        0,
+        0.16
+      ]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "orient",
+        "title": "Align the scarf profiles",
+        "instruction": "Start with the right timber above the left, its matching profile turned end-for-end and aligned in plan. Keep both pins clear.",
+        "pose": "above-scarf"
+      },
+      {
+        "id": "seat-scarf",
+        "title": "Lower the right timber",
+        "instruction": "Lower it without moving along the beam. Each hook enters its mating rabbet from above. Stop with the timber faces flush and the transverse mortises aligned.",
+        "pose": "scarf-seated",
+        "transition": "linear"
+      },
+      {
+        "id": "left-pin",
+        "title": "Insert the left pin",
+        "instruction": "Feed the left square daisen from the side of the beam through the aligned left mortise in both timbers.",
+        "pose": "left-pin-seated",
+        "transition": "linear"
+      },
+      {
+        "id": "right-pin",
+        "title": "Insert the right pin",
+        "instruction": "Feed the second daisen across the right mortise. Both pins are now seated through the splice.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  },
+  "woodGrain": {
+    "left-timber": [
+      1,
+      0,
+      0
+    ],
+    "right-timber": [
+      1,
+      0,
+      0
+    ],
+    "left-pin": [
+      0,
+      0,
+      -1
+    ],
+    "right-pin": [
+      0,
+      0,
+      -1
+    ]
+  },
+  "model": "joint.glb",
+  "poster": "poster.png",
+  "section": "section.png",
+  "downloads": {
+    "step": "joint.step",
+    "solidcraft": "joint.sc"
+  }
+}

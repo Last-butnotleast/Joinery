@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "id": "toshi-nuki-ryakukama",
+  "title": "Tōshi-nuki ryakukama-tsugi (通し貫・略鎌継ぎ)",
+  "family": "Scarf splice",
+  "summary": "Two rails enter a post from opposite sides and hook together inside it. A pair of opposed wedges fills the space above the concealed splice.",
+  "tags": [
+    "Japanese timber framing",
+    "through rail",
+    "hooked scarf",
+    "opposed wedges"
+  ],
+  "parts": [
+    {
+      "id": "post",
+      "label": "Post",
+      "description": "A straight through mortise leaves room above the rails for engaging the hooks."
+    },
+    {
+      "id": "rail_left",
+      "label": "Left rail · lower nose",
+      "description": "Its lower nose reaches beyond the center of the post under the other hook."
+    },
+    {
+      "id": "rail_right",
+      "label": "Right rail · upper nose",
+      "description": "The inverted hook closes over the lower nose. The two sloping jaws catch when the rails pull apart."
+    },
+    {
+      "id": "wedge_left",
+      "label": "Left wedge · flat face down",
+      "description": "Enters from the left with its flat face on the rails."
+    },
+    {
+      "id": "wedge_right",
+      "label": "Right wedge · flat face up",
+      "description": "Enters from the right with its flat face at the mortise roof and its taper facing the other wedge."
+    }
+  ],
+  "dimensions": [
+    {
+      "label": "Square post",
+      "value": "120 mm × 120 mm"
+    },
+    {
+      "label": "Rail cross-section",
+      "value": "30 mm × 120 mm"
+    },
+    {
+      "label": "Jaw rise and angle",
+      "value": "15 mm at 45 deg"
+    },
+    {
+      "label": "Engagement length (L₁)",
+      "value": "30 mm"
+    },
+    {
+      "label": "Modeled splice length (L₂)",
+      "value": "90 mm"
+    },
+    {
+      "label": "Space above seated rails",
+      "value": "15 mm"
+    }
+  ],
+  "views": {
+    "assembled": {
+      "title": "A splice concealed inside the post",
+      "text": "The rails look continuous from outside. The heads of the two wedges show at opposite mouths of the mortise.",
+      "caption": "The post surrounds the splice; there is no separate key."
+    },
+    "exploded": {
+      "title": "Two hooks and two opposing tapers",
+      "text": "The rails are separated to expose the complementary cuts, and the wedges are lifted apart above them.",
+      "caption": "These offsets reveal the parts; they are not assembly movements."
+    },
+    "section": {
+      "title": "Longitudinal section through the hooks",
+      "text": "The vertical cut follows the rail centerline. Between the two descending scarf faces, the seam rises where the jaws catch. Above them, the wedges meet on a shallow taper.",
+      "caption": "The opposed hooks engage inside the post, below the paired wedges.",
+      "alt": "Longitudinal cut through the post and two rails, exposing a rising hook seam between two descending scarf faces and two opposed wedges above."
+    },
+    "assembly": {
+      "caption": "The rail engagement is shown as a change of pose. The animated slides show only the lower rail and the two wedges moving along the mortise."
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "rail_left": [
+        -0.072,
+        0,
+        0.088
+      ],
+      "rail_right": [
+        0.072,
+        0,
+        0.088
+      ],
+      "wedge_left": [
+        -0.07,
+        0.082,
+        0.088
+      ],
+      "wedge_right": [
+        0.07,
+        0.14,
+        0.088
+      ]
+    },
+    "offered": {
+      "rail_left": [
+        -0.13,
+        0,
+        0
+      ],
+      "rail_right": [
+        0.13,
+        0,
+        0
+      ],
+      "wedge_left": [
+        -0.16,
+        0,
+        0
+      ],
+      "wedge_right": [
+        0.16,
+        0,
+        0
+      ]
+    },
+    "lower-nose-in": {
+      "rail_right": [
+        0.13,
+        0,
+        0
+      ],
+      "wedge_left": [
+        -0.16,
+        0,
+        0
+      ],
+      "wedge_right": [
+        0.16,
+        0,
+        0
+      ]
+    },
+    "hooks-engaged": {
+      "wedge_left": [
+        -0.16,
+        0,
+        0
+      ],
+      "wedge_right": [
+        0.16,
+        0,
+        0
+      ]
+    },
+    "lower-wedge-in": {
+      "wedge_right": [
+        0.16,
+        0,
+        0
+      ]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "offer",
+        "title": "Offer the two ends from opposite sides",
+        "instruction": "Line up the hooked ends with opposite mouths of the mortise. Keep both wedges back so the space above the rails is open.",
+        "pose": "offered"
+      },
+      {
+        "id": "feed-lower",
+        "title": "Feed in the lower nose",
+        "instruction": "Slide the left rail along the mortise floor to bring its lower nose past the center. Keep the right rail back.",
+        "pose": "lower-nose-in",
+        "transition": "linear"
+      },
+      {
+        "id": "engage",
+        "title": "Engage the hooks inside the post",
+        "instruction": "Use the headroom to bring the upper nose over the lower one and seat the jaws. The source describes opposite-side insertion and the clearance, but does not show the exact handling; this step jumps to the engaged pose.",
+        "pose": "hooks-engaged"
+      },
+      {
+        "id": "lower-wedge",
+        "title": "Insert the lower wedge",
+        "instruction": "Feed the left wedge thin end first, with its flat face against the top of the rails.",
+        "pose": "lower-wedge-in",
+        "transition": "linear"
+      },
+      {
+        "id": "upper-wedge",
+        "title": "Close with the opposing wedge",
+        "instruction": "Feed the right wedge thin end first, flat face up. The opposing tapers fill the headroom above the joined rails.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  },
+  "woodGrain": {
+    "post": [
+      0,
+      1,
+      0
+    ],
+    "rail_left": [
+      1,
+      0,
+      0
+    ],
+    "rail_right": [
+      1,
+      0,
+      0
+    ],
+    "wedge_left": [
+      1,
+      0,
+      0
+    ],
+    "wedge_right": [
+      1,
+      0,
+      0
+    ]
+  },
+  "model": "joint.glb",
+  "poster": "poster.png",
+  "section": "section.png",
+  "downloads": {
+    "step": "joint.step",
+    "solidcraft": "joint.sc"
+  }
+}

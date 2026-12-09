@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "daimochi-tsugi",
+  "title": "Daimochi-tsugi (台持ち継ぎ)",
+  "family": "Stepped scarf splice",
+  "summary": "Two lengths of a climbing roof beam overlap end to end. Level bearing tables carry the upper lap, and oblique shoulders engage between and at the ends of the tables.",
+  "tags": [
+    "Japanese",
+    "Kyō-machiya",
+    "roof framing",
+    "beam splice"
+  ],
+  "parts": [
+    {
+      "id": "downhill-beam",
+      "label": "Downhill beam",
+      "description": "Its lower lap exposes two level bearing surfaces at different heights, with a sloping step between them."
+    },
+    {
+      "id": "uphill-beam",
+      "label": "Uphill beam",
+      "description": "Its upper lap has the complementary cut. The end overlaps the downhill beam without a separate key or peg."
+    }
+  ],
+  "dimensions": [
+    {
+      "label": "Beam pitch",
+      "value": "16 deg"
+    },
+    {
+      "label": "Beam width × vertical depth",
+      "value": "150 mm × 160 mm"
+    },
+    {
+      "label": "Table span (horizontal)",
+      "value": "300 mm"
+    },
+    {
+      "label": "Rise between tables",
+      "value": "36 mm"
+    },
+    {
+      "label": "Shoulder lean from vertical",
+      "value": "15 deg"
+    }
+  ],
+  "views": {
+    "assembled": {
+      "title": "One rising beam line",
+      "text": "Both members climb at the same pitch. The stepped seam on the side shows where one lap bears on the other.",
+      "caption": "Two beam ends; the rest of the roof framing is omitted."
+    },
+    "exploded": {
+      "title": "The two matching cuts",
+      "text": "Look down onto the downhill beam to see its two tables and the short oblique face between them. The underside of the uphill beam has the matching shape.",
+      "caption": "The uphill beam is offset for inspection, not as an assembly step."
+    },
+    "section": {
+      "title": "Level tables inside a sloping beam",
+      "text": "The lengthwise cut shows two flat bearing surfaces, one higher than the other. The central shoulder leans uphill as it rises; the end shoulders lean the opposite way.",
+      "caption": "Compare the level tables with the inclined outer edges of the beam.",
+      "alt": "Lengthwise centre section of the climbing beam showing two level tables and three inclined shoulder faces in the stepped splice."
+    },
+    "assembly": {
+      "caption": "The simplified beam ends can seat from above. This does not show the hoisting or repositioning of full framing members."
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "uphill-beam": [
+        0.045,
+        0.115,
+        0.16
+      ]
+    },
+    "above-tables": {
+      "uphill-beam": [
+        0,
+        0.145,
+        0
+      ]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align the laps at beam pitch",
+        "instruction": "Keep the downhill beam still. Bring the uphill lap over the two bearing tables so the steps line up, with both timbers at the same pitch.",
+        "pose": "above-tables"
+      },
+      {
+        "id": "seat",
+        "title": "Lower the uphill lap onto the tables",
+        "instruction": "For these isolated ends, lower the uphill beam vertically, not along its pitch. The flats meet face to face, and the short shoulders engage at the two levels.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  },
+  "woodGrain": {
+    "downhill-beam": [
+      1,
+      0.2867454,
+      0
+    ],
+    "uphill-beam": [
+      1,
+      0.2867454,
+      0
+    ]
+  },
+  "model": "joint.glb",
+  "poster": "poster.png",
+  "section": "section.png",
+  "downloads": {
+    "step": "joint.step",
+    "solidcraft": "joint.sc"
+  }
+}

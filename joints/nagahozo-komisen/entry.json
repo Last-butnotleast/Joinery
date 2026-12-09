@@ -1,0 +1,67 @@
+{
+  "title": "Nagahozo-sashi komisen-uchi",
+  "family": "Mortise and tenon",
+  "summary": "An intermediate post bears on a continuous sill. A square wooden peg enters from the side and crosses the long tenon inside the sill.",
+  "tags": ["Japanese joinery", "Timber framing", "Pegged", "Illustrative model"],
+  "parts": [
+    {"id": "sill", "label": "Sill (dodai)", "description": "Continuous sill with a vertical through mortise and a square slot across both cheeks", "grainDirection": [1, 0, 0]},
+    {"id": "post", "label": "Intermediate post (nakabashira)", "description": "Upright with a single long, straight tenon pierced across its thickness", "grainDirection": [0, 0, 1]},
+    {"id": "peg", "label": "Square peg (komisen)", "description": "Straight wooden peg set flush with both sides of the sill", "grainDirection": [0, 1, 0]}
+  ],
+  "dimensions": [
+    {"label": "Post and sill sections", "format": "{stock_size} square"},
+    {"label": "Tenon", "format": "{tenon_width} along the sill × {tenon_thickness} across × {tenon_projection} long"},
+    {"label": "Tenon tip", "format": "{tip_setback} above the sill underside"},
+    {"label": "Peg", "format": "{peg_size} square × {stock_size} long; axis {peg_drop} below the sill top"},
+    {"label": "Model clearance", "format": "{side_clearance} per side of the mortise and peg slots"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "An intermediate post on the sill",
+      "text": "The post shoulder rests on top of the sill. The only part of the peg visible from either side is its square end; it crosses the tenon inside.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "A long tenon crossed by one peg",
+      "text": "Lifting the post exposes the straight tenon and its square cross-slot. The withdrawn peg lines up with the opening in the side of the sill.",
+      "caption": "Exploded pose · Post lifted, peg pulled to the side"
+    },
+    "section": {
+      "title": "Across the sill, along the peg",
+      "text": "The mortise opens below, but the tenon ends just inside the sill. The peg crosses both cheeks and the tenon between them. Inserting the peg first would block the tenon’s descent.",
+      "caption": "Centre section · YZ plane at X = 0",
+      "alt": "Cut across the sill showing the recessed tip of the vertical tenon and the horizontal square peg through the tenon and both sill cheeks."
+    },
+    "assembly": {"caption": "Assembly sequence · Seat the post before inserting the peg"}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"post": [0, 0, 215], "peg": [0, -235, 0]},
+    "aligned": {"post": [0, 0, 165], "peg": [0, -170, 0]},
+    "seated": {"peg": [0, -170, 0]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align the post",
+        "instruction": "Hold the post upright with its long tenon directly above the sill mortise. Keep the peg completely outside the sill.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Lower the tenon",
+        "instruction": "Lower the post straight down until the shoulder rests on the sill. The square hole in the tenon now lines up with the openings in both sill cheeks.",
+        "pose": "seated",
+        "transition": "linear"
+      },
+      {
+        "id": "peg",
+        "title": "Insert the peg",
+        "instruction": "Slide the peg horizontally from the side, through the near cheek, the tenon and the far cheek. The model shows both ends flush with the sill.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

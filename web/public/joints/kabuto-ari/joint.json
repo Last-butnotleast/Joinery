@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "kabuto-ari",
+  "title": "Kabuto ari (兜蟻)",
+  "family": "Dovetail",
+  "summary": "The low end of a sloping beam caps the eaves plate. A broad seat supports the cap, and a half-dovetail engages a socket below it.",
+  "tags": [
+    "Japanese joinery",
+    "Roof framing",
+    "Illustrative model"
+  ],
+  "parts": [
+    {
+      "id": "eaves-plate",
+      "label": "Eaves plate (nokigeta)",
+      "description": "Continuous plate with a broad housing and a deeper, blind-bottomed socket."
+    },
+    {
+      "id": "noboribari",
+      "label": "Rising beam (noboribari)",
+      "description": "Sloping beam that ends at the plate, with a cap above the integral dovetail."
+    }
+  ],
+  "dimensions": [
+    {
+      "label": "Illustrative beam pitch",
+      "value": "18 deg"
+    },
+    {
+      "label": "Eaves plate section",
+      "value": "132 mm across × 124 mm deep"
+    },
+    {
+      "label": "Rising beam stock section",
+      "value": "112 mm wide × 132 mm normal to the slope"
+    },
+    {
+      "label": "Housed cap",
+      "value": "76 mm overlap × 24 mm seat depth"
+    },
+    {
+      "label": "Dovetail below seat",
+      "value": "38 mm projection × 34 mm depth; 36 mm neck to 52 mm head"
+    }
+  ],
+  "views": {
+    "assembled": {
+      "title": "The rising beam ends at the eaves",
+      "text": "The noboribari rises from its low end toward the interior. Its cap stops on the eaves plate rather than passing across it.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "The cap and the dovetail beneath it",
+      "text": "Look under the raised end for the flared tail. In the plate, the broad rectangle is the seat and the narrower recess is the matching socket.",
+      "caption": "Display pose · Lifted and shifted to expose the cuts, not an assembly direction"
+    },
+    "section": {
+      "title": "Through the low end of the sloping beam",
+      "text": "Follow the underside of the cap to its flat seat in the plate. The tail projects below that seat, with solid plate wood left beneath the socket. The tail flare is across this cut; the exploded view shows it.",
+      "caption": "Longitudinal centre section · XZ plane at Y = 0",
+      "alt": "Cut along the sloping beam through its cap seated in a shallow housing and the deeper dovetail socket, which stops above the plate underside."
+    },
+    "assembly": {
+      "caption": "Assembly of the isolated model · Align at pitch, then lower vertically"
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "noboribari": [
+        -0.062,
+        0.124,
+        -0.016
+      ]
+    },
+    "aligned": {
+      "noboribari": [
+        0,
+        0.08,
+        0
+      ]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align the low end above the plate",
+        "instruction": "With the beam already at its illustrated pitch, line up the cap and dovetail over the two levels of the housing.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Lower the cap onto its seat",
+        "instruction": "Lower the isolated beam vertically, not along its slope. The tail enters the open top of the socket and the cap comes to rest on the broad ledge.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  },
+  "woodGrain": {
+    "eaves-plate": [
+      0,
+      0,
+      -1
+    ],
+    "noboribari": [
+      -0.9510565163,
+      0.3090169944,
+      0
+    ]
+  },
+  "model": "joint.glb",
+  "poster": "poster.png",
+  "section": "section.png",
+  "downloads": {
+    "step": "joint.step",
+    "solidcraft": "joint.sc"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "post_side", "expression": "105 mm", "favorite": true, "comment": "Square post stock; keep it wider than both tenon dimensions."}},
+    {"command": "parameters.add", "params": {"name": "post_height", "expression": "190 mm", "favorite": true, "comment": "Height of the cropped post below the head tenon."}},
+    {"command": "parameters.add", "params": {"name": "beam_length", "expression": "315 mm", "favorite": true, "comment": "Cropped transverse length along X."}},
+    {"command": "parameters.add", "params": {"name": "beam_width", "expression": "110 mm", "favorite": true, "comment": "Beam width across Y; keep it wider than the through mortise."}},
+    {"command": "parameters.add", "params": {"name": "beam_height", "expression": "108 mm", "favorite": true, "comment": "Beam depth; also the height of the broad tenon stage."}},
+    {"command": "parameters.add", "params": {"name": "plate_length", "expression": "300 mm", "favorite": true, "comment": "Cropped longitudinal length along Y."}},
+    {"command": "parameters.add", "params": {"name": "plate_width", "expression": "100 mm", "favorite": true, "comment": "Plate width across X; keep it wider than the blind mortise."}},
+    {"command": "parameters.add", "params": {"name": "plate_height", "expression": "90 mm", "favorite": true, "comment": "Keep greater than the blind mortise depth."}},
+    {"command": "parameters.add", "params": {"name": "tenon_width", "expression": "72 mm", "favorite": true, "comment": "Broad-stage width across X; keep smaller than the post side and beam length."}},
+    {"command": "parameters.add", "params": {"name": "tenon_thickness", "expression": "24 mm", "favorite": true, "comment": "Both stages have the same thickness across Y."}},
+    {"command": "parameters.add", "params": {"name": "tip_height", "expression": "52 mm", "favorite": true, "comment": "Narrow-stage projection above the transverse beam."}},
+    {"command": "parameters.add", "params": {"name": "side_clearance", "expression": "0.3 mm", "favorite": true, "comment": "Illustrative clearance per mortise wall, not a fit recommendation."}},
+    {"command": "parameters.add", "params": {"name": "end_clearance", "expression": "1 mm", "favorite": true, "comment": "Illustrative space above the tip in the blind socket."}},
+    {"command": "parameters.add", "params": {"name": "tip_width", "expression": "tenon_width / 3", "comment": "The head tenon narrows along X only, leaving opposed shoulders."}},
+    {"command": "parameters.add", "params": {"name": "plate_z", "expression": "post_height + beam_height", "comment": "Elevation of the beam top, tenon step and plate underside."}},
+    {"command": "parameters.add", "params": {"name": "socket_depth", "expression": "tip_height + end_clearance"}},
+    {"command": "parameters.add", "params": {"name": "overrun", "expression": "0.1 mm", "comment": "Internal overlap for joins and cutter travel outside the stock; not a clearance."}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Post stock", "body_name": "post",
+        "length": "post_side", "width": "post_side", "height": "post_height",
+        "corner": ["-post_side / 2", "-post_side / 2", 0]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Broad tenon stage", "operation": "join", "targets": ["post"],
+        "length": "tenon_width", "width": "tenon_thickness", "height": "beam_height + overrun",
+        "corner": ["-tenon_width / 2", "-tenon_thickness / 2", "post_height - overrun"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Narrow tenon tip", "operation": "join", "targets": ["post"],
+        "length": "tip_width", "width": "tenon_thickness", "height": "tip_height + overrun",
+        "corner": ["-tip_width / 2", "-tenon_thickness / 2", "plate_z - overrun"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Transverse beam stock", "body_name": "beam",
+        "length": "beam_length", "width": "beam_width", "height": "beam_height",
+        "corner": ["-beam_length / 2", "-beam_width / 2", "post_height"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Through mortise for broad stage", "operation": "cut", "targets": ["beam"],
+        "length": "tenon_width + 2 * side_clearance", "width": "tenon_thickness + 2 * side_clearance", "height": "beam_height + 2 * overrun",
+        "corner": ["-tenon_width / 2 - side_clearance", "-tenon_thickness / 2 - side_clearance", "post_height - overrun"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Longitudinal plate stock", "body_name": "plate",
+        "length": "plate_width", "width": "plate_length", "height": "plate_height",
+        "corner": ["-plate_width / 2", "-plate_length / 2", "plate_z"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Blind underside mortise for narrow tip", "operation": "cut", "targets": ["plate"],
+        "length": "tip_width + 2 * side_clearance", "width": "tenon_thickness + 2 * side_clearance", "height": "socket_depth + overrun",
+        "corner": ["-tip_width / 2 - side_clearance", "-tenon_thickness / 2 - side_clearance", "plate_z - overrun"]
+      }
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["post"], "color": "#a66b3c"}},
+    {"command": "appearance.assign", "params": {"bodies": ["beam"], "color": "#d2a06b"}},
+    {"command": "appearance.assign", "params": {"bodies": ["plate"], "color": "#e6c696"}}
+  ]
+}

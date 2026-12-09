@@ -1,0 +1,76 @@
+{
+  "title": "Konehozo",
+  "family": "Mortise and tenon",
+  "summary": "A beam’s short lower haunch nests in a post while its longer upper tenon passes through to take an external draw pin.",
+  "tags": ["Japanese framing", "Haunched tenon", "External draw pin"],
+  "parts": [
+    {"id": "post", "label": "Post", "description": "Receives the shallow shoulder housing, blind haunch and upper through tenon.", "grainDirection": [0, 0, 1]},
+    {"id": "beam", "label": "Beam", "description": "The lower haunch stops inside the post; the upper tenon carries a cross-slot outside it.", "grainDirection": [1, 0, 0]},
+    {"id": "hanasen", "label": "Hanasen (external pin)", "description": "A tapered wooden pin that crosses the projecting tenon.", "grainDirection": [0, 1, 0]}
+  ],
+  "dimensions": [
+    {"label": "Post cross-section", "format": "{post_width} × {post_width}"},
+    {"label": "Beam cross-section", "format": "{beam_width} × {beam_height}"},
+    {"label": "Upper through tenon", "format": "{tenon_thickness} thick × {upper_height} high"},
+    {"label": "Lower haunch depth", "format": "{haunch_depth} from the post face"},
+    {"label": "Tenon beyond the post", "format": "{nose_projection}"},
+    {"label": "External pin length", "format": "{pin_length}"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "A beam framed into a post",
+      "text": "The beam shoulders meet the near face. Only the upper tenon emerges at the back, where the hanasen crosses it.",
+      "caption": "Orbit to the far face to see the pin."
+    },
+    "exploded": {
+      "title": "Three depths at the beam end",
+      "text": "Look for the broad shoulder step, the short lower haunch and the long upper tenon. The pin is set aside so its taper and the cross-slot are visible.",
+      "caption": "Display explosion · The pin is not lined up for insertion."
+    },
+    "section": {
+      "title": "The haunch stops; the tenon goes through",
+      "text": "The lower haunch ends inside the post. The upper tenon runs through it, and the pin crosses the exposed nose.",
+      "caption": "Centre section · XZ plane at Y = 0",
+      "alt": "Hatched longitudinal cut showing the lower haunch stopping inside the post and the pin crossing the projecting upper tenon."
+    },
+    "assembly": {"caption": "Seat the beam along its length, then insert the pin across it."}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"beam": [-310, 0, 0], "hanasen": [80, 65, 35]},
+    "aligned": {"beam": [-230, 0, 0], "hanasen": [0, -90, 0]},
+    "engaged": {"beam": [-145, 0, 0], "hanasen": [0, -90, 0]},
+    "beam-seated": {"hanasen": [0, -90, 0]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Line up the beam",
+        "instruction": "Hold the beam level with the long tenon uppermost, aimed at the upper part of the mortise. Leave the pin out.",
+        "pose": "aligned"
+      },
+      {
+        "id": "engage",
+        "title": "Start the upper tenon",
+        "instruction": "Slide the beam straight towards the post. The upper tenon enters first; the lower haunch is still clear of the post.",
+        "pose": "engaged",
+        "transition": "linear"
+      },
+      {
+        "id": "seat",
+        "title": "Seat the lower haunch",
+        "instruction": "Continue on the same line until the shoulders meet the post face. The lower haunch stays inside; the upper tenon’s cross-slot is now outside the far face.",
+        "pose": "beam-seated",
+        "transition": "linear"
+      },
+      {
+        "id": "pin",
+        "title": "Insert the hanasen",
+        "instruction": "Slide the pin sideways through the exposed slot, thin end first and with its flat side toward the post. This model shows the pin’s travel, not the tightening of a driven fit.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "commands": [
+    {
+      "command": "inspect.section",
+      "params": {
+        "plane": "XZ",
+        "at": "-neck_width / 2 - (head_tip_width - neck_width) / 4",
+        "flip": true,
+        "save": "Lengthwise section through a head shoulder"
+      }
+    },
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

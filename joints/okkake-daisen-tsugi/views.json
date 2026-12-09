@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "XY", "at": 0, "save": "Horizontal section through both daisen"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

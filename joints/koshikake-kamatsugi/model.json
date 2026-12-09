@@ -1,0 +1,49 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "timber_width", "expression": "120 mm", "favorite": true, "comment": "Width across Y."}},
+    {"command": "parameters.add", "params": {"name": "timber_height", "expression": "120 mm", "favorite": true, "comment": "Full timber height along Z."}},
+    {"command": "parameters.add", "params": {"name": "splice_length", "expression": "150 mm", "favorite": true, "comment": "Length along X from the shoulder to the tip of the gooseneck."}},
+    {"command": "parameters.add", "params": {"name": "end_length", "expression": "135 mm", "favorite": true, "comment": "Uncut full-section length at each end of the demonstration splice."}},
+    {"command": "parameters.add", "params": {"name": "lap_depth", "expression": "timber_height / 2", "comment": "Depth from the top of the timber to the horizontal seat."}},
+    {"command": "parameters.add", "params": {"name": "neck_width", "expression": "timber_width / 4"}},
+    {"command": "parameters.add", "params": {"name": "head_root_width", "expression": "3 * timber_width / 8", "comment": "Maximum head width, just beyond the two hook shoulders."}},
+    {"command": "parameters.add", "params": {"name": "head_tip_width", "expression": "7 * timber_width / 24", "comment": "Width at the blunt tip of the tapered head."}},
+    {"command": "parameters.add", "params": {"name": "tool_overrun", "expression": "0.1 mm", "comment": "Overlap inside the ogi blank and beyond the mortise mouth and top; not a finished dimension."}},
+
+    {"command": "solid.box", "params": {
+      "name": "Seat timber blank", "body_name": "megi", "operation": "new",
+      "corner": ["-splice_length / 2", "-timber_width / 2", 0],
+      "length": "splice_length + end_length", "width": "timber_width", "height": "timber_height"
+    }},
+    {"command": "solid.box", "params": {
+      "name": "Tenon timber blank", "body_name": "ogi", "operation": "new",
+      "corner": ["-splice_length / 2 - end_length", "-timber_width / 2", 0],
+      "length": "end_length", "width": "timber_width", "height": "timber_height"
+    }},
+    {"command": "sketch.create", "params": {"name": "Gooseneck outline at the lap seat", "plane": "XY", "offset": "timber_height - lap_depth"}},
+    {"command": "sketch.line", "params": {
+      "points": [
+        ["-splice_length / 2 - tool_overrun", "-neck_width / 2"],
+        [0, "-neck_width / 2"],
+        [0, "-head_root_width / 2"],
+        ["splice_length / 2", "-head_tip_width / 2"],
+        ["splice_length / 2", "head_tip_width / 2"],
+        [0, "head_root_width / 2"],
+        [0, "neck_width / 2"],
+        ["-splice_length / 2 - tool_overrun", "neck_width / 2"]
+      ],
+      "closed": true, "infer": false
+    }},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Gooseneck mortise above the seat", "sketch": "Gooseneck outline at the lap seat",
+      "operation": "cut", "targets": ["megi"], "distance": "lap_depth + tool_overrun"
+    }},
+    {"command": "solid.extrude", "params": {
+      "name": "Gooseneck tenon over the seat", "sketch": "Gooseneck outline at the lap seat",
+      "operation": "join", "targets": ["ogi"], "distance": "lap_depth"
+    }},
+    {"command": "appearance.assign", "params": {"bodies": ["megi"], "color": "#b88754"}},
+    {"command": "appearance.assign", "params": {"bodies": ["ogi"], "color": "#e4b984"}}
+  ]
+}

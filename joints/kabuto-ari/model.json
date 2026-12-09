@@ -1,0 +1,90 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "plate_length", "expression": "352 mm", "favorite": true, "comment": "Display length along Y; greater than the beam breadth."}},
+    {"command": "parameters.add", "params": {"name": "plate_breadth", "expression": "132 mm", "favorite": true, "comment": "Across +X; greater than the cap run. X = 0 is the uphill face."}},
+    {"command": "parameters.add", "params": {"name": "plate_depth", "expression": "124 mm", "favorite": true, "comment": "Depth below Z = 0; leave wood below the seat and socket."}},
+    {"command": "parameters.add", "params": {"name": "beam_run", "expression": "272 mm", "favorite": true, "comment": "Display length in horizontal projection from the uphill face of the plate."}},
+    {"command": "parameters.add", "params": {"name": "beam_breadth", "expression": "112 mm", "favorite": true, "comment": "Width along Y; greater than the dovetail head."}},
+    {"command": "parameters.add", "params": {"name": "beam_depth", "expression": "132 mm", "favorite": true, "comment": "Stock depth normal to its slope; leave enough wood above the seat at the nose."}},
+    {"command": "parameters.add", "params": {"name": "pitch", "expression": "18 deg", "favorite": true, "comment": "Illustrative slope above −X; the survey detail gives no angle."}},
+    {"command": "parameters.add", "params": {"name": "heel_depth", "expression": "70 mm", "favorite": true, "comment": "Beam underside below the plate top at X = 0; greater than seat_depth + tail_depth + runout * tan(pitch)."}},
+    {"command": "parameters.add", "params": {"name": "cap_run", "expression": "76 mm", "favorite": true, "comment": "How far the cap overlaps the plate. Keep greater than tail_run and less than plate_breadth."}},
+    {"command": "parameters.add", "params": {"name": "seat_depth", "expression": "24 mm", "favorite": true, "comment": "Depth of the broad, level housing below the plate top."}},
+    {"command": "parameters.add", "params": {"name": "tail_run", "expression": "38 mm", "favorite": true, "comment": "Projection of the half-dovetail from the uphill face into the plate."}},
+    {"command": "parameters.add", "params": {"name": "tail_depth", "expression": "34 mm", "favorite": true, "comment": "Dovetail depth below the seat; the socket stops short of the plate underside."}},
+    {"command": "parameters.add", "params": {"name": "tail_neck", "expression": "36 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "tail_flare", "expression": "8 mm", "favorite": true, "comment": "Illustrative widening in plan per cheek; the socket walls are vertical."}},
+
+    {"command": "parameters.add", "params": {"name": "tail_head", "expression": "tail_neck + 2 * tail_flare"}},
+    {"command": "parameters.add", "params": {"name": "socket_floor", "expression": "-seat_depth - tail_depth"}},
+    {"command": "parameters.add", "params": {"name": "vertical_beam_depth", "expression": "beam_depth / cos(pitch)"}},
+    {"command": "parameters.add", "params": {"name": "nose_top", "expression": "-heel_depth - cap_run * tan(pitch) + vertical_beam_depth"}},
+    {"command": "parameters.add", "params": {"name": "uphill_bottom", "expression": "-heel_depth + beam_run * tan(pitch)"}},
+    {"command": "parameters.add", "params": {"name": "runout", "expression": "1 mm", "comment": "Cutter overtravel and hidden overlap into the beam. Not fit clearance."}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Eaves plate blank", "body_name": "eaves-plate",
+        "length": "plate_breadth", "width": "plate_length", "height": "plate_depth",
+        "corner": [0, "-plate_length / 2", "-plate_depth"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "House the cap on a level seat", "operation": "cut", "targets": ["eaves-plate"],
+        "length": "cap_run + runout", "width": "beam_breadth", "height": "seat_depth + runout",
+        "corner": ["-runout", "-beam_breadth / 2", "-seat_depth"]
+      }
+    },
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Sloping beam and seated end (X, −Z)"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["cap_run", "seat_depth"],
+        [0, "seat_depth"],
+        [0, "heel_depth"],
+        ["-beam_run", "-uphill_bottom"],
+        ["-beam_run", "-uphill_bottom - vertical_beam_depth"],
+        ["cap_run", "-nose_top"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {"name": "Form noboribari with cap and heel", "body_name": "noboribari", "operation": "new", "direction": "symmetric", "distance": "beam_breadth"}
+    },
+
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "socket_floor", "name": "Shared plan of open-top half-dovetail"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["tail_run", "-tail_head / 2"],
+        [0, "-tail_neck / 2"],
+        ["-runout", "-tail_neck / 2"],
+        ["-runout", "tail_neck / 2"],
+        [0, "tail_neck / 2"],
+        ["tail_run", "tail_head / 2"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Cut stopped socket below seat", "sketch": "Shared plan of open-top half-dovetail",
+        "operation": "cut", "targets": ["eaves-plate"], "distance": "tail_depth + seat_depth + runout"
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Form integral half-dovetail under cap", "sketch": "Shared plan of open-top half-dovetail",
+        "operation": "join", "targets": ["noboribari"], "distance": "tail_depth + runout"
+      }
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["eaves-plate"], "color": "#a8764c"}},
+    {"command": "appearance.assign", "params": {"bodies": ["noboribari"], "color": "#e6b77f"}}
+  ]
+}
