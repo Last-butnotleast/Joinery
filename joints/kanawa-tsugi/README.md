@@ -1,0 +1,7 @@
+# Kanawa-tsugi model notes
+
+`model.json` recreates the collection’s case 13 OpenSCAD demonstration. Its editable dimensions retain the source names. X follows the beam, Y follows the key’s insertion axis, and Z is up from the base. The key pocket is centred on X = Y = 0 at half beam height. The right beam is a half-turn copy of the finished left beam around the transverse Y axis at mid-height; there is only one set of scarf features to edit.
+
+The original parameter constraints are not enforced by the native design. Keep all dimensions positive except `spiel`, which may be zero. Leave room for both hook cheeks (`balken_breite > kreuzzapfen_breite + 2 * spiel`). The overlap must exceed twice the sum of pocket width (`tasche_breite`) and the lowering offset (`absenkversatz`). The lowering offset must be less than the pocket width, `kreuzzapfen_hoehe + spiel` must be below `tisch_mitte`, and the pocket floor (`tisch_tief`) must stay above the base. The tip inset must stay below half the square key’s side.
+
+`entry.json` uses numeric poses for the published size. If changing that size, recalculate the first right-beam offset as `schaeftung_laenge + 10 mm`, the lowered offset as `absenkversatz`, the lift as `balken_hoehe + 10 mm`, and the parked key’s negative Y offset as `-(halbe_breite + spitze_start + komisen_spitze_laenge + 10 mm)`. The exploded view is independent. See the [web README](../../web/README.md) for export commands.

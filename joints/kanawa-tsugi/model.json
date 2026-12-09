@@ -1,0 +1,122 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "balken_breite", "expression": "30 mm", "favorite": true, "comment": "Beam width across Y."}},
+    {"command": "parameters.add", "params": {"name": "balken_hoehe", "expression": "30 mm", "favorite": true, "comment": "Beam height along Z."}},
+    {"command": "parameters.add", "params": {"name": "freies_ende", "expression": "64 mm", "favorite": true, "comment": "Full-section beam length outside each scarf shoulder."}},
+    {"command": "parameters.add", "params": {"name": "schaeftung_laenge", "expression": "120 mm", "favorite": true, "comment": "Length of the overlap, from shoulder to shoulder."}},
+    {"command": "parameters.add", "params": {"name": "haken_tiefe", "expression": "3.6 mm", "favorite": true, "comment": "How far each pair of hook cheeks projects along X."}},
+    {"command": "parameters.add", "params": {"name": "kreuzzapfen_breite", "expression": "4 mm", "favorite": true, "comment": "Width of the tongue left between the nose reliefs."}},
+    {"command": "parameters.add", "params": {"name": "spiel", "expression": "0.15 mm", "favorite": true, "comment": "Per-side nominal clearance around the cross-tongues and key."}},
+    {"command": "parameters.add", "params": {"name": "komisen_querschnitt", "expression": "4.2 mm", "favorite": true, "comment": "Side length of the square key shank."}},
+    {"command": "parameters.add", "params": {"name": "komisen_griff", "expression": "7 mm", "favorite": true, "comment": "Straight key projection on the entry side (-Y)."}},
+    {"command": "parameters.add", "params": {"name": "komisen_spitze_laenge", "expression": "3 mm", "favorite": true, "comment": "Length of the tapered lead-in beyond the shank."}},
+    {"command": "parameters.add", "params": {"name": "komisen_spitze_fase", "expression": "0.5 mm", "favorite": true, "comment": "Inset on each face at the end of the tapered tip."}},
+
+    {"command": "parameters.add", "params": {"name": "eps", "expression": "0.01 mm", "comment": "Boolean overlap inside the shoulder and past the ends of the relief cuts; not part of the finished dimensions."}},
+    {"command": "parameters.add", "params": {"name": "halbe_breite", "expression": "balken_breite / 2"}},
+    {"command": "parameters.add", "params": {"name": "zapfenende", "expression": "schaeftung_laenge / 2"}},
+    {"command": "parameters.add", "params": {"name": "schulter", "expression": "-zapfenende"}},
+    {"command": "parameters.add", "params": {"name": "tasche_breite", "expression": "komisen_querschnitt + 2 * spiel"}},
+    {"command": "parameters.add", "params": {"name": "tasche_halb", "expression": "tasche_breite / 2"}},
+    {"command": "parameters.add", "params": {"name": "tisch_mitte", "expression": "balken_hoehe / 2 - spiel / 2", "comment": "Elevation of the sloped tables at the two ends of the scarf."}},
+    {"command": "parameters.add", "params": {"name": "tisch_tief", "expression": "balken_hoehe / 2 - tasche_halb"}},
+    {"command": "parameters.add", "params": {"name": "tisch_hoch", "expression": "balken_hoehe - tisch_tief - spiel"}},
+    {"command": "parameters.add", "params": {"name": "kreuzzapfen_halb", "expression": "kreuzzapfen_breite / 2"}},
+    {"command": "parameters.add", "params": {"name": "kreuzzapfen_hoehe", "expression": "3 * balken_hoehe / 8"}},
+    {"command": "parameters.add", "params": {"name": "absenkversatz", "expression": "haken_tiefe + spiel", "comment": "Axial offset while lowering, also the length of each nose relief."}},
+    {"command": "parameters.add", "params": {"name": "griff_start", "expression": "-halbe_breite - komisen_griff"}},
+    {"command": "parameters.add", "params": {"name": "spitze_start", "expression": "halbe_breite + spiel"}},
+    {"command": "parameters.add", "params": {"name": "komisen_laenge", "expression": "spitze_start + komisen_spitze_laenge - griff_start"}},
+    {"command": "parameters.add", "params": {"name": "spitze_winkel", "expression": "-atan(komisen_spitze_fase / komisen_spitze_laenge)", "unit": "deg"}},
+
+    {"command": "sketch.create", "params": {"name": "Longitudinal scarf profile", "plane": "XZ"}},
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          ["schulter - freies_ende", 0],
+          ["zapfenende", 0],
+          ["zapfenende", "-tisch_mitte"],
+          ["tasche_halb", "-tisch_hoch"],
+          ["tasche_halb", "-tisch_tief"],
+          ["-tasche_halb", "-tisch_tief"],
+          ["schulter", "-tisch_mitte"],
+          ["schulter", "-balken_hoehe"],
+          ["schulter - freies_ende", "-balken_hoehe"]
+        ],
+        "closed": true, "infer": false
+      }
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Scarf with sloped tables and key seat", "sketch": "Longitudinal scarf profile",
+        "operation": "new", "direction": "symmetric", "distance": "balken_breite", "body_name": "halbholz"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Near hook cheek", "operation": "join", "targets": ["halbholz"],
+        "length": "haken_tiefe + eps", "width": "halbe_breite - kreuzzapfen_halb - spiel", "height": "kreuzzapfen_hoehe",
+        "corner": ["schulter - eps", "-halbe_breite", "balken_hoehe - kreuzzapfen_hoehe"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Far hook cheek", "operation": "join", "targets": ["halbholz"],
+        "length": "haken_tiefe + eps", "width": "halbe_breite - kreuzzapfen_halb - spiel", "height": "kreuzzapfen_hoehe",
+        "corner": ["schulter - eps", "kreuzzapfen_halb + spiel", "balken_hoehe - kreuzzapfen_hoehe"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Near cross-tongue relief", "operation": "cut", "targets": ["halbholz"],
+        "length": "absenkversatz + eps", "width": "halbe_breite - kreuzzapfen_halb + eps", "height": "kreuzzapfen_hoehe + spiel + eps",
+        "corner": ["zapfenende - absenkversatz", "-halbe_breite - eps", "-eps"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Far cross-tongue relief", "operation": "cut", "targets": ["halbholz"],
+        "length": "absenkversatz + eps", "width": "halbe_breite - kreuzzapfen_halb + eps", "height": "kreuzzapfen_hoehe + spiel + eps",
+        "corner": ["zapfenende - absenkversatz", "kreuzzapfen_halb", "-eps"]
+      }
+    },
+    {
+      "command": "solid.pattern.circular",
+      "params": {
+        "bodies": ["halbholz"], "body_name_template": "gegenholz", "count": 2,
+        "axis": {"origin": [0, 0, "balken_hoehe / 2"], "dir": [0, 1, 0]}
+      }
+    },
+
+    {"command": "sketch.create", "params": {"name": "Key shank profile", "plane": "XZ", "offset": "griff_start"}},
+    {
+      "command": "sketch.rectangle.center",
+      "params": {"center": [0, "-balken_hoehe / 2"], "corner": ["komisen_querschnitt / 2", "(komisen_querschnitt - balken_hoehe) / 2"]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Straight square key", "sketch": "Key shank profile", "body_name": "komisen",
+        "operation": "new", "distance": "spitze_start - griff_start"
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Lead-in taper", "sketch": "Key shank profile", "operation": "join", "targets": ["komisen"],
+        "start_offset": "spitze_start - griff_start", "distance": "komisen_spitze_laenge", "taper": "spitze_winkel"
+      }
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["halbholz"], "color": "#bf8e5e"}},
+    {"command": "appearance.assign", "params": {"bodies": ["gegenholz"], "color": "#dcb480"}},
+    {"command": "appearance.assign", "params": {"bodies": ["komisen"], "color": "#815434"}}
+  ]
+}

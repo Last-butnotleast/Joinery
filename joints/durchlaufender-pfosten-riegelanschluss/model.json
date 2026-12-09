@@ -1,0 +1,106 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "pfosten_tiefe", "expression": "30 mm", "favorite": true, "comment": "Post depth along the rail (X); greater than the notch length."}},
+    {"command": "parameters.add", "params": {"name": "pfosten_breite", "expression": "30 mm", "favorite": true, "comment": "Post width across the channel (Y); leave wood on both sides."}},
+    {"command": "parameters.add", "params": {"name": "pfosten_hoehe", "expression": "105 mm", "favorite": true, "comment": "Post height above Z = 0; leave wood above the channel."}},
+    {"command": "parameters.add", "params": {"name": "riegel_laenge", "expression": "96 mm", "favorite": true, "comment": "Rail length along X; long enough to project beyond both wedge heads."}},
+    {"command": "parameters.add", "params": {"name": "riegel_breite", "expression": "10 mm", "favorite": true, "comment": "Rail and wedge width along Y."}},
+    {"command": "parameters.add", "params": {"name": "riegel_hoehe", "expression": "32 mm", "favorite": true, "comment": "Rail height before notching."}},
+    {"command": "parameters.add", "params": {"name": "riegel_unterkante", "expression": "35 mm", "favorite": true, "comment": "Height of the rail bottom in the lowered, assembled position."}},
+    {"command": "parameters.add", "params": {"name": "ausklinkung_breite", "expression": "24 mm", "favorite": true, "comment": "Length of the central underside notch along X."}},
+    {"command": "parameters.add", "params": {"name": "ausklinkung_tiefe", "expression": "4 mm", "favorite": true, "comment": "Notch depth along Z; less than the rail height."}},
+    {"command": "parameters.add", "params": {"name": "spiel", "expression": "0.15 mm", "favorite": true, "comment": "Clearance at the channel cheeks and floor and at the notch shoulders. The notch roof bears on the key."}},
+    {"command": "parameters.add", "params": {"name": "keil_spitze", "expression": "1.2 mm", "favorite": true, "comment": "Thickness of the entering end of each wedge."}},
+    {"command": "parameters.add", "params": {"name": "keil_kopf", "expression": "5.4 mm", "favorite": true, "comment": "Thickness of the exposed end; greater than the tip thickness."}},
+    {"command": "parameters.add", "params": {"name": "keil_ueberstand", "expression": "6 mm", "favorite": true, "comment": "Projection of each head beyond its entry face when installed."}},
+
+    {"command": "parameters.add", "params": {"name": "halbpfosten", "expression": "pfosten_tiefe / 2"}},
+    {"command": "parameters.add", "params": {"name": "auflager_breite", "expression": "ausklinkung_breite - 2 * spiel", "comment": "Length of the key left standing in the channel floor."}},
+    {"command": "parameters.add", "params": {"name": "auflager_oberkante", "expression": "riegel_unterkante + ausklinkung_tiefe"}},
+    {"command": "parameters.add", "params": {"name": "kanal_breite", "expression": "riegel_breite + 2 * spiel"}},
+    {"command": "parameters.add", "params": {"name": "kanal_boden", "expression": "riegel_unterkante - spiel"}},
+    {"command": "parameters.add", "params": {"name": "riegel_oberkante", "expression": "riegel_unterkante + riegel_hoehe"}},
+    {"command": "parameters.add", "params": {"name": "keil_laenge", "expression": "pfosten_tiefe + keil_ueberstand"}},
+    {"command": "parameters.add", "params": {"name": "keil_gefaelle", "expression": "(keil_kopf - keil_spitze) / keil_laenge", "unit": ""}},
+    {"command": "parameters.add", "params": {"name": "keilpaket_hoehe", "expression": "2 * keil_spitze + keil_gefaelle * pfosten_tiefe", "comment": "The two tapers fill a constant gap inside the post. Keep this at least as large as the wedge head and the threading lift plus clearance."}},
+    {"command": "parameters.add", "params": {"name": "kanal_decke", "expression": "riegel_oberkante + keilpaket_hoehe"}},
+    {"command": "parameters.add", "params": {"name": "einfuehrhub", "expression": "ausklinkung_tiefe + spiel", "comment": "Raise the rail by this much for threading above the key."}},
+    {"command": "parameters.add", "params": {"name": "cut_overrun", "expression": "0.01 mm", "comment": "Extends cutters beyond the stock without changing the finished geometry."}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Form post blank", "body_name": "pfosten",
+        "length": "pfosten_tiefe", "width": "pfosten_breite", "height": "pfosten_hoehe",
+        "corner": ["-halbpfosten", "-pfosten_breite / 2", 0]
+      }
+    },
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Channel with retained floor key (X, -Z)"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["-halbpfosten - cut_overrun", "-kanal_decke"],
+        ["halbpfosten + cut_overrun", "-kanal_decke"],
+        ["halbpfosten + cut_overrun", "-kanal_boden"],
+        ["auflager_breite / 2", "-kanal_boden"],
+        ["auflager_breite / 2", "-auflager_oberkante"],
+        ["-auflager_breite / 2", "-auflager_oberkante"],
+        ["-auflager_breite / 2", "-kanal_boden"],
+        ["-halbpfosten - cut_overrun", "-kanal_boden"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Cut through-channel around key", "direction": "symmetric", "distance": "kanal_breite",
+        "operation": "cut", "targets": ["pfosten"]
+      }
+    },
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Form continuous rail blank", "body_name": "riegel",
+        "length": "riegel_laenge", "width": "riegel_breite", "height": "riegel_hoehe",
+        "corner": ["-riegel_laenge / 2", "-riegel_breite / 2", "riegel_unterkante"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Notch the rail underside", "operation": "cut", "targets": ["riegel"],
+        "length": "ausklinkung_breite", "width": "riegel_breite + 2 * cut_overrun", "height": "ausklinkung_tiefe + cut_overrun",
+        "corner": ["-ausklinkung_breite / 2", "-riegel_breite / 2 - cut_overrun", "riegel_unterkante - cut_overrun"]
+      }
+    },
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "offset": 0, "name": "Lower wedge taper (X, -Z)"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["-halbpfosten", "-riegel_oberkante"],
+        ["-halbpfosten + keil_laenge", "-riegel_oberkante"],
+        ["-halbpfosten + keil_laenge", "-(riegel_oberkante + keil_kopf)"],
+        ["-halbpfosten", "-(riegel_oberkante + keil_spitze)"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {"name": "Form lower wedge", "body_name": "keil_rechts", "direction": "symmetric", "distance": "riegel_breite", "operation": "new"}
+    },
+    {
+      "command": "solid.pattern.circular",
+      "params": {
+        "name": "Turn identical wedge over for opposite insertion",
+        "bodies": ["keil_rechts"], "body_name": "keil_links", "count": 2, "angle": "180 deg",
+        "axis": {"origin": [0, 0, "(riegel_oberkante + kanal_decke) / 2"], "dir": [0, 1, 0]}
+      }
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["pfosten"], "color": "#bd8b59"}},
+    {"command": "appearance.assign", "params": {"bodies": ["riegel"], "color": "#e8c99e"}},
+    {"command": "appearance.assign", "params": {"bodies": ["keil_rechts"], "color": "#936541"}},
+    {"command": "appearance.assign", "params": {"bodies": ["keil_links"], "color": "#aa7549"}}
+  ]
+}

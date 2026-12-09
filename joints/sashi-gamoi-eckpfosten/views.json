@@ -1,0 +1,7 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "XY", "at": "bolzen_a_z", "save": "Upper tier through komisen A"}},
+    {"command": "inspect.section", "params": {"plane": "XY", "at": "bolzen_b_z", "save": "Lower tier through komisen B"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

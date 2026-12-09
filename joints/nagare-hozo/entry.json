@@ -1,0 +1,65 @@
+{
+  "title": "Nagare-hozo",
+  "family": "Mortise and tenon",
+  "summary": "A diagonal brace seats against two angled faces while a narrow tenon slides into a blind mortise along the brace axis.",
+  "tags": ["Angled brace", "Sloped tenon", "Illustrative model"],
+  "parts": [
+    {"id": "auflager", "label": "Support", "description": "Receives the brace foot and its tenon", "grainDirection": [1, 0, 0]},
+    {"id": "strebe", "label": "Brace", "description": "Carries the two-faced foot and the narrow sloping tenon", "grainDirection": [1, 0, 1]}
+  ],
+  "dimensions": [
+    {"label": "Brace angle", "format": "{streben_winkel} above the support face"},
+    {"label": "Seat depth", "format": "{versatz_tiefe} below the support face"},
+    {"label": "Tenon", "format": "{zapfen_breite} wide × {zapfen_laenge} along the brace axis"},
+    {"label": "Clearance", "format": "{spiel} per side at the mortise and across the seat"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "The brace on its seat",
+      "text": "The brace foot bears against the thrust face and the inclined seat. The tenon is hidden inside the support.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "The foot and its recess",
+      "text": "The brace is drawn back along its length so you can see the tenon, the two seat faces, and the mouth of the mortise.",
+      "caption": "Exploded pose · Brace withdrawn along its axis"
+    },
+    "section": {
+      "title": "Through the sloping tenon",
+      "text": "The centre cut shows the angle of the tenon and the wood left below its blind mortise.",
+      "caption": "Centre section · XZ plane at Y = 0",
+      "alt": "Hatched centre section showing the diagonal brace, its sloping tenon inside the support, and the wood below the blind mortise."
+    },
+    "assembly": {"caption": "Assembly sequence · The support stays fixed"}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"strebe": [29, 0, 29]},
+    "aligned": {"strebe": [14.142135624, 0, 14.142135624]},
+    "engaged": {"strebe": [2.121320344, 0, 2.121320344]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Line up the brace",
+        "instruction": "Hold the brace at its installed angle, with the tenon centred over the mortise and the foot clear of the support.",
+        "pose": "aligned"
+      },
+      {
+        "id": "engage",
+        "title": "Start the tenon",
+        "instruction": "Slide the brace down along its own axis. Guide the tenon into the mortise without pivoting the brace or lowering it vertically.",
+        "pose": "engaged",
+        "transition": "linear"
+      },
+      {
+        "id": "seat",
+        "title": "Seat both faces",
+        "instruction": "Keep sliding on the same line until the end of the foot meets the thrust face and its underside rests on the inclined seat.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

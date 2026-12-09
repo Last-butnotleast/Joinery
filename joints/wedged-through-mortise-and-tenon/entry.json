@@ -1,0 +1,85 @@
+{
+  "title": "Wedged through mortise and tenon",
+  "family": "Mortise and tenon",
+  "summary": "The post’s tenon projects below the beam, where a removable tapered key slides sideways through it.",
+  "tags": ["through", "wedged", "tusk tenon", "knock-down"],
+  "parts": [
+    {
+      "id": "beam",
+      "label": "Beam",
+      "description": "A square mortise opens on both the top and the underside.",
+      "grainDirection": [1, 0, 0]
+    },
+    {
+      "id": "post",
+      "label": "Post",
+      "description": "The shoulders seat on the beam while the slotted end of the tenon projects below it.",
+      "grainDirection": [0, 0, 1]
+    },
+    {
+      "id": "wedge",
+      "label": "Tapered key",
+      "description": "A separate wooden wedge passes thin end first through the slot in the tenon.",
+      "grainDirection": [0, 1, 0]
+    }
+  ],
+  "dimensions": [
+    {"label": "Beam thickness", "format": "{beam_height}"},
+    {"label": "Square tenon", "format": "{tenon_width} × {tenon_width}"},
+    {"label": "Tenon below the beam", "format": "{tenon_projection}"},
+    {"label": "Key length", "format": "{key_length}"},
+    {"label": "Key thickness, thick to thin", "format": "{key_thick_end} → {key_thin_end}"},
+    {"label": "Mortise clearance per cheek", "format": "{clearance}"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "Key in place",
+      "text": "The post shoulders sit on top of the beam. The tenon and the two ends of the key are exposed underneath.",
+      "caption": "The key crosses the tenon just below the beam."
+    },
+    "exploded": {
+      "title": "Three separate pieces",
+      "text": "The post is lifted to reveal the through mortise. The key is set aside so the slot and the key’s taper can be seen separately.",
+      "caption": "The key is offset here for visibility, not lined up for insertion."
+    },
+    "section": {
+      "title": "Section along the key",
+      "text": "The cut follows the insertion axis. The key’s flat face runs just under the beam; its sloping face follows the floor of the slot.",
+      "caption": "The section shows the shoulder above the beam and the tapered key below it.",
+      "alt": "Cutaway through the middle of the joint, showing the vertical tenon passing through the beam and the horizontal key tapering to its thin end."
+    },
+    "assembly": {
+      "caption": "Seat the post vertically, then slide the key horizontally."
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"post": [0, 0, 145], "wedge": [115, 30, 145]},
+    "post-aligned": {"post": [0, 0, 125], "wedge": [0, -110, 0]},
+    "post-seated": {"wedge": [0, -110, 0]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align the tenon",
+        "instruction": "Hold the post squarely above the through mortise. Leave the key parked to one side with its thin end pointing toward the joint.",
+        "pose": "post-aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Seat the post",
+        "instruction": "Lower the tenon straight through the beam until the shoulders rest on top and the slot is exposed underneath.",
+        "pose": "post-seated",
+        "transition": "linear"
+      },
+      {
+        "id": "key",
+        "title": "Slide in the key",
+        "instruction": "Feed the thin end sideways into the exposed slot. Continue on the same line until the key is in place.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 1,
+  "id": "shiho-sashi",
+  "title": "Shihō-sashi four-way joint",
+  "family": "Mortise and tenon",
+  "summary": "Four rails meet a square post in a cross. One long stave passes above the other, and each projecting end is locked by two shachi wedges.",
+  "tags": [
+    "Japanese",
+    "post and rail",
+    "through tenon",
+    "wedged"
+  ],
+  "parts": [
+    {
+      "id": "pfosten",
+      "label": "Post",
+      "description": "Two through mortises cross at different heights. Shallow pockets around them receive the tabs and bearing steps of all four rails."
+    },
+    {
+      "id": "stabzapfenriegel_oben",
+      "label": "Upper stave rail (−X)",
+      "description": "Its long integral stave passes straight through the upper mortise and has two staggered wedge notches at the projecting end."
+    },
+    {
+      "id": "aufnahmeriegel_oben",
+      "label": "Upper receiving rail (+X)",
+      "description": "A blind socket takes the end of the upper stave. Its wedge slots open on the top face."
+    },
+    {
+      "id": "stabzapfenriegel_unten",
+      "label": "Lower stave rail (−Y)",
+      "description": "The same rail is turned over and set at right angles to the first, so its stave passes underneath."
+    },
+    {
+      "id": "aufnahmeriegel_unten",
+      "label": "Lower receiving rail (+Y)",
+      "description": "The inverted receiving rail sockets onto the lower stave. Its wedge slots open on the underside."
+    },
+    {
+      "id": "keil_oben_fern",
+      "label": "Upper far shachi (−Y flank)",
+      "description": "Enters from above at the slot farther from the post."
+    },
+    {
+      "id": "keil_oben_nah",
+      "label": "Upper near shachi (+Y flank)",
+      "description": "Enters from above at the nearer slot, skewed the opposite way in plan."
+    },
+    {
+      "id": "keil_unten_fern",
+      "label": "Lower far shachi (−X flank)",
+      "description": "Enters from below at the slot farther from the post."
+    },
+    {
+      "id": "keil_unten_nah",
+      "label": "Lower near shachi (+X flank)",
+      "description": "Enters from below at the nearer slot. In the foot-flush variant both lower wedge heads are shortened, without changing their taper."
+    }
+  ],
+  "dimensions": [
+    {
+      "label": "Square post, side × height",
+      "value": "34 mm × 110 mm"
+    },
+    {
+      "label": "Each rail, exposed length × breadth × height",
+      "value": "60 mm × 34 mm × 42 mm"
+    },
+    {
+      "label": "Rail band underside above post foot",
+      "value": "34 mm"
+    },
+    {
+      "label": "Each stave, width × height × projection beyond post",
+      "value": "12 mm × 17.1 mm × 34 mm"
+    },
+    {
+      "label": "Nominal web between staves",
+      "value": "3 mm"
+    },
+    {
+      "label": "Shachi length, upper / lower",
+      "value": "28.5 mm / 28.5 mm"
+    },
+    {
+      "label": "Shachi thickness; plan skew",
+      "value": "3.2 mm; 15 deg"
+    },
+    {
+      "label": "Clearance per relieved face",
+      "value": "0.15 mm"
+    }
+  ],
+  "views": {
+    "assembled": {
+      "title": "One rail band, two staves",
+      "text": "The four shoulders sit at the same height. Inside the post the two staves cross without touching; each joins its own pair of rails.",
+      "caption": "Two wedge heads are visible on top of the +X rail. The matching pair is under the +Y rail."
+    },
+    "exploded": {
+      "title": "Two opposed rail pairs and four wedges",
+      "text": "Look for the two long staves, the tabs on both sides of each shoulder, and the two staggered wedge slots in each receiver. These display offsets separate the parts for inspection rather than showing their insertion paths.",
+      "caption": "The +Y receiver is the inverted counterpart of the +X receiver."
+    },
+    "section": {
+      "title": "Plan section through the upper stave",
+      "text": "Follow the upper stave through the post into the receiving socket. Its two wedge slots are staggered and skewed in opposite directions. The crossing stave runs in the tier below this cut.",
+      "caption": "The native SolidCraft file includes a second section through the lower stave and its wedge pair.",
+      "alt": "Horizontal cutaway of four rails meeting at a post, showing a long upper stave and two dark wedges in its receiving rail."
+    },
+    "assembly": {
+      "caption": "Insert both staves, slide on their receivers, then drive the upper wedges down and the lower wedges up."
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "stabzapfenriegel_oben": [
+        -0.083,
+        0.009,
+        0.007
+      ],
+      "aufnahmeriegel_oben": [
+        0.048,
+        0.006,
+        -0.007
+      ],
+      "stabzapfenriegel_unten": [
+        -0.007,
+        -0.009,
+        0.083
+      ],
+      "aufnahmeriegel_unten": [
+        0.007,
+        -0.006,
+        -0.048
+      ],
+      "keil_oben_fern": [
+        0.017,
+        0.034,
+        0.015
+      ],
+      "keil_oben_nah": [
+        0.006,
+        0.03,
+        -0.013
+      ],
+      "keil_unten_fern": [
+        0.032,
+        -0.031,
+        0.052
+      ],
+      "keil_unten_nah": [
+        0.047,
+        -0.033,
+        0.042
+      ]
+    },
+    "aligned": {
+      "stabzapfenriegel_oben": [
+        -0.076,
+        0,
+        0
+      ],
+      "stabzapfenriegel_unten": [
+        0,
+        0,
+        0.076
+      ],
+      "aufnahmeriegel_oben": [
+        0.042,
+        0,
+        0
+      ],
+      "aufnahmeriegel_unten": [
+        0,
+        0,
+        -0.042
+      ],
+      "keil_oben_fern": [
+        0,
+        0.0405,
+        0
+      ],
+      "keil_oben_nah": [
+        0,
+        0.0405,
+        0
+      ],
+      "keil_unten_fern": [
+        0,
+        -0.0405,
+        0
+      ],
+      "keil_unten_nah": [
+        0,
+        -0.0405,
+        0
+      ]
+    },
+    "upper-stave-seated": {
+      "stabzapfenriegel_unten": [
+        0,
+        0,
+        0.076
+      ],
+      "aufnahmeriegel_oben": [
+        0.042,
+        0,
+        0
+      ],
+      "aufnahmeriegel_unten": [
+        0,
+        0,
+        -0.042
+      ],
+      "keil_oben_fern": [
+        0,
+        0.0405,
+        0
+      ],
+      "keil_oben_nah": [
+        0,
+        0.0405,
+        0
+      ],
+      "keil_unten_fern": [
+        0,
+        -0.0405,
+        0
+      ],
+      "keil_unten_nah": [
+        0,
+        -0.0405,
+        0
+      ]
+    },
+    "both-staves-seated": {
+      "aufnahmeriegel_oben": [
+        0.042,
+        0,
+        0
+      ],
+      "aufnahmeriegel_unten": [
+        0,
+        0,
+        -0.042
+      ],
+      "keil_oben_fern": [
+        0,
+        0.0405,
+        0
+      ],
+      "keil_oben_nah": [
+        0,
+        0.0405,
+        0
+      ],
+      "keil_unten_fern": [
+        0,
+        -0.0405,
+        0
+      ],
+      "keil_unten_nah": [
+        0,
+        -0.0405,
+        0
+      ]
+    },
+    "upper-receiver-open": {
+      "aufnahmeriegel_oben": [
+        0.00045,
+        0,
+        0
+      ],
+      "aufnahmeriegel_unten": [
+        0,
+        0,
+        -0.042
+      ],
+      "keil_oben_fern": [
+        0,
+        0.0405,
+        0
+      ],
+      "keil_oben_nah": [
+        0,
+        0.0405,
+        0
+      ],
+      "keil_unten_fern": [
+        0,
+        -0.0405,
+        0
+      ],
+      "keil_unten_nah": [
+        0,
+        -0.0405,
+        0
+      ]
+    },
+    "both-receivers-open": {
+      "aufnahmeriegel_oben": [
+        0.00045,
+        0,
+        0
+      ],
+      "aufnahmeriegel_unten": [
+        0,
+        0,
+        -0.00045
+      ],
+      "keil_oben_fern": [
+        0,
+        0.0405,
+        0
+      ],
+      "keil_oben_nah": [
+        0,
+        0.0405,
+        0
+      ],
+      "keil_unten_fern": [
+        0,
+        -0.0405,
+        0
+      ],
+      "keil_unten_nah": [
+        0,
+        -0.0405,
+        0
+      ]
+    },
+    "upper-wedges-engaged": {
+      "aufnahmeriegel_oben": [
+        0.00045,
+        0,
+        0
+      ],
+      "aufnahmeriegel_unten": [
+        0,
+        0,
+        -0.00045
+      ],
+      "keil_oben_fern": [
+        0,
+        0.0030969996805393254,
+        0
+      ],
+      "keil_oben_nah": [
+        0,
+        0.0030969996805393254,
+        0
+      ],
+      "keil_unten_fern": [
+        0,
+        -0.0405,
+        0
+      ],
+      "keil_unten_nah": [
+        0,
+        -0.0405,
+        0
+      ]
+    },
+    "both-wedge-pairs-engaged": {
+      "aufnahmeriegel_oben": [
+        0.00045,
+        0,
+        0
+      ],
+      "aufnahmeriegel_unten": [
+        0,
+        0,
+        -0.00045
+      ],
+      "keil_oben_fern": [
+        0,
+        0.0030969996805393254,
+        0
+      ],
+      "keil_oben_nah": [
+        0,
+        0.0030969996805393254,
+        0
+      ],
+      "keil_unten_fern": [
+        0,
+        -0.0030969996805393254,
+        0
+      ],
+      "keil_unten_nah": [
+        0,
+        -0.0030969996805393254,
+        0
+      ]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align the crossed rails",
+        "instruction": "Line up the −X stave with the upper mortise and the −Y stave with the lower mortise. Leave the receivers back and keep both wedge pairs clear.",
+        "pose": "aligned"
+      },
+      {
+        "id": "insert-upper-stave",
+        "title": "Insert the upper stave",
+        "instruction": "Slide the stave rail in from −X and seat its shoulder. The notched end projects beyond the opposite post face.",
+        "pose": "upper-stave-seated",
+        "transition": "linear"
+      },
+      {
+        "id": "insert-lower-stave",
+        "title": "Cross underneath with the lower stave",
+        "instruction": "Slide the inverted rail in from −Y. Its stave passes beneath the first one, without changing the exterior height of the rail.",
+        "pose": "both-staves-seated",
+        "transition": "linear"
+      },
+      {
+        "id": "slide-upper-receiver",
+        "title": "Slide on the upper receiver",
+        "instruction": "Bring the +X socket over the upper stave. Stop just short of the post with its two keyways facing up.",
+        "pose": "upper-receiver-open",
+        "transition": "linear"
+      },
+      {
+        "id": "slide-lower-receiver",
+        "title": "Slide on the lower receiver",
+        "instruction": "Bring the +Y socket over the lower stave. Leave the same small shoulder gap, with the keyways facing down.",
+        "pose": "both-receivers-open",
+        "transition": "linear"
+      },
+      {
+        "id": "start-upper-shachi",
+        "title": "Start the upper wedges from above",
+        "instruction": "Match the near and far shachi to the two staggered slots. Lower the narrow tips into the keyways while leaving the shoulder gap open.",
+        "pose": "upper-wedges-engaged",
+        "transition": "linear"
+      },
+      {
+        "id": "start-lower-shachi",
+        "title": "Start the lower wedges from below",
+        "instruction": "Feed the two lower shachi upward, narrow ends first. Keep access beneath the rail pair while starting the wedges.",
+        "pose": "both-wedge-pairs-engaged",
+        "transition": "linear"
+      },
+      {
+        "id": "lock-receivers",
+        "title": "Draw both receiving rails home",
+        "instruction": "Continue driving the upper pair down and the lower pair up while allowing each receiving rail to slide toward the post. Both shoulders close.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  },
+  "woodGrain": {
+    "pfosten": [
+      0,
+      1,
+      0
+    ],
+    "stabzapfenriegel_oben": [
+      1,
+      0,
+      0
+    ],
+    "aufnahmeriegel_oben": [
+      1,
+      0,
+      0
+    ],
+    "stabzapfenriegel_unten": [
+      0,
+      0,
+      -1
+    ],
+    "aufnahmeriegel_unten": [
+      0,
+      0,
+      -1
+    ],
+    "keil_oben_fern": [
+      0,
+      1,
+      0
+    ],
+    "keil_oben_nah": [
+      0,
+      1,
+      0
+    ],
+    "keil_unten_fern": [
+      0,
+      1,
+      0
+    ],
+    "keil_unten_nah": [
+      0,
+      1,
+      0
+    ]
+  },
+  "model": "joint.glb",
+  "poster": "poster.png",
+  "section": "section.png",
+  "downloads": {
+    "step": "joint.step",
+    "solidcraft": "joint.sc"
+  }
+}

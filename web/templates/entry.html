@@ -1,0 +1,83 @@
+      <header class="entry-header">
+        <p class="eyebrow"><a href="{{home}}">Joint library</a> <span aria-hidden="true">/</span> {{family}}</p>
+        <h1>{{title}}</h1>
+        <p class="intro">{{summary}}</p>
+        {{tags}}
+      </header>
+
+      <section class="workbench" id="model" aria-label="Joint views">
+        <div class="view-bar" role="group" aria-label="Choose a joint view" hidden>
+          <button type="button" data-view="assembled" aria-pressed="true">Assembled</button>
+          <button type="button" data-view="exploded" aria-pressed="false">Exploded</button>
+          <button type="button" data-view="section" aria-pressed="false">Cross-section</button>
+          <button type="button" data-view="assembly" aria-pressed="false">Assembly</button>
+        </div>
+        <div class="bench-grid">
+          <figure class="model-figure">
+            <div id="viewport" class="viewport" data-manifest="{{manifest}}">
+              <img id="poster" class="view-image" src="{{poster}}" width="1000" height="650" alt="{{posterAlt}}">
+              <img id="section-image" class="view-image" src="{{section}}" width="1000" height="650" alt="{{sectionAlt}}" loading="lazy" hidden>
+              <p id="status" role="status" hidden>Loading interactive model…</p>
+              <button type="button" id="reset-camera" class="reset" hidden>Reset camera</button>
+            </div>
+            <figcaption id="view-caption">{{caption}}</figcaption>
+          </figure>
+
+          <div class="view-sidebar">
+            <div id="view-detail">
+              <p class="eyebrow">View notes</p>
+              <h2 id="view-title">{{viewTitle}}</h2>
+              <p id="view-text">{{viewText}}</p>
+              <dl class="part-list">
+                {{parts}}
+              </dl>
+            </div>
+
+            <div id="assembly-panel" hidden>
+              <p class="eyebrow" id="step-count">Assembly</p>
+              <h2>Putting it together</h2>
+              <ol id="step-list" class="step-list" aria-label="Assembly steps"></ol>
+              <p id="instruction" aria-live="polite"></p>
+              <div id="scrub" hidden>
+                <div class="progress-label">
+                  <label for="progress">Step progress</label>
+                  <output for="progress" id="progress-value">100%</output>
+                </div>
+                <input id="progress" type="range" min="0" max="100" value="100">
+              </div>
+              <div class="step-actions">
+                <button type="button" id="previous">Previous</button>
+                <button type="button" id="next">Next step <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="entry-grid">
+        <article class="article" id="notes">
+          <p class="eyebrow">Joint notes</p>
+          {{article}}
+        </article>
+
+        <aside class="entry-sidebar">
+          <section class="info-card" aria-labelledby="dimension-title">
+            <p class="eyebrow">Default model</p>
+            <h2 id="dimension-title">Dimensions</h2>
+            <dl class="data-list">
+              {{dimensions}}
+            </dl>
+          </section>
+
+          <section class="info-card" id="downloads" aria-labelledby="download-title">
+            <p class="eyebrow">Take the model</p>
+            <h2 id="download-title">Downloads</h2>
+            <ul class="downloads">
+              <li><a href="{{step}}" download="{{id}}.step"><span><strong>CAD solids</strong><small>Neutral geometry for CAD</small></span><b>STEP</b></a></li>
+              <li><a href="{{solidcraft}}" download="{{id}}.sc"><span><strong>SolidCraft model</strong><small>Editable parameters and views</small></span><b>SC</b></a></li>
+              <li><a href="{{model}}" download><span><strong>3D model</strong><small>Named meshes for viewers</small></span><b>GLB</b></a></li>
+              <li><a href="{{manifest}}" download><span><strong>Joint data</strong><small>Poses and assembly steps</small></span><b>JSON</b></a></li>
+            </ul>
+          </section>
+        </aside>
+      </div>

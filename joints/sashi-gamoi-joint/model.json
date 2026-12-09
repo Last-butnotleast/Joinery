@@ -1,0 +1,142 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "pfosten_tiefe", "expression": "30 mm", "favorite": true, "comment": "Post depth along X. Leave wood beyond the blind mortise."}},
+    {"command": "parameters.add", "params": {"name": "pfosten_breite", "expression": "30 mm", "favorite": true, "comment": "Post breadth along Y. Leave a cheek at each side of the upper tenon."}},
+    {"command": "parameters.add", "params": {"name": "pfosten_hoehe", "expression": "120 mm", "favorite": true, "comment": "Post height from Z = 0."}},
+    {"command": "parameters.add", "params": {"name": "riegel_laenge", "expression": "32 mm", "favorite": true, "comment": "Lintel length from the exposed end to the shoulder at X = 0, excluding the tenon."}},
+    {"command": "parameters.add", "params": {"name": "riegel_breite", "expression": "24 mm", "favorite": true, "comment": "Lintel breadth along Y."}},
+    {"command": "parameters.add", "params": {"name": "riegel_hoehe", "expression": "66 mm", "favorite": true, "comment": "Lintel height along Z."}},
+    {"command": "parameters.add", "params": {"name": "riegel_unterkante", "expression": "22 mm", "favorite": true, "comment": "Lintel underside. Use 0 mm for foot-flush or pfosten_hoehe - riegel_hoehe for head-flush placement."}},
+
+    {"command": "parameters.add", "params": {"name": "zapfen_tiefe_oben", "expression": "24 mm", "favorite": true, "comment": "Upper tenon projection along +X. Keep it longer and at least as broad as the lower tenon."}},
+    {"command": "parameters.add", "params": {"name": "zapfen_breite_oben", "expression": "12 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "zapfen_hoehe_oben", "expression": "36 mm", "favorite": true, "comment": "Distance from the lintel top down to the step, before applying the post end margin."}},
+    {"command": "parameters.add", "params": {"name": "zapfen_tiefe_unten", "expression": "12 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "zapfen_breite_unten", "expression": "6 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "zapfen_absatz_unten", "expression": "3 mm", "comment": "Minimum distance from the lintel underside to the bottom of the lower tenon."}},
+    {"command": "parameters.add", "params": {"name": "rand_am_pfostenende", "expression": "3 mm", "comment": "Minimum tenon distance from either post end, before mortise clearance."}},
+    {"command": "parameters.add", "params": {"name": "zapfen_spiel", "expression": "0.15 mm", "favorite": true, "comment": "Relief per mortise wall, except at the open shoulder."}},
+
+    {"command": "parameters.add", "params": {"name": "komisen_breite_spitze", "expression": "2.3 mm", "favorite": true, "comment": "Peg width along X at the leading end (-Y)."}},
+    {"command": "parameters.add", "params": {"name": "komisen_breite_kopf", "expression": "5 mm", "favorite": true, "comment": "Peg width along X at the head (+Y)."}},
+    {"command": "parameters.add", "params": {"name": "komisen_hoehe", "expression": "3 mm", "favorite": true, "comment": "Constant peg height along Z."}},
+    {"command": "parameters.add", "params": {"name": "komisen_ueberstand", "expression": "3 mm", "comment": "Peg overhang at each side of the post in the seated pose."}},
+    {"command": "parameters.add", "params": {"name": "komisen_spiel", "expression": "0.15 mm", "favorite": true, "comment": "Vertical relief and X relief on the non-bearing wall of each channel only."}},
+
+    {"command": "parameters.add", "params": {"name": "riegel_oben", "expression": "riegel_unterkante + riegel_hoehe"}},
+    {"command": "parameters.add", "params": {"name": "stufe", "expression": "riegel_oben - zapfen_hoehe_oben"}},
+    {"command": "parameters.add", "params": {"name": "zapfen_oben", "expression": "min(riegel_oben, pfosten_hoehe - rand_am_pfostenende)"}},
+    {"command": "parameters.add", "params": {"name": "zapfen_unten", "expression": "max(riegel_unterkante + zapfen_absatz_unten, rand_am_pfostenende)"}},
+    {"command": "parameters.add", "params": {"name": "zapfen_obere_hoehe", "expression": "zapfen_oben - stufe"}},
+    {"command": "parameters.add", "params": {"name": "zapfen_untere_hoehe", "expression": "stufe - zapfen_unten"}},
+    {"command": "parameters.add", "params": {"name": "bolzen_z", "expression": "(stufe + zapfen_oben) / 2"}},
+    {"command": "parameters.add", "params": {"name": "bolzen_laenge", "expression": "pfosten_breite + 2 * komisen_ueberstand"}},
+    {"command": "parameters.add", "params": {"name": "loch_halbhoehe", "expression": "komisen_hoehe / 2 + komisen_spiel"}},
+    {"command": "parameters.add", "params": {"name": "loch_x", "expression": "(zapfen_tiefe_oben - komisen_breite_kopf) / 2", "comment": "Straight bearing line of the peg and post channel."}},
+    {"command": "parameters.add", "params": {"name": "komisen_anstieg", "expression": "(komisen_breite_kopf - komisen_breite_spitze) / bolzen_laenge", "unit": "", "comment": "The peg's increase in X width per unit of +Y. Both transverse channel slopes match it."}},
+    {"command": "parameters.add", "params": {"name": "eps", "expression": "0.01 mm", "comment": "Run cutters past open faces and overlap joins internally; not a fit allowance."}},
+    {"command": "parameters.add", "params": {"name": "pfosten_loch_halbbreite", "expression": "pfosten_breite / 2 + eps"}},
+    {"command": "parameters.add", "params": {"name": "zapfen_loch_halbbreite", "expression": "zapfen_breite_oben / 2 + eps"}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Post blank", "body_name": "pfosten",
+        "length": "pfosten_tiefe", "width": "pfosten_breite", "height": "pfosten_hoehe",
+        "corner": [0, "-pfosten_breite / 2", 0]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Cut upper blind mortise", "operation": "cut", "targets": ["pfosten"],
+        "length": "zapfen_tiefe_oben + zapfen_spiel + eps", "width": "zapfen_breite_oben + 2 * zapfen_spiel",
+        "height": "zapfen_obere_hoehe + 2 * zapfen_spiel",
+        "corner": ["-eps", "-zapfen_breite_oben / 2 - zapfen_spiel", "stufe - zapfen_spiel"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Cut lower blind mortise", "operation": "cut", "targets": ["pfosten"],
+        "length": "zapfen_tiefe_unten + zapfen_spiel + eps", "width": "zapfen_breite_unten + 2 * zapfen_spiel",
+        "height": "zapfen_untere_hoehe + 2 * zapfen_spiel",
+        "corner": ["-eps", "-zapfen_breite_unten / 2 - zapfen_spiel", "zapfen_unten - zapfen_spiel"]
+      }
+    },
+    {"command": "sketch.create", "params": {"name": "Post channel plan", "plane": "XY", "offset": "bolzen_z - loch_halbhoehe"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["loch_x", "-pfosten_loch_halbbreite"],
+        ["loch_x + komisen_breite_spitze + komisen_anstieg * (bolzen_laenge / 2 - pfosten_loch_halbbreite) + komisen_spiel", "-pfosten_loch_halbbreite"],
+        ["loch_x + komisen_breite_spitze + komisen_anstieg * (bolzen_laenge / 2 + pfosten_loch_halbbreite) + komisen_spiel", "pfosten_loch_halbbreite"],
+        ["loch_x", "pfosten_loch_halbbreite"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {"name": "Cut post channel with straight bearing wall", "distance": "2 * loch_halbhoehe", "operation": "cut", "targets": ["pfosten"]}
+    },
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Lintel blank", "body_name": "riegel",
+        "length": "riegel_laenge", "width": "riegel_breite", "height": "riegel_hoehe",
+        "corner": ["-riegel_laenge", "-riegel_breite / 2", "riegel_unterkante"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Join upper tenon", "operation": "join", "targets": ["riegel"],
+        "length": "zapfen_tiefe_oben + eps", "width": "zapfen_breite_oben", "height": "zapfen_obere_hoehe",
+        "corner": ["-eps", "-zapfen_breite_oben / 2", "stufe"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Join lower tenon", "operation": "join", "targets": ["riegel"],
+        "length": "zapfen_tiefe_unten + eps", "width": "zapfen_breite_unten", "height": "zapfen_untere_hoehe + eps",
+        "corner": ["-eps", "-zapfen_breite_unten / 2", "zapfen_unten"]
+      }
+    },
+    {"command": "sketch.create", "params": {"name": "Tenon channel plan", "plane": "XY", "offset": "bolzen_z - loch_halbhoehe"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["loch_x - komisen_spiel", "-zapfen_loch_halbbreite"],
+        ["loch_x + komisen_breite_spitze + komisen_anstieg * (bolzen_laenge / 2 - zapfen_loch_halbbreite)", "-zapfen_loch_halbbreite"],
+        ["loch_x + komisen_breite_spitze + komisen_anstieg * (bolzen_laenge / 2 + zapfen_loch_halbbreite)", "zapfen_loch_halbbreite"],
+        ["loch_x - komisen_spiel", "zapfen_loch_halbbreite"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {"name": "Cut tenon channel with sloping draw wall", "distance": "2 * loch_halbhoehe", "operation": "cut", "targets": ["riegel"]}
+    },
+
+    {"command": "sketch.create", "params": {"name": "Komisen plan", "plane": "XY", "offset": "bolzen_z - komisen_hoehe / 2"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["loch_x", "-bolzen_laenge / 2"],
+        ["loch_x + komisen_breite_spitze", "-bolzen_laenge / 2"],
+        ["loch_x + komisen_breite_kopf", "bolzen_laenge / 2"],
+        ["loch_x", "bolzen_laenge / 2"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {"name": "Form tapered komisen", "body_name": "komisen", "distance": "komisen_hoehe", "operation": "new"}
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["pfosten"], "color": "#c89965"}},
+    {"command": "appearance.assign", "params": {"bodies": ["riegel"], "color": "#e2b783"}},
+    {"command": "appearance.assign", "params": {"bodies": ["komisen"], "color": "#885132"}}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "YZ", "at": 0, "save": "Section along the key"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

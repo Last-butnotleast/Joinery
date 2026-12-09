@@ -1,0 +1,139 @@
+{
+  "title": "Stabzapfenverbindung zweiseitig",
+  "family": "Post and rail",
+  "summary": "Two opposing rails meet through a continuous post. The long tenon of one rail slots into the other, where two wedges draw the shoulders together.",
+  "tags": ["Japanese", "shachi tsugi", "through tenon", "wedged"],
+  "parts": [
+    {
+      "id": "pfosten",
+      "label": "Through post",
+      "description": "A continuous post with a through mortise and shallow sockets for both rail ends.",
+      "grainDirection": [0, 0, 1]
+    },
+    {
+      "id": "stabzapfenriegel",
+      "label": "Tenoned rail",
+      "description": "The male rail. Its rod tenon passes through the post and has a wedge notch on each flank beyond it.",
+      "grainDirection": [1, 0, 0]
+    },
+    {
+      "id": "aufnahmeriegel",
+      "label": "Receiving rail",
+      "description": "The female rail. Its open-top pocket receives the rod tenon, and two tapered channels intersect the pocket.",
+      "grainDirection": [1, 0, 0]
+    },
+    {
+      "id": "keil-nah",
+      "label": "Near wedge",
+      "description": "The wedge farther from the post, angled in plan to cross the near flank of the tenon.",
+      "grainDirection": [0, 0, 1]
+    },
+    {
+      "id": "keil-fern",
+      "label": "Far wedge",
+      "description": "The same wedge shape nearer the post, angled the opposite way to cross the far flank.",
+      "grainDirection": [0, 0, 1]
+    }
+  ],
+  "dimensions": [
+    {"label": "Post (square side × height)", "format": "{pfosten_querschnitt} × {pfosten_hoehe}"},
+    {"label": "Rail length outside post", "format": "{riegel_laenge}"},
+    {"label": "Rail height", "format": "{riegel_hoehe}"},
+    {"label": "Rod tenon (width × height)", "format": "{stab_breite} × {stab_hoehe}"},
+    {"label": "Tenon projection past post", "format": "{stab_ueberstand}"},
+    {"label": "Guide tongue and bearing step depths", "format": "{steckfalz_tiefe} / {lastabsatz_tiefe}"},
+    {"label": "Wedge (thickness × length)", "format": "{keil_dicke} × {keil_laenge}"},
+    {"label": "Wedge angles in plan", "format": "±{keil_planwinkel}"},
+    {"label": "Axial draw as wedges seat", "format": "{zugspalt}"},
+    {"label": "Nominal clearance per side", "format": "{spiel}"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "Two rails, one through tenon",
+      "text": "The post continues above and below the rails. The two wedge heads project from the receiving rail, not from the post.",
+      "caption": "Both wedges lock the rails on the same side of the post."
+    },
+    "exploded": {
+      "title": "A tenoned rail and its receiver",
+      "text": "Compare the long rod tenon on the left with its pocket on the right. Both rails also have short edge guides and a lower central bearing step that fit the post.",
+      "caption": "Parts are offset for visibility, not lined up for assembly."
+    },
+    "section": {
+      "title": "Plan section through both wedge seats",
+      "text": "Just below the rail tops, the section shows the tenon passing through the post and the staggered wedges crossing opposite flanks inside the receiving rail.",
+      "caption": "The wedges are angled in opposite directions in plan, but both are inserted vertically.",
+      "alt": "Horizontal cut through the post and rails showing both diagonal wedges crossing the long tenon at staggered positions."
+    },
+    "assembly": {
+      "caption": "Slide in the tenoned rail, bring up the receiving rail, then lower both wedges and close the remaining gap."
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "stabzapfenriegel": [-80, 0, -6],
+      "aufnahmeriegel": [50, 0, 6],
+      "keil-nah": [16, -14, 36],
+      "keil-fern": [12, 14, 44]
+    },
+    "apart": {
+      "stabzapfenriegel": [-76, 0, 0],
+      "aufnahmeriegel": [42, 0, 0],
+      "keil-nah": [0, 0, 38],
+      "keil-fern": [0, 0, 38]
+    },
+    "tenon-through": {
+      "aufnahmeriegel": [42, 0, 0],
+      "keil-nah": [0, 0, 38],
+      "keil-fern": [0, 0, 38]
+    },
+    "receiver-on": {
+      "aufnahmeriegel": [0.45, 0, 0],
+      "keil-nah": [0, 0, 38],
+      "keil-fern": [0, 0, 38]
+    },
+    "wedges-started": {
+      "aufnahmeriegel": [0.45, 0, 0],
+      "keil-nah": [0, 0, 2.825333041895525],
+      "keil-fern": [0, 0, 2.825333041895525]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Line up the two rails",
+        "instruction": "Keep the post upright, with the rod tenon facing the through mortise and the receiving rail opposite it. Hold both wedges above their channels, narrow ends down.",
+        "pose": "apart"
+      },
+      {
+        "id": "tenon",
+        "title": "Slide the tenon through the post",
+        "instruction": "Push the tenoned rail straight in until its shoulder meets the post. The short guides and lower step enter their sockets while the rod tenon emerges on the opposite side.",
+        "pose": "tenon-through",
+        "transition": "linear"
+      },
+      {
+        "id": "receiver",
+        "title": "Slide on the receiving rail",
+        "instruction": "Slide the receiving rail axially over the exposed rod tenon. Stop just short of closing its shoulder against the post, leaving the small gap for the wedges to take up.",
+        "pose": "receiver-on",
+        "transition": "linear"
+      },
+      {
+        "id": "start-wedges",
+        "title": "Lower both wedges into the channels",
+        "instruction": "Lower each wedge straight down in its own staggered channel. Stop where the tapers meet the receiving rail’s sloped walls.",
+        "pose": "wedges-started",
+        "transition": "linear"
+      },
+      {
+        "id": "draw",
+        "title": "Seat the wedges and close the shoulder",
+        "instruction": "The last bit of wedge travel draws the receiving rail in toward the post. This step shows both wedges descending together while the rail closes the gap.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "XY", "at": "komisen_z", "save": "Lower tier through branch komisen"}},
+    {"command": "inspect.section", "params": {"plane": "XY", "at": "stab_mitte", "save": "Upper tier through stave and shachi"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "XY", "at": "bolzen_z", "save": "Horizontal section through the komisen"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

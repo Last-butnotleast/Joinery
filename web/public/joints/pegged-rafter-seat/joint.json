@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "id": "pegged-rafter-seat",
+  "title": "Pegged rafter seat",
+  "family": "Mortise and tenon",
+  "summary": "A notched rafter bears flat on a wall plate. A wooden peg passes sideways through the plate and the rafter’s hidden tenon.",
+  "tags": [
+    "Roof framing",
+    "Pegged",
+    "Illustrative model"
+  ],
+  "parts": [
+    {
+      "id": "raehm",
+      "label": "Wall plate (Rähm)",
+      "description": "Flat bearing surface with a blind mortise and cross-bore"
+    },
+    {
+      "id": "sparren",
+      "label": "Rafter (Sparren)",
+      "description": "Sloped member with a level seat and vertical tenon"
+    },
+    {
+      "id": "holznagel",
+      "label": "Wooden peg (Holznagel)",
+      "description": "Round peg with a chamfered leading end"
+    }
+  ],
+  "dimensions": [
+    {
+      "label": "Rafter pitch",
+      "value": "12 deg"
+    },
+    {
+      "label": "Horizontal seat run",
+      "value": "38 mm"
+    },
+    {
+      "label": "Tenon",
+      "value": "16 mm along the seat × 12 mm wide × 16 mm deep"
+    },
+    {
+      "label": "Mortise clearance",
+      "value": "0.18 mm per side and below the tenon"
+    },
+    {
+      "label": "Peg and bore",
+      "value": "6 mm peg diameter × 42 mm long; 6.36 mm bore diameter"
+    }
+  ],
+  "views": {
+    "assembled": {
+      "title": "The rafter on its seat",
+      "text": "The level notch rests on the top of the plate. The tenon is hidden; the blunt end of the peg projects on the uphill side.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "The seat, tenon and peg",
+      "text": "The rafter is lifted to reveal the tenon and the opening below it. The peg is withdrawn along the cross-bore.",
+      "caption": "Exploded pose · Rafter lifted, peg pulled to the uphill side"
+    },
+    "section": {
+      "title": "Through the peg’s axis",
+      "text": "The cut passes through the middle of the rafter and along the peg. Look for the blind mortise below the seat and the chamfer at the far face of the plate.",
+      "caption": "Centre section · XZ plane at Y = 0",
+      "alt": "Section along the sloping rafter showing the flat seat, vertical tenon and horizontal peg through the plate."
+    },
+    "assembly": {
+      "caption": "Assembly sequence · Lower the rafter before inserting the peg"
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "sparren": [
+        0,
+        0.044,
+        0
+      ],
+      "holznagel": [
+        0.058,
+        0,
+        0
+      ]
+    },
+    "aligned": {
+      "sparren": [
+        0,
+        0.034,
+        0
+      ],
+      "holznagel": [
+        0.05,
+        0,
+        0
+      ]
+    },
+    "seated": {
+      "holznagel": [
+        0.05,
+        0,
+        0
+      ]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align the rafter",
+        "instruction": "Keep the rafter at its roof pitch and line up the tenon above the mortise. Leave the peg fully withdrawn on the uphill side.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Lower the rafter",
+        "instruction": "Lower it straight down, not along the roof slope, until the seat rests on the plate and the peg holes line up.",
+        "pose": "seated",
+        "transition": "linear"
+      },
+      {
+        "id": "peg",
+        "title": "Insert the peg",
+        "instruction": "Slide the peg horizontally, chamfered end first, through the plate and tenon. The leading end finishes flush with the far face.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  },
+  "woodGrain": {
+    "raehm": [
+      0,
+      0,
+      -1
+    ],
+    "sparren": [
+      0.9781476,
+      0.2079117,
+      0
+    ],
+    "holznagel": [
+      1,
+      0,
+      0
+    ]
+  },
+  "model": "joint.glb",
+  "poster": "poster.png",
+  "section": "section.png",
+  "downloads": {
+    "step": "joint.step",
+    "solidcraft": "joint.sc"
+  }
+}

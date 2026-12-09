@@ -1,0 +1,7 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "XY", "at": "stab_schnitt_oben", "save": "Upper stave and shachi"}},
+    {"command": "inspect.section", "params": {"plane": "XY", "at": "stab_schnitt_unten", "save": "Lower stave and shachi"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

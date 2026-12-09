@@ -1,0 +1,112 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "raehm_laenge", "expression": "112 mm", "favorite": true, "comment": "Wall plate length along Y; greater than the rafter breadth."}},
+    {"command": "parameters.add", "params": {"name": "raehm_breite", "expression": "38 mm", "favorite": true, "comment": "Wall plate breadth along X; also the full horizontal run of the seat."}},
+    {"command": "parameters.add", "params": {"name": "raehm_hoehe", "expression": "32 mm", "favorite": true, "comment": "Wall plate height; the top is the bearing surface."}},
+    {"command": "parameters.add", "params": {"name": "sparren_laenge_x", "expression": "120 mm", "favorite": true, "comment": "Horizontal projected length of the rafter; greater than the plate breadth."}},
+    {"command": "parameters.add", "params": {"name": "sparren_breite", "expression": "30 mm", "favorite": true, "comment": "Rafter breadth along Y."}},
+    {"command": "parameters.add", "params": {"name": "sparren_hoehe", "expression": "28 mm", "favorite": true, "comment": "Rafter thickness normal to the slope; keep greater than raehm_breite * sin(dachneigung)."}},
+    {"command": "parameters.add", "params": {"name": "dachneigung", "expression": "12 deg", "favorite": true, "comment": "Rafter slope above +X. Source slider: 1–40°, subject to the remaining thickness at the heel."}},
+    {"command": "parameters.add", "params": {"name": "zapfen_laenge", "expression": "16 mm", "favorite": true, "comment": "Tenon span along X; with clearance, it must fit within the plate breadth."}},
+    {"command": "parameters.add", "params": {"name": "zapfen_breite", "expression": "12 mm", "favorite": true, "comment": "Tenon span along Y; with clearance, it must fit within the rafter breadth."}},
+    {"command": "parameters.add", "params": {"name": "zapfen_tiefe", "expression": "16 mm", "favorite": true, "comment": "Vertical tenon projection; with bottom clearance, it must be less than the plate height."}},
+    {"command": "parameters.add", "params": {"name": "nagel_durchmesser", "expression": "6 mm", "favorite": true, "comment": "Peg shank diameter; the bore must be smaller than both the tenon breadth and depth."}},
+    {"command": "parameters.add", "params": {"name": "nagel_ueberstand", "expression": "4 mm", "favorite": true, "comment": "Nonnegative peg projection at +X. The chamfered end finishes flush at −X."}},
+    {"command": "parameters.add", "params": {"name": "spiel_je_seite", "expression": "0.18 mm", "favorite": true, "comment": "Nonnegative clearance per mortise side, below the tenon, and radially around the peg."}},
+
+    {"command": "parameters.add", "params": {"name": "sitz_z", "expression": "raehm_hoehe"}},
+    {"command": "parameters.add", "params": {"name": "auflagerhalbe", "expression": "raehm_breite / 2"}},
+    {"command": "parameters.add", "params": {"name": "sparrenhalbe", "expression": "sparren_laenge_x / 2"}},
+    {"command": "parameters.add", "params": {"name": "sparren_unterkante_links", "expression": "sitz_z - (sparrenhalbe + auflagerhalbe) * tan(dachneigung)", "comment": "Unnotched underside at the low (−X) end. The underside meets the seat level at +auflagerhalbe."}},
+    {"command": "parameters.add", "params": {"name": "sparren_unterkante_rechts", "expression": "sitz_z + (sparrenhalbe - auflagerhalbe) * tan(dachneigung)"}},
+    {"command": "parameters.add", "params": {"name": "sparren_hoehe_z", "expression": "sparren_hoehe / cos(dachneigung)", "comment": "Vertical separation between the parallel sloping edges."}},
+    {"command": "parameters.add", "params": {"name": "mortise_x", "expression": "zapfen_laenge + 2 * spiel_je_seite"}},
+    {"command": "parameters.add", "params": {"name": "mortise_y", "expression": "zapfen_breite + 2 * spiel_je_seite"}},
+    {"command": "parameters.add", "params": {"name": "mortise_depth", "expression": "zapfen_tiefe + spiel_je_seite"}},
+    {"command": "parameters.add", "params": {"name": "nagel_z", "expression": "sitz_z - zapfen_tiefe / 2"}},
+    {"command": "parameters.add", "params": {"name": "nagel_laenge", "expression": "raehm_breite + nagel_ueberstand"}},
+    {"command": "parameters.add", "params": {"name": "nagel_radius", "expression": "nagel_durchmesser / 2"}},
+    {"command": "parameters.add", "params": {"name": "bore_diameter", "expression": "nagel_durchmesser + 2 * spiel_je_seite"}},
+    {"command": "parameters.add", "params": {"name": "nagelspitze", "expression": "1.2 mm", "comment": "Maximum length of the lead-in chamfer."}},
+    {"command": "parameters.add", "params": {"name": "nagel_fase", "expression": "min(nagelspitze, nagel_laenge / 2, nagel_radius)", "comment": "Axial chamfer length; tip radius is reduced by half this amount."}},
+    {"command": "parameters.add", "params": {"name": "eps", "expression": "0.01 mm", "comment": "Cutter overrun and hidden tenon-root overlap from the source; does not change the nominal seat or tenon projection."}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Wall plate blank", "body_name": "raehm",
+        "length": "raehm_breite", "width": "raehm_laenge", "height": "raehm_hoehe",
+        "corner": ["-auflagerhalbe", "-raehm_laenge / 2", 0]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Cut blind mortise", "operation": "cut", "targets": ["raehm"],
+        "length": "mortise_x", "width": "mortise_y", "height": "mortise_depth + eps",
+        "corner": ["-mortise_x / 2", "-mortise_y / 2", "sitz_z - mortise_depth"]
+      }
+    },
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Rafter profile with level seat (X, −Z)"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["-sparrenhalbe", "-sparren_unterkante_links"],
+        ["-auflagerhalbe", "-sitz_z + raehm_breite * tan(dachneigung)"],
+        ["-auflagerhalbe", "-sitz_z"],
+        ["auflagerhalbe", "-sitz_z"],
+        ["sparrenhalbe", "-sparren_unterkante_rechts"],
+        ["sparrenhalbe", "-sparren_unterkante_rechts - sparren_hoehe_z"],
+        ["-sparrenhalbe", "-sparren_unterkante_links - sparren_hoehe_z"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Extrude seated rafter", "body_name": "sparren", "operation": "new",
+        "direction": "symmetric", "distance": "sparren_breite"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Join vertical tenon", "operation": "join", "targets": ["sparren"],
+        "length": "zapfen_laenge", "width": "zapfen_breite", "height": "zapfen_tiefe + eps",
+        "corner": ["-zapfen_laenge / 2", "-zapfen_breite / 2", "sitz_z - zapfen_tiefe"]
+      }
+    },
+
+    {"command": "sketch.create", "params": {"plane": "YZ", "offset": "-auflagerhalbe - eps", "name": "Common peg bore (Y, Z)"}},
+    {"command": "sketch.circle.center", "params": {"center": [0, "nagel_z"], "diameter": "bore_diameter"}},
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Bore through plate and tenon", "operation": "cut", "targets": ["raehm", "sparren"],
+        "distance": "raehm_breite + 2 * eps"
+      }
+    },
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Peg and lead-in profile (X, −Z)"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["-auflagerhalbe + nagel_laenge", "-nagel_z"],
+        ["-auflagerhalbe + nagel_laenge", "-nagel_z - nagel_radius"],
+        ["-auflagerhalbe + nagel_fase", "-nagel_z - nagel_radius"],
+        ["-auflagerhalbe", "-nagel_z - nagel_radius + nagel_fase / 2"],
+        ["-auflagerhalbe", "-nagel_z"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.revolve",
+      "params": {"name": "Revolve peg with chamfered tip", "body_name": "holznagel", "operation": "new", "axis": "l5"}
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["raehm"], "color": "#b88452"}},
+    {"command": "appearance.assign", "params": {"bodies": ["sparren"], "color": "#e6bc89"}},
+    {"command": "appearance.assign", "params": {"bodies": ["holznagel"], "color": "#8d5434"}}
+  ]
+}

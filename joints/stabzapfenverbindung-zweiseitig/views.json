@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "XY", "at": "oberkante - stab_hoehe / 3", "hatch": false, "save": "Plan section through both wedges"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

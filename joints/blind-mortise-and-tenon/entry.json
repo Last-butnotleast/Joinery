@@ -1,0 +1,56 @@
+{
+  "title": "Blind mortise and tenon",
+  "family": "Mortise and tenon",
+  "summary": "A square tenon slips into a hidden pocket. Explore how the post seats against the beam, and what the finished joint conceals.",
+  "tags": ["Right angle", "Illustrative model"],
+  "parts": [
+    {"id": "beam", "label": "Beam", "description": "Receives the tenon", "grainDirection": [1, 0, 0]},
+    {"id": "post", "label": "Post", "description": "Carries the tenon", "grainDirection": [0, 0, 1]}
+  ],
+  "dimensions": [
+    {"label": "Tenon", "format": "{tenon_width} square × {tenon_depth} long"},
+    {"label": "Mortise", "format": "{mortise_width} square × {mortise_depth} deep"},
+    {"label": "Side clearance", "format": "{clearance} per side"},
+    {"label": "Bottom clearance", "format": "{bottom_clearance}"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "The seated joint",
+      "text": "The shoulder rests on the beam. The tenon and the bottom of the mortise are hidden.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "Two pieces, one joint",
+      "text": "The post is lifted clear of the beam. Compare the square tenon with the opening beneath it.",
+      "caption": "Exploded pose · Post lifted along the insertion axis"
+    },
+    "section": {
+      "title": "A look inside",
+      "text": "The hatched cut passes through the centre. The pocket stops short of the underside of the beam.",
+      "caption": "Centre section · XZ plane at Y = 0",
+      "alt": "Hatched cutaway showing the tenon and the wood left below the mortise."
+    },
+    "assembly": {"caption": "Assembly sequence · The beam stays fixed"}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"post": [0, 0, 90]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align the tenon",
+        "instruction": "Hold the post above the beam. Align the square tenon with the mortise opening.",
+        "pose": "exploded"
+      },
+      {
+        "id": "seat",
+        "title": "Seat the shoulder",
+        "instruction": "Lower the post straight into the mortise until the shoulder rests on the beam.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

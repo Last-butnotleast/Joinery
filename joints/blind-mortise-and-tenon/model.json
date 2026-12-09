@@ -1,0 +1,54 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "width", "expression": "90 mm", "favorite": true, "comment": "Beam breadth and square post width (20–180 mm)."}},
+    {"command": "parameters.add", "params": {"name": "height", "expression": "90 mm", "favorite": true, "comment": "Beam height (20–180 mm)."}},
+    {"command": "parameters.add", "params": {"name": "tenon_ratio", "expression": "0.60", "unit": "", "favorite": true, "comment": "Tenon width divided by post width (0.20–0.75)."}},
+    {"command": "parameters.add", "params": {"name": "depth_ratio", "expression": "0.50", "unit": "", "favorite": true, "comment": "Tenon depth divided by beam height (0.20–0.75)."}},
+    {"command": "parameters.add", "params": {"name": "beam_length_ratio", "expression": "2.50", "unit": "", "favorite": true, "comment": "Beam length divided by width (1.50–5.00)."}},
+    {"command": "parameters.add", "params": {"name": "post_length_ratio", "expression": "1.50", "unit": "", "favorite": true, "comment": "Post length above the shoulder divided by width (0.50–5.00)."}},
+    {"command": "parameters.add", "params": {"name": "clearance", "expression": "0.20 mm", "favorite": true, "comment": "Mortise clearance per side (0–1 mm)."}},
+    {"command": "parameters.add", "params": {"name": "bottom_clearance", "expression": "0.50 mm", "favorite": true, "comment": "Gap beneath the seated tenon (0–2 mm)."}},
+
+    {"command": "parameters.add", "params": {"name": "beam_length", "expression": "width * beam_length_ratio"}},
+    {"command": "parameters.add", "params": {"name": "post_length", "expression": "width * post_length_ratio", "comment": "Visible post length, not including the tenon."}},
+    {"command": "parameters.add", "params": {"name": "tenon_width", "expression": "width * tenon_ratio"}},
+    {"command": "parameters.add", "params": {"name": "tenon_depth", "expression": "height * depth_ratio"}},
+    {"command": "parameters.add", "params": {"name": "mortise_width", "expression": "tenon_width + 2 * clearance"}},
+    {"command": "parameters.add", "params": {"name": "mortise_depth", "expression": "tenon_depth + bottom_clearance"}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Beam blank", "body_name": "beam",
+        "length": "beam_length", "width": "width", "height": "height",
+        "corner": ["-beam_length / 2", "-width / 2", 0]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Blind mortise", "operation": "cut", "targets": ["beam"],
+        "length": "mortise_width", "width": "mortise_width", "height": "mortise_depth + 1 mm",
+        "corner": ["-mortise_width / 2", "-mortise_width / 2", "height - mortise_depth"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Post above shoulder", "body_name": "post",
+        "length": "width", "width": "width", "height": "post_length",
+        "corner": ["-width / 2", "-width / 2", "height"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Square tenon", "operation": "join", "targets": ["post"],
+        "length": "tenon_width", "width": "tenon_width", "height": "tenon_depth + 1 mm",
+        "corner": ["-tenon_width / 2", "-tenon_width / 2", "height - tenon_depth"]
+      }
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["beam"], "color": "#a66e40"}},
+    {"command": "appearance.assign", "params": {"bodies": ["post"], "color": "#d9ad71"}}
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "auflager_laenge", "expression": "112 mm", "favorite": true, "comment": "Support length along X."}},
+    {"command": "parameters.add", "params": {"name": "auflager_breite", "expression": "30 mm", "favorite": true, "comment": "Support breadth along Y; at least as wide as the brace."}},
+    {"command": "parameters.add", "params": {"name": "auflager_hoehe", "expression": "30 mm", "favorite": true, "comment": "Support thickness below Z = 0."}},
+    {"command": "parameters.add", "params": {"name": "streben_laenge", "expression": "52 mm", "favorite": true, "comment": "Brace length beyond the seat, along the brace axis."}},
+    {"command": "parameters.add", "params": {"name": "streben_breite", "expression": "30 mm", "favorite": true, "comment": "Brace breadth along Y."}},
+    {"command": "parameters.add", "params": {"name": "streben_hoehe", "expression": "24 mm", "favorite": true, "comment": "Brace thickness normal to its axis, greater than the seat depth."}},
+    {"command": "parameters.add", "params": {"name": "streben_winkel", "expression": "45 deg", "favorite": true, "comment": "Brace angle above the support face. Source range: 20–75°, with stock sized for the seat and pocket."}},
+    {"command": "parameters.add", "params": {"name": "versatz_tiefe", "expression": "6 mm", "favorite": true, "comment": "Vertical depth of the seat at its heel."}},
+    {"command": "parameters.add", "params": {"name": "zapfen_breite", "expression": "10 mm", "favorite": true, "comment": "Tenon breadth along Y."}},
+    {"command": "parameters.add", "params": {"name": "zapfen_laenge", "expression": "6 mm", "favorite": true, "comment": "Tenon projection along the brace axis, not perpendicular to the seat."}},
+    {"command": "parameters.add", "params": {"name": "zapfen_anteil", "expression": "0.62", "unit": "", "comment": "Fraction of the inclined seat spanned by the centred tenon root (between 0 and 1)."}},
+    {"command": "parameters.add", "params": {"name": "spiel", "expression": "0.15 mm", "favorite": true, "comment": "Per-side relief across the brace and around the tenon. Neither seat face is offset."}},
+
+    {"command": "parameters.add", "params": {"name": "axis_x", "expression": "cos(streben_winkel)", "unit": ""}},
+    {"command": "parameters.add", "params": {"name": "axis_z", "expression": "sin(streben_winkel)", "unit": ""}},
+    {"command": "parameters.add", "params": {"name": "seat_front_x", "expression": "-streben_hoehe / (2 * axis_z)", "comment": "Upper end of the thrust face. The profile parameters use world X and Z; the XZ sketches take [X, -Z]."}},
+    {"command": "parameters.add", "params": {"name": "seat_heel_x", "expression": "seat_front_x + versatz_tiefe * tan(streben_winkel / 2)", "comment": "The thrust face follows the angle bisector down to the heel."}},
+    {"command": "parameters.add", "params": {"name": "seat_toe_x", "expression": "-seat_front_x", "comment": "The inclined seat ends where the brace underside meets the support surface."}},
+    {"command": "parameters.add", "params": {"name": "brace_end_x", "expression": "seat_toe_x + axis_x * streben_laenge"}},
+    {"command": "parameters.add", "params": {"name": "brace_end_z", "expression": "axis_z * streben_laenge"}},
+    {"command": "parameters.add", "params": {"name": "tenon_inset", "expression": "(1 - zapfen_anteil) / 2", "unit": ""}},
+    {"command": "parameters.add", "params": {"name": "tenon_start_x", "expression": "seat_heel_x + (seat_toe_x - seat_heel_x) * tenon_inset"}},
+    {"command": "parameters.add", "params": {"name": "tenon_start_z", "expression": "-versatz_tiefe * (1 - tenon_inset)"}},
+    {"command": "parameters.add", "params": {"name": "tenon_end_x", "expression": "seat_toe_x - (seat_toe_x - seat_heel_x) * tenon_inset"}},
+    {"command": "parameters.add", "params": {"name": "tenon_end_z", "expression": "-versatz_tiefe * tenon_inset"}},
+    {"command": "parameters.add", "params": {"name": "pocket_runout", "expression": "zapfen_laenge + (versatz_tiefe + 8 mm) / axis_z", "comment": "Carry the pocket cutter up the brace axis and clear of the support surface."}},
+    {"command": "parameters.add", "params": {"name": "join_overlap", "expression": "0.01 mm", "comment": "Extend the tenon root this far into the brace for the join; no change to the exposed tenon."}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Support blank", "body_name": "auflager",
+        "length": "auflager_laenge", "width": "auflager_breite", "height": "auflager_hoehe",
+        "corner": ["-auflager_laenge / 2", "-auflager_breite / 2", "-auflager_hoehe"]
+      }
+    },
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Two-face seat profile"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["seat_front_x", -1],
+        ["seat_front_x", 0],
+        ["seat_heel_x", "versatz_tiefe"],
+        ["seat_toe_x", 0],
+        ["seat_toe_x", -1]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Cut thrust face and inclined seat", "direction": "symmetric", "distance": "streben_breite + 2 * spiel",
+        "operation": "cut", "targets": ["auflager"]
+      }
+    },
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Axial mortise profile"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["tenon_start_x - axis_x * zapfen_laenge", "-tenon_start_z + axis_z * zapfen_laenge"],
+        ["tenon_end_x - axis_x * zapfen_laenge", "-tenon_end_z + axis_z * zapfen_laenge"],
+        ["tenon_end_x + axis_x * pocket_runout", "-tenon_end_z - axis_z * pocket_runout"],
+        ["tenon_start_x + axis_x * pocket_runout", "-tenon_start_z - axis_z * pocket_runout"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {"name": "Nominal mortise tool", "body_name": "mortise_tool", "direction": "symmetric", "distance": "zapfen_breite", "operation": "new"}
+    },
+    {
+      "command": "solid.combine",
+      "params": {"name": "Cut blind mortise with clearance", "target": "auflager", "tools": ["mortise_tool"], "operation": "cut", "offset": "spiel", "offset_edges": "sharp"}
+    },
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Brace and seated foot profile"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["seat_front_x", 0],
+        ["seat_heel_x", "versatz_tiefe"],
+        ["seat_toe_x", 0],
+        ["brace_end_x", "-brace_end_z"],
+        ["brace_end_x - axis_z * streben_hoehe", "-brace_end_z - axis_x * streben_hoehe"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {"name": "Form brace with two seat faces", "body_name": "strebe", "direction": "symmetric", "distance": "streben_breite", "operation": "new"}
+    },
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Tenon profile"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["tenon_start_x - axis_x * zapfen_laenge", "-tenon_start_z + axis_z * zapfen_laenge"],
+        ["tenon_end_x - axis_x * zapfen_laenge", "-tenon_end_z + axis_z * zapfen_laenge"],
+        ["tenon_end_x + axis_x * join_overlap", "-tenon_end_z - axis_z * join_overlap"],
+        ["tenon_start_x + axis_x * join_overlap", "-tenon_start_z - axis_z * join_overlap"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {"name": "Join narrow axial tenon", "direction": "symmetric", "distance": "zapfen_breite", "operation": "join", "targets": ["strebe"]}
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["auflager"], "color": "#c79660"}},
+    {"command": "appearance.assign", "params": {"bodies": ["strebe"], "color": "#e8bb84"}}
+  ]
+}

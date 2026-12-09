@@ -1,0 +1,103 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "beam_length", "expression": "240 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "beam_width", "expression": "90 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "beam_height", "expression": "65 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "post_width", "expression": "72 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "post_height", "expression": "110 mm", "comment": "Post height above its shoulder."}},
+    {"command": "parameters.add", "params": {"name": "tenon_width", "expression": "42 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "tenon_projection", "expression": "40 mm", "favorite": true, "comment": "Tenon length exposed below the beam."}},
+    {"command": "parameters.add", "params": {"name": "key_length", "expression": "115 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "key_width", "expression": "18 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "key_mid_height", "expression": "12 mm", "favorite": true, "comment": "Vertical thickness halfway along the wedge."}},
+    {"command": "parameters.add", "params": {"name": "key_rise", "expression": "8 mm", "favorite": true, "comment": "Thickness difference between the thick entry end (-Y) and thin tip (+Y)."}},
+    {"command": "parameters.add", "params": {"name": "clearance", "expression": "0.6 mm", "favorite": true, "comment": "Per cheek of the mortise and slot, and vertically between the key and slot faces."}},
+
+    {"command": "parameters.add", "params": {"name": "mortise_width", "expression": "tenon_width + 2 * clearance"}},
+    {"command": "parameters.add", "params": {"name": "slot_width", "expression": "key_width + 2 * clearance"}},
+    {"command": "parameters.add", "params": {"name": "slot_cut_half_span", "expression": "tenon_width / 2 + 1 mm", "comment": "Run the slot cutter beyond both entry and exit faces of the tenon."}},
+    {"command": "parameters.add", "params": {"name": "key_slope", "expression": "key_rise / key_length", "unit": ""}},
+    {"command": "parameters.add", "params": {"name": "key_thick_end", "expression": "key_mid_height + key_rise / 2"}},
+    {"command": "parameters.add", "params": {"name": "key_thin_end", "expression": "key_mid_height - key_rise / 2"}},
+    {"command": "parameters.add", "params": {"name": "key_top_z", "expression": "-clearance", "comment": "The flat face sits just below the beam underside (Z=0)."}},
+    {"command": "parameters.add", "params": {"name": "key_bottom_z", "expression": "key_top_z - key_mid_height", "comment": "Elevation of the sloping face halfway along the key."}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Beam blank", "body_name": "beam", "operation": "new",
+        "length": "beam_length", "width": "beam_width", "height": "beam_height",
+        "corner": ["-beam_length / 2", "-beam_width / 2", 0]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Through mortise", "operation": "cut", "targets": ["beam"],
+        "length": "mortise_width", "width": "mortise_width", "height": "beam_height + 2 mm",
+        "corner": ["-mortise_width / 2", "-mortise_width / 2", -1]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Post above shoulder", "body_name": "post", "operation": "new",
+        "length": "post_width", "width": "post_width", "height": "post_height",
+        "corner": ["-post_width / 2", "-post_width / 2", "beam_height"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Projecting tenon", "operation": "join", "targets": ["post"],
+        "length": "tenon_width", "width": "tenon_width", "height": "tenon_projection + beam_height + 1 mm",
+        "corner": ["-tenon_width / 2", "-tenon_width / 2", "-tenon_projection"]
+      }
+    },
+    {"command": "sketch.create", "params": {"plane": "YZ", "name": "Transverse slot profile"}},
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          ["-slot_cut_half_span", 0],
+          ["slot_cut_half_span", 0],
+          ["slot_cut_half_span", "key_bottom_z - clearance + slot_cut_half_span * key_slope"],
+          ["-slot_cut_half_span", "key_bottom_z - clearance - slot_cut_half_span * key_slope"]
+        ],
+        "closed": true, "infer": false
+      }
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Cut slot through tenon", "sketch": "Transverse slot profile",
+        "operation": "cut", "targets": ["post"], "direction": "symmetric", "distance": "slot_width"
+      }
+    },
+    {"command": "sketch.create", "params": {"plane": "YZ", "name": "Tapered key profile"}},
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          ["-key_length / 2", "key_top_z"],
+          ["key_length / 2", "key_top_z"],
+          ["key_length / 2", "key_top_z - key_thin_end"],
+          ["-key_length / 2", "key_top_z - key_thick_end"]
+        ],
+        "closed": true, "infer": false
+      }
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Extrude tapered key", "body_name": "wedge", "sketch": "Tapered key profile",
+        "operation": "new", "direction": "symmetric", "distance": "key_width"
+      }
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["beam"], "color": "#a66e40"}},
+    {"command": "appearance.assign", "params": {"bodies": ["post"], "color": "#d9ad71"}},
+    {"command": "appearance.assign", "params": {"bodies": ["wedge"], "color": "#7d4227"}}
+  ]
+}

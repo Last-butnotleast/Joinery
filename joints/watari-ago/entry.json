@@ -1,0 +1,59 @@
+{
+  "title": "Watari-ago",
+  "family": "Notched crossing joints",
+  "summary": "Two beams cross at right angles. A groove under the upper beam straddles the ridge left between two shallow seats in the lower beam.",
+  "tags": ["Japanese joinery", "Right angle", "Illustrative model"],
+  "parts": [
+    {"id": "lower-beam", "label": "Lower beam", "description": "Two shallow seats flank an uncut ridge", "grainDirection": [1, 0, 0]},
+    {"id": "upper-beam", "label": "Upper beam", "description": "An underside groove fits over the ridge", "grainDirection": [0, 1, 0]}
+  ],
+  "dimensions": [
+    {"label": "Lower beam stock", "format": "{raehm_laenge} × {raehm_breite} × {raehm_hoehe}"},
+    {"label": "Upper beam stock", "format": "{dachbalken_laenge} × {dachbalken_breite} × {dachbalken_hoehe}"},
+    {"label": "Each lower seat", "format": "{taschenlaenge} long × {taschenbreite} wide × {sitztiefe} deep"},
+    {"label": "Centre ridge", "format": "{rueckenbreite} wide"},
+    {"label": "Upper groove", "format": "{nutbreite} wide × {sitztiefe} deep"},
+    {"label": "Side clearance", "format": "{spiel_je_seite} per side"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "The seated crossing",
+      "text": "The upper beam sits in the two shallow seats. The ridge between them is hidden inside its underside groove.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "Two seats and one groove",
+      "text": "Look across the lower beam to see the ridge, then orbit under the upper beam to find the groove that matches it.",
+      "caption": "Exploded pose · Upper beam lifted clear"
+    },
+    "section": {
+      "title": "The ridge inside the groove",
+      "text": "The cut passes along the upper beam and across the lower beam, revealing both seats and the raised ridge between them.",
+      "caption": "Centre section · YZ plane at X = 0",
+      "alt": "Hatched section showing the upper beam seated on both sides of the lower beam’s central ridge."
+    },
+    "assembly": {"caption": "Assembly sequence · The lower beam stays fixed"}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"upper-beam": [0, 0, 32]},
+    "aligned": {"upper-beam": [0, 0, 16]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align the groove over the ridge",
+        "instruction": "Hold the upper beam at right angles to the lower one, with its groove centred above the ridge.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Lower the beam into both seats",
+        "instruction": "Lower the upper beam straight down. Its groove passes over the ridge as the wood on either side enters the two seats.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "title": "Sashi-gamoi corner-post joint",
+  "family": "Mortise and tenon",
+  "summary": "Two rails at the same height enter adjacent faces of a post at 90°. The long and short tenons swap tiers, and a tapered peg draws each shoulder home.",
+  "tags": ["Japanese", "lintel", "corner", "blind", "tapered peg"],
+  "parts": [
+    {
+      "id": "pfosten",
+      "label": "Corner post",
+      "description": "Four blind mortises take the two pairs of tenons. The peg channels open on the two faces without rails.",
+      "grainDirection": [0, 0, 1]
+    },
+    {
+      "id": "riegel_a",
+      "label": "Rail A",
+      "description": "The longer, broader tenon is on top and has a transverse peg channel. The lower tenon is short and narrow.",
+      "grainDirection": [1, 0, 0]
+    },
+    {
+      "id": "riegel_b",
+      "label": "Rail B",
+      "description": "The longer, broader tenon and its peg channel are on the bottom. The upper tenon is short and narrow.",
+      "grainDirection": [0, 1, 0]
+    },
+    {
+      "id": "komisen_a",
+      "label": "Komisen A (upper peg)",
+      "description": "Feeds through the free face opposite rail B and crosses rail A’s upper tenon. Its tip stops inside the post.",
+      "grainDirection": [0, 1, 0]
+    },
+    {
+      "id": "komisen_b",
+      "label": "Komisen B (lower peg)",
+      "description": "Feeds through the free face opposite rail A and crosses rail B’s lower tenon. It has the same taper as peg A.",
+      "grainDirection": [1, 0, 0]
+    }
+  ],
+  "dimensions": [
+    {"label": "Square post, side × height", "format": "{pfosten_querschnitt} × {pfosten_hoehe}"},
+    {"label": "Each rail, exposed length × breadth × height", "format": "{riegel_laenge} × {riegel_breite} × {riegel_hoehe}"},
+    {"label": "Long tenon, projection × breadth", "format": "{zapfen_lang_tiefe} × {zapfen_lang_breite}"},
+    {"label": "Short tenon, projection × breadth", "format": "{zapfen_kurz_tiefe} × {zapfen_kurz_breite}"},
+    {"label": "Upper and lower tier heights", "format": "{oben_hoehe} / {unten_hoehe}"},
+    {"label": "Gap between tenon tiers", "format": "{zapfen_steg}"},
+    {"label": "Mortise clearance per wall", "format": "{zapfen_spiel}"},
+    {"label": "Each peg, length × height", "format": "{komisen_laenge} × {komisen_hoehe}"},
+    {"label": "Peg width, tip to head", "format": "{komisen_breite_spitze} → {komisen_breite_kopf}"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "Two shoulders seated at the corner",
+      "text": "The rails share a height but enter at right angles. Orbit to the two free faces to see the peg heads at different heights.",
+      "caption": "Only the peg heads project; the tenons and peg tips stop inside the post."
+    },
+    "exploded": {
+      "title": "Opposite tenon tiers",
+      "text": "Compare the long upper tenon on A with the long lower tenon on B. The display offsets separate the pieces for inspection, not for insertion.",
+      "caption": "Each rail has a short tenon at the height of the other rail’s long tenon."
+    },
+    "section": {
+      "title": "Horizontal cut through the upper peg",
+      "text": "Peg A crosses the long tenon of rail A and stops in the far post cheek. Rail B’s short tenon ends beside A’s mortise at this level. In the lower tier the roles reverse.",
+      "caption": "The web section shows the upper tier; the SolidCraft download also has a saved section through the lower peg.",
+      "alt": "Cutaway of a corner post at the height of peg A, showing two perpendicular rails, a long pegged tenon, and the short tenon entering the neighboring face."
+    },
+    "assembly": {
+      "caption": "Insert both rails with the shoulders open, start both pegs from the free faces, then advance each peg with its rail."
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "riegel_a": [-42, -12, 4], "riegel_b": [10, -42, -5],
+      "komisen_a": [-13, 36, 10], "komisen_b": [39, 5, -9]
+    },
+    "rails-aligned": {
+      "riegel_a": [-32, 0, 0], "riegel_b": [0, -32, 0],
+      "komisen_a": [0, 35, 0], "komisen_b": [35, 0, 0]
+    },
+    "shoulders-open": {
+      "riegel_a": [-0.444234375, 0, 0], "riegel_b": [0, -0.444234375, 0],
+      "komisen_a": [0, 35, 0], "komisen_b": [35, 0, 0]
+    },
+    "pegs-engaged": {
+      "riegel_a": [-0.444234375, 0, 0], "riegel_b": [0, -0.444234375, 0],
+      "komisen_a": [0, 5.265, 0], "komisen_b": [5.265, 0, 0]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Line up both rails",
+        "instruction": "Match A’s long upper tenon and B’s long lower tenon to the deep mortises on adjacent faces. Park the two pegs outside the free faces, narrow ends pointed into their channels.",
+        "pose": "rails-aligned"
+      },
+      {
+        "id": "insert",
+        "title": "Insert the rails, leaving shoulder gaps",
+        "instruction": "Slide each rail straight along its length. Stop just short of seating both shoulders, with the pegs still clear of the post.",
+        "pose": "shoulders-open",
+        "transition": "linear"
+      },
+      {
+        "id": "engage",
+        "title": "Feed the two peg tips",
+        "instruction": "Feed A at the upper tier and B at the lower tier, each across its own long tenon. Stop as the tapered flanks meet the tenon walls and the tips enter the far cheeks.",
+        "pose": "pegs-engaged",
+        "transition": "linear"
+      },
+      {
+        "id": "draw",
+        "title": "Draw the shoulders home",
+        "instruction": "Advance each peg while letting its rail move inward. The straight flank bears on the post; the tapered flank draws the rail shoulder closed. Do not hold the rails back as the pegs advance.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

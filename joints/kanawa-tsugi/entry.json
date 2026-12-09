@@ -1,0 +1,101 @@
+{
+  "title": "Kanawa-tsugi",
+  "family": "Scarf splice",
+  "summary": "Two identical hooked beam ends slide together and lock with a square wooden key across the middle.",
+  "tags": ["Japanese", "beam splice", "hooked scarf", "cross-tongue", "keyed"],
+  "parts": [
+    {
+      "id": "halbholz",
+      "label": "Left beam half",
+      "description": "A sloping scarf with two hook cheeks at the shoulder, a central key seat and a cross-tongue at the nose.",
+      "grainDirection": [1, 0, 0]
+    },
+    {
+      "id": "gegenholz",
+      "label": "Right beam half",
+      "description": "The same shape turned end-for-end and upside down, so each nose fits the other half’s shoulder.",
+      "grainDirection": [1, 0, 0]
+    },
+    {
+      "id": "komisen",
+      "label": "Komisen key",
+      "description": "A square wooden key with a tapered lead-in at one end and a projecting grip at the other.",
+      "grainDirection": [0, 1, 0]
+    }
+  ],
+  "dimensions": [
+    {"label": "Beam section (width × height)", "format": "{balken_breite} × {balken_hoehe}"},
+    {"label": "Scarf overlap", "format": "{schaeftung_laenge}"},
+    {"label": "Hook projection", "format": "{haken_tiefe}"},
+    {"label": "Cross-tongue width", "format": "{kreuzzapfen_breite}"},
+    {"label": "Square key (side × length)", "format": "{komisen_querschnitt} × {komisen_laenge}"},
+    {"label": "Nominal clearance per side", "format": "{spiel}"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "Hooked and keyed",
+      "text": "The two scarfed ends form a single straight beam. The square key crosses the splice where the sloping faces step around it.",
+      "caption": "The key spans the width of the beam and projects at both sides."
+    },
+    "exploded": {
+      "title": "Two matching halves and a key",
+      "text": "Look for the two projecting cheeks at each shoulder and the narrow cross-tongue between the reliefs at the opposite nose.",
+      "caption": "The parts are offset for visibility, not lined up for assembly."
+    },
+    "section": {
+      "title": "Section along the beam",
+      "text": "The lengthwise cut reveals the sloping tables and the square pocket where the two halves surround the key.",
+      "caption": "The key runs across the beam, perpendicular to this section.",
+      "alt": "Lengthwise section through the two sloping scarf faces and the square key at the centre."
+    },
+    "assembly": {
+      "caption": "Bring the right half over the left, lower it, slide the hooks together, then insert the key from the side."
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"gegenholz": [30, 12, 38], "komisen": [-15, -52, -10]},
+    "apart": {"gegenholz": [130, 0, 40], "komisen": [0, -43.15, 0]},
+    "above-shoulders": {"gegenholz": [3.75, 0, 40], "komisen": [0, -43.15, 0]},
+    "lowered": {"gegenholz": [3.75, 0, 0], "komisen": [0, -43.15, 0]},
+    "hooks-engaged": {"komisen": [0, -43.15, 0]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "orient",
+        "title": "Orient the two beam halves",
+        "instruction": "Start with the right half turned end-for-end and upside down relative to the left. Keep it raised and leave the key aside.",
+        "pose": "apart"
+      },
+      {
+        "id": "approach",
+        "title": "Bring the scarf faces over one another",
+        "instruction": "Move the raised half lengthwise over the left half, stopping with its nose just clear of the left shoulder’s hook cheeks.",
+        "pose": "above-shoulders",
+        "transition": "linear"
+      },
+      {
+        "id": "lower",
+        "title": "Lower the raised half",
+        "instruction": "Lower the right half straight down without shifting it lengthwise. The small offset keeps the hooks out of the way.",
+        "pose": "lowered",
+        "transition": "linear"
+      },
+      {
+        "id": "engage",
+        "title": "Slide the hooks together",
+        "instruction": "Slide the right half the rest of the way along the beam. Both cross-tongues enter between their mating cheeks and the central pocket lines up.",
+        "pose": "hooks-engaged",
+        "transition": "linear"
+      },
+      {
+        "id": "key",
+        "title": "Insert the komisen",
+        "instruction": "Slide the key across the beam, tapered tip first, through the aligned pocket. Leave the grip projecting on the entry side.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

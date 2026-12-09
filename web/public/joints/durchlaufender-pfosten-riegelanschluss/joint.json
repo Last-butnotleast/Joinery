@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "id": "durchlaufender-pfosten-riegelanschluss",
+  "title": "Otoshikama · Durchlaufender Pfosten-Riegelanschluss",
+  "family": "Mortise and tenon",
+  "summary": "A continuous rail slides through a post and drops over a raised key. Two opposed wedges fill the gap above the rail so it cannot lift off the key.",
+  "tags": [
+    "Through rail",
+    "Drop lock",
+    "Opposed wedges",
+    "Illustrative model"
+  ],
+  "parts": [
+    {
+      "id": "pfosten",
+      "label": "Post",
+      "description": "A through-channel leaves an integral raised key in its floor."
+    },
+    {
+      "id": "riegel",
+      "label": "Through rail",
+      "description": "The central underside notch drops over the key and checks endwise movement."
+    },
+    {
+      "id": "keil_rechts",
+      "label": "Lower wedge",
+      "description": "Enters from the right, with its flat face down on the rail."
+    },
+    {
+      "id": "keil_links",
+      "label": "Upper wedge",
+      "description": "Enters from the left, with its flat face up against the channel roof."
+    }
+  ],
+  "dimensions": [
+    {
+      "label": "Post stock",
+      "value": "30 mm × 30 mm × 105 mm"
+    },
+    {
+      "label": "Rail stock",
+      "value": "96 mm × 10 mm × 32 mm"
+    },
+    {
+      "label": "Underside notch",
+      "value": "24 mm long × 4 mm deep"
+    },
+    {
+      "label": "Threading lift",
+      "value": "4.15 mm above the seated rail"
+    },
+    {
+      "label": "Each wedge",
+      "value": "36 mm long; 1.2 mm tip to 5.4 mm head"
+    },
+    {
+      "label": "Clearance",
+      "value": "0.15 mm at each cheek, at the floor and at each notch shoulder"
+    }
+  ],
+  "views": {
+    "assembled": {
+      "title": "One rail through the post",
+      "text": "The rail emerges on both sides of the post. The thick heads of the two wedges remain exposed at opposite faces.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "A notched rail and two matching wedges",
+      "text": "Look under the detached rail for its notch and into the post opening for the key. The upper wedge is the same shape as the lower one, turned end over end.",
+      "caption": "Display pose · The assembly sequence shows the actual insertion lines"
+    },
+    "section": {
+      "title": "The key below and the wedges above",
+      "text": "The centre cut shows the notch seated on the key. The meeting slopes let the wedges fill a constant-height gap between the top of the rail and the roof of the channel.",
+      "caption": "Centre section · XZ plane at Y = 0",
+      "alt": "Section along the through rail, showing the post's raised floor key in the underside notch and two opposed wedges filling the gap above the rail."
+    },
+    "assembly": {
+      "caption": "The post stays fixed. Thread the raised rail, lower it, then insert the wedges from opposite ends."
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "riegel": [
+        0.089,
+        0.014,
+        0
+      ],
+      "keil_rechts": [
+        0.045,
+        0.043,
+        0
+      ],
+      "keil_links": [
+        -0.047,
+        0.034,
+        0
+      ]
+    },
+    "rail-aligned": {
+      "riegel": [
+        0.073,
+        0.00415,
+        0
+      ],
+      "keil_rechts": [
+        0.04,
+        0.01755,
+        0
+      ],
+      "keil_links": [
+        -0.04,
+        0.01755,
+        0
+      ]
+    },
+    "rail-threaded": {
+      "riegel": [
+        0,
+        0.00415,
+        0
+      ],
+      "keil_rechts": [
+        0.04,
+        0.01755,
+        0
+      ],
+      "keil_links": [
+        -0.04,
+        0.01755,
+        0
+      ]
+    },
+    "rail-seated": {
+      "keil_rechts": [
+        0.04,
+        0.01755,
+        0
+      ],
+      "keil_links": [
+        -0.04,
+        0.01755,
+        0
+      ]
+    },
+    "lower-wedge-aligned": {
+      "keil_rechts": [
+        0.04,
+        0,
+        0
+      ],
+      "keil_links": [
+        -0.04,
+        0.01755,
+        0
+      ]
+    },
+    "lower-wedge-seated": {
+      "keil_links": [
+        -0.04,
+        0.01755,
+        0
+      ]
+    },
+    "upper-wedge-aligned": {
+      "keil_links": [
+        -0.04,
+        0,
+        0
+      ]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align-rail",
+        "title": "Line up the raised rail",
+        "instruction": "Start on the right, with the bottom of the rail just above the key in the post. Keep both wedges out of the way.",
+        "pose": "rail-aligned"
+      },
+      {
+        "id": "thread-rail",
+        "title": "Thread the rail through",
+        "instruction": "Slide the rail straight through the channel at that height until its underside notch is centred over the key.",
+        "pose": "rail-threaded",
+        "transition": "linear"
+      },
+      {
+        "id": "seat-rail",
+        "title": "Lower the notch onto the key",
+        "instruction": "Drop the rail straight down. The notch straddles the key, leaving a gap above the rail for the wedges.",
+        "pose": "rail-seated",
+        "transition": "linear"
+      },
+      {
+        "id": "align-lower-wedge",
+        "title": "Set the lower wedge on the rail",
+        "instruction": "Bring the right-hand wedge down to the top of the rail, flat face down and thin tip toward the post.",
+        "pose": "lower-wedge-aligned",
+        "transition": "linear"
+      },
+      {
+        "id": "insert-lower-wedge",
+        "title": "Slide the lower wedge in from the right",
+        "instruction": "Slide it along the rail from right to left until its thick head projects just outside the post.",
+        "pose": "lower-wedge-seated",
+        "transition": "linear"
+      },
+      {
+        "id": "align-upper-wedge",
+        "title": "Line up the upper wedge at the roof",
+        "instruction": "On the left, bring the inverted wedge down until its flat upper face lines up with the roof of the channel. Point its thin tip toward the post.",
+        "pose": "upper-wedge-aligned",
+        "transition": "linear"
+      },
+      {
+        "id": "insert-upper-wedge",
+        "title": "Slide the upper wedge in from the left",
+        "instruction": "Feed it from left to right above the first wedge. Their sloping faces come together and block the rail from rising off the key.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  },
+  "woodGrain": {
+    "pfosten": [
+      0,
+      1,
+      0
+    ],
+    "riegel": [
+      1,
+      0,
+      0
+    ],
+    "keil_rechts": [
+      1,
+      0,
+      0
+    ],
+    "keil_links": [
+      1,
+      0,
+      0
+    ]
+  },
+  "model": "joint.glb",
+  "poster": "poster.png",
+  "section": "section.png",
+  "downloads": {
+    "step": "joint.step",
+    "solidcraft": "joint.sc"
+  }
+}

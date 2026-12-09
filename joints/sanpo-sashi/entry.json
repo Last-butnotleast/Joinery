@@ -1,0 +1,196 @@
+{
+  "title": "Sanpō-sashi T-junction",
+  "family": "Mortise and tenon",
+  "summary": "Three rails meet at one post. Lock the lower branch with a recessed komisen before the upper stave and its receiving rail close off the peg channel.",
+  "tags": ["Japanese", "T-junction", "through tenon", "tapered peg", "wedged"],
+  "parts": [
+    {
+      "id": "pfosten",
+      "label": "Post",
+      "description": "A square post with an upper through mortise, a lower blind branch mortise, and a transverse channel for the recessed peg.",
+      "grainDirection": [0, 0, 1]
+    },
+    {
+      "id": "abzweigriegel",
+      "label": "Branch rail",
+      "description": "A shallow seat and a deep lower tenon enter the +Y post face. The tenon has a cross-slot for the komisen.",
+      "grainDirection": [0, 1, 0]
+    },
+    {
+      "id": "komisen",
+      "label": "Branch komisen",
+      "description": "This tapered peg slides in from +X, draws the branch shoulder home, and finishes recessed at both ends.",
+      "grainDirection": [1, 0, 0]
+    },
+    {
+      "id": "stabzapfenriegel",
+      "label": "Stave rail",
+      "description": "The upper stave goes through the post from −X and projects into the receiving rail. A staggered notch on each flank takes a shachi wedge.",
+      "grainDirection": [1, 0, 0]
+    },
+    {
+      "id": "aufnahmeriegel",
+      "label": "Receiving rail",
+      "description": "The blind socket slides over the projecting stave. Two keyways open at the top and complete the slots in the stave flanks.",
+      "grainDirection": [1, 0, 0]
+    },
+    {
+      "id": "keil_hinten",
+      "label": "Shachi wedge (−Y side)",
+      "description": "Drops vertically into the outer keyway, farther along the projecting stave. The keyway is oblique in plan.",
+      "grainDirection": [0, 0, 1]
+    },
+    {
+      "id": "keil_vorne",
+      "label": "Shachi wedge (+Y side)",
+      "description": "Drops vertically into the inner keyway, nearer the post. Its plan angle mirrors the other wedge.",
+      "grainDirection": [0, 0, 1]
+    }
+  ],
+  "dimensions": [
+    {"label": "Square post, side × height", "format": "{pfosten_querschnitt} × {pfosten_hoehe}"},
+    {"label": "Each rail, exposed length × breadth × height", "format": "{riegel_laenge} × {riegel_breite} × {riegel_hoehe}"},
+    {"label": "Rail band underside above post foot", "format": "{unterkante}"},
+    {"label": "Upper stave, width × height × projection beyond post", "format": "{stab_breite} × {stab_hoehe} × {stab_ueberstand}"},
+    {"label": "Lower branch tenon, depth × width × height", "format": "{ast_zapfentiefe} × {ast_zapfenbreite} × {ast_hoehe}"},
+    {"label": "Komisen, length × thickness; recess at each end", "format": "{komisen_laenge} × {komisen_dicke}; {komisen_ruecksprung}"},
+    {"label": "Each shachi, length × thickness; plan skew", "format": "{keil_laenge} × {keil_dicke}; {keil_planwinkel}"},
+    {"label": "Clearance per relieved face", "format": "{spiel}"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "Three rails at one height",
+      "text": "The shoulders form a T around the post. The stave and branch tenon run at different heights inside it. Only the two shachi heads are visible outside the rails.",
+      "caption": "The inline rails cover both ends of the branch peg channel."
+    },
+    "exploded": {
+      "title": "One branch lock and two inline wedges",
+      "text": "Look for the low branch tenon and its horizontal peg, then follow the long upper stave out to the two staggered wedge notches. These display offsets separate the parts for inspection rather than showing their insertion paths.",
+      "caption": "The stave is integral to the left-hand rail; the three locking pieces are separate."
+    },
+    "section": {
+      "title": "Plan section through the branch komisen",
+      "text": "The recessed peg crosses the branch tenon below the through stave. Its straight flank bears on the post; its tapered flank draws the branch inward. The section cuts through both inline rail shoulders, which cover the channel ends.",
+      "caption": "The native SolidCraft file also includes a section through the upper stave and both shachi keyways.",
+      "alt": "Horizontal cutaway of a T of three rails at the height of the dark tapered komisen, which crosses the branch tenon and stops inside both sides of the post."
+    },
+    "assembly": {
+      "caption": "Fit and lock the branch with the post faces exposed, then close the inline pair and draw the receiving shoulder in with both shachi wedges."
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "abzweigriegel": [5, 37, -4],
+      "komisen": [0, -39, 8],
+      "stabzapfenriegel": [-86, -7, 5],
+      "aufnahmeriegel": [46, 8, 0],
+      "keil_hinten": [14, -17, 24],
+      "keil_vorne": [11, 12, 38]
+    },
+    "aligned": {
+      "abzweigriegel": [0, 37, 0],
+      "komisen": [44.8, 0, 0],
+      "stabzapfenriegel": [-82, 0, 0],
+      "aufnahmeriegel": [53.8, 0, 0],
+      "keil_hinten": [0, 0, 36.3],
+      "keil_vorne": [0, 0, 36.3]
+    },
+    "branch-open": {
+      "abzweigriegel": [0, 0.35, 0],
+      "komisen": [44.8, 0, 0],
+      "stabzapfenriegel": [-82, 0, 0],
+      "aufnahmeriegel": [53.8, 0, 0],
+      "keil_hinten": [0, 0, 36.3],
+      "keil_vorne": [0, 0, 36.3]
+    },
+    "branch-peg-engaged": {
+      "abzweigriegel": [0, 0.35, 0],
+      "komisen": [5.345454545454545, 0, 0],
+      "stabzapfenriegel": [-82, 0, 0],
+      "aufnahmeriegel": [53.8, 0, 0],
+      "keil_hinten": [0, 0, 36.3],
+      "keil_vorne": [0, 0, 36.3]
+    },
+    "branch-locked": {
+      "stabzapfenriegel": [-82, 0, 0],
+      "aufnahmeriegel": [53.8, 0, 0],
+      "keil_hinten": [0, 0, 36.3],
+      "keil_vorne": [0, 0, 36.3]
+    },
+    "stave-seated": {
+      "aufnahmeriegel": [53.8, 0, 0],
+      "keil_hinten": [0, 0, 36.3],
+      "keil_vorne": [0, 0, 36.3]
+    },
+    "receiver-open": {
+      "aufnahmeriegel": [0.45, 0, 0],
+      "keil_hinten": [0, 0, 36.3],
+      "keil_vorne": [0, 0, 36.3]
+    },
+    "shachi-engaged": {
+      "aufnahmeriegel": [0.45, 0, 0],
+      "keil_hinten": [0, 0, 2.640599727617741],
+      "keil_vorne": [0, 0, 2.640599727617741]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Line up the three rails",
+        "instruction": "Keep the inline pair back from the post. Align the branch with its lower mortise and the komisen with the exposed +X end of the cross-channel.",
+        "pose": "aligned"
+      },
+      {
+        "id": "insert-branch",
+        "title": "Insert the branch, leaving a shoulder gap",
+        "instruction": "Slide the branch straight into its mortise from +Y, stopping just short of seating the shoulder.",
+        "pose": "branch-open",
+        "transition": "linear"
+      },
+      {
+        "id": "feed-komisen",
+        "title": "Feed the komisen across the branch tenon",
+        "instruction": "Start the narrow tip from +X. Slide it through the branch slot into the opposite cheek until the taper engages. Do this before closing either inline shoulder.",
+        "pose": "branch-peg-engaged",
+        "transition": "linear"
+      },
+      {
+        "id": "draw-branch",
+        "title": "Draw the branch shoulder home",
+        "instruction": "Advance the peg while letting the branch move inward. The taper closes the shoulder gap and both peg ends finish inside the post.",
+        "pose": "branch-locked",
+        "transition": "linear"
+      },
+      {
+        "id": "insert-stave",
+        "title": "Slide the stave through the post",
+        "instruction": "Feed the long stave from −X through the upper mortise, above the locked branch. Seat the shoulder so the notched end projects from the other side.",
+        "pose": "stave-seated",
+        "transition": "linear"
+      },
+      {
+        "id": "slide-receiver",
+        "title": "Slide on the receiving rail",
+        "instruction": "Bring the blind socket over the projecting stave from +X. Stop with a small shoulder gap and the two top keyways open.",
+        "pose": "receiver-open",
+        "transition": "linear"
+      },
+      {
+        "id": "feed-shachi",
+        "title": "Start both shachi wedges from above",
+        "instruction": "Match each wedge to its staggered keyway. Lower both vertically, narrow ends first, until they engage the stave and socket.",
+        "pose": "shachi-engaged",
+        "transition": "linear"
+      },
+      {
+        "id": "draw-inline",
+        "title": "Draw the receiving shoulder home",
+        "instruction": "Advance the two wedges while allowing the receiving rail to slide toward the post. The shoulder closes and the wedge heads remain proud of the rail.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

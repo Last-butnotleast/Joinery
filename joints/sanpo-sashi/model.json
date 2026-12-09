@@ -1,0 +1,192 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "pfosten_querschnitt", "expression": "40 mm", "favorite": true, "comment": "Square post, centered on X and Y. Inline rails enter along X; branch enters from +Y."}},
+    {"command": "parameters.add", "params": {"name": "pfosten_hoehe", "expression": "108 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "riegel_laenge", "expression": "62 mm", "favorite": true, "comment": "Exposed rail length, before the joinery."}},
+    {"command": "parameters.add", "params": {"name": "riegel_breite", "expression": "30 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "riegel_hoehe", "expression": "36 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "mittenversatz", "expression": "0 mm", "favorite": true, "comment": "Shift all three rails together from mid-height. For flush placement, set unterkante directly."}},
+    {"command": "parameters.add", "params": {"name": "randsteg", "expression": "2.8 mm", "comment": "Wood left above and below the recessed joinery, also the gap between the branch and stave tiers."}},
+    {"command": "parameters.add", "params": {"name": "spiel", "expression": "0.15 mm", "favorite": true, "comment": "Clearance per relieved face, not on the draw faces."}},
+
+    {"command": "parameters.add", "params": {"name": "stab_breite", "expression": "12 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "stab_hoehe", "expression": "12.5 mm", "favorite": true}},
+    {"command": "parameters.add", "params": {"name": "stab_ueberstand", "expression": "34 mm", "favorite": true, "comment": "Length of the stave beyond the receiving face of the post, not total tenon length."}},
+    {"command": "parameters.add", "params": {"name": "lastabsatz_tiefe", "expression": "4.2 mm"}},
+    {"command": "parameters.add", "params": {"name": "steckfalz_tiefe", "expression": "2.4 mm"}},
+    {"command": "parameters.add", "params": {"name": "steckfalz_breite", "expression": "4.5 mm"}},
+    {"command": "parameters.add", "params": {"name": "ast_zapfentiefe", "expression": "29 mm", "favorite": true, "comment": "Measured from the +Y post face, including the shallow seat."}},
+    {"command": "parameters.add", "params": {"name": "ast_zapfenbreite", "expression": "10 mm"}},
+    {"command": "parameters.add", "params": {"name": "ast_sitztiefe", "expression": "2.4 mm"}},
+
+    {"command": "parameters.add", "params": {"name": "keil_dicke", "expression": "3.2 mm"}},
+    {"command": "parameters.add", "params": {"name": "keil_spitze", "expression": "4 mm"}},
+    {"command": "parameters.add", "params": {"name": "keil_kopf", "expression": "8 mm"}},
+    {"command": "parameters.add", "params": {"name": "keil_ueberstand", "expression": "9 mm", "comment": "Wedge head projection above the receiving rail."}},
+    {"command": "parameters.add", "params": {"name": "keil_planwinkel", "expression": "15 deg", "favorite": true, "comment": "The two key planes splay by this angle in opposite directions from XZ."}},
+    {"command": "parameters.add", "params": {"name": "keil_laengsversatz", "expression": "10 mm", "comment": "Axial stagger between the two key positions."}},
+
+    {"command": "parameters.add", "params": {"name": "komisen_dicke", "expression": "3 mm"}},
+    {"command": "parameters.add", "params": {"name": "komisen_spitze", "expression": "2.3 mm"}},
+    {"command": "parameters.add", "params": {"name": "komisen_kopf", "expression": "4.5 mm"}},
+    {"command": "parameters.add", "params": {"name": "komisen_ruecksprung", "expression": "3.2 mm", "comment": "Both ends of the seated key are recessed by this much from the X faces."}},
+    {"command": "parameters.add", "params": {"name": "komisen_abstand_zur_schulter", "expression": "8 mm", "comment": "Distance from the +Y post face to the straight bearing flank."}},
+
+    {"command": "parameters.add", "params": {"name": "eps", "expression": "0.01 mm", "comment": "Overlap inside joins and past open cutter ends, not part of the fit allowance."}},
+    {"command": "parameters.add", "params": {"name": "halb", "expression": "pfosten_querschnitt / 2"}},
+    {"command": "parameters.add", "params": {"name": "unterkante", "expression": "(pfosten_hoehe - riegel_hoehe) / 2 + mittenversatz", "comment": "Rail band underside: 0 mm for foot-flush, pfosten_hoehe - riegel_hoehe for head-flush."}},
+    {"command": "parameters.add", "params": {"name": "oberkante", "expression": "unterkante + riegel_hoehe"}},
+    {"command": "parameters.add", "params": {"name": "sitz_unten", "expression": "unterkante + randsteg"}},
+    {"command": "parameters.add", "params": {"name": "sitz_oben", "expression": "oberkante - randsteg"}},
+    {"command": "parameters.add", "params": {"name": "sitz_hoehe", "expression": "sitz_oben - sitz_unten"}},
+    {"command": "parameters.add", "params": {"name": "stab_oben", "expression": "sitz_oben"}},
+    {"command": "parameters.add", "params": {"name": "stab_unten", "expression": "stab_oben - stab_hoehe"}},
+    {"command": "parameters.add", "params": {"name": "stab_mitte", "expression": "(stab_unten + stab_oben) / 2"}},
+    {"command": "parameters.add", "params": {"name": "stab_ende", "expression": "halb + stab_ueberstand"}},
+    {"command": "parameters.add", "params": {"name": "lastabsatz_hoehe", "expression": "stab_unten - spiel - sitz_unten"}},
+    {"command": "parameters.add", "params": {"name": "ast_oben", "expression": "stab_unten - randsteg"}},
+    {"command": "parameters.add", "params": {"name": "ast_hoehe", "expression": "ast_oben - sitz_unten"}},
+
+    {"command": "parameters.add", "params": {"name": "keil_oben", "expression": "oberkante + keil_ueberstand"}},
+    {"command": "parameters.add", "params": {"name": "keil_laenge", "expression": "keil_oben - stab_unten"}},
+    {"command": "parameters.add", "params": {"name": "keil_anstieg", "expression": "(keil_kopf - keil_spitze) / keil_laenge", "unit": ""}},
+    {"command": "parameters.add", "params": {"name": "keil_breite_am_sitz", "expression": "keil_spitze + keil_anstieg * stab_hoehe"}},
+    {"command": "parameters.add", "params": {"name": "keil_x_mitte", "expression": "halb + (stab_ueberstand + keil_breite_am_sitz * cos(keil_planwinkel)) / 2"}},
+    {"command": "parameters.add", "params": {"name": "keil_y_plus", "expression": "(stab_breite - keil_breite_am_sitz * sin(keil_planwinkel)) / 2"}},
+    {"command": "parameters.add", "params": {"name": "keil_x_hinten", "expression": "keil_x_mitte + keil_laengsversatz / 2"}},
+    {"command": "parameters.add", "params": {"name": "keil_x_vorne", "expression": "keil_x_mitte - keil_laengsversatz / 2"}},
+    {"command": "parameters.add", "params": {"name": "keil_lokal_x_hinten", "expression": "keil_x_hinten * cos(keil_planwinkel) - keil_y_plus * sin(keil_planwinkel)", "comment": "Project each source key center onto its rotated XZ sketch and onto the sketch normal."}},
+    {"command": "parameters.add", "params": {"name": "keil_lokal_x_vorne", "expression": "keil_x_vorne * cos(keil_planwinkel) - keil_y_plus * sin(keil_planwinkel)"}},
+    {"command": "parameters.add", "params": {"name": "keil_normal_hinten", "expression": "-keil_y_plus * cos(keil_planwinkel) - keil_x_hinten * sin(keil_planwinkel)"}},
+    {"command": "parameters.add", "params": {"name": "keil_normal_vorne", "expression": "keil_y_plus * cos(keil_planwinkel) + keil_x_vorne * sin(keil_planwinkel)"}},
+
+    {"command": "parameters.add", "params": {"name": "komisen_x_kopf", "expression": "halb - komisen_ruecksprung"}},
+    {"command": "parameters.add", "params": {"name": "komisen_laenge", "expression": "2 * komisen_x_kopf"}},
+    {"command": "parameters.add", "params": {"name": "komisen_anstieg", "expression": "(komisen_kopf - komisen_spitze) / komisen_laenge", "unit": ""}},
+    {"command": "parameters.add", "params": {"name": "komisen_y_plus", "expression": "halb - komisen_abstand_zur_schulter"}},
+    {"command": "parameters.add", "params": {"name": "komisen_z", "expression": "(sitz_unten + ast_oben) / 2"}},
+    {"command": "parameters.add", "params": {"name": "komisen_unten", "expression": "komisen_z - komisen_dicke / 2"}},
+    {"command": "parameters.add", "params": {"name": "komisen_post_ende", "expression": "halb + eps"}},
+    {"command": "parameters.add", "params": {"name": "komisen_ast_ende", "expression": "ast_zapfenbreite / 2 + eps"}},
+
+    {"command": "solid.box", "params": {"name": "Square post", "body_name": "pfosten", "corner": ["-halb", "-halb", 0], "length": "pfosten_querschnitt", "width": "pfosten_querschnitt", "height": "pfosten_hoehe"}},
+    {"command": "solid.box", "params": {"name": "Through mortise for upper stave", "operation": "cut", "targets": ["pfosten"], "corner": ["-halb - eps", "-stab_breite / 2 - spiel", "stab_unten - spiel"], "length": "pfosten_querschnitt + 2 * eps", "width": "stab_breite + 2 * spiel", "height": "stab_hoehe + 2 * spiel"}},
+    {"command": "solid.box", "params": {"name": "Left shoulder pocket at -Y", "operation": "cut", "targets": ["pfosten"], "corner": ["-halb - eps", "-riegel_breite / 2 - spiel", "sitz_unten - spiel"], "length": "steckfalz_tiefe + spiel + eps", "width": "steckfalz_breite + 2 * spiel", "height": "sitz_hoehe + 2 * spiel"}},
+    {"command": "solid.box", "params": {"name": "Left shoulder pocket at +Y", "operation": "cut", "targets": ["pfosten"], "corner": ["-halb - eps", "riegel_breite / 2 - steckfalz_breite - spiel", "sitz_unten - spiel"], "length": "steckfalz_tiefe + spiel + eps", "width": "steckfalz_breite + 2 * spiel", "height": "sitz_hoehe + 2 * spiel"}},
+    {"command": "solid.box", "params": {"name": "Left bearing pocket below stave", "operation": "cut", "targets": ["pfosten"], "corner": ["-halb - eps", "-stab_breite / 2 - spiel", "sitz_unten - spiel"], "length": "lastabsatz_tiefe + spiel + eps", "width": "stab_breite + 2 * spiel", "height": "lastabsatz_hoehe + 2 * spiel"}},
+    {"command": "solid.box", "params": {"name": "Right shoulder pocket at -Y", "operation": "cut", "targets": ["pfosten"], "corner": ["halb - steckfalz_tiefe - spiel", "-riegel_breite / 2 - spiel", "sitz_unten - spiel"], "length": "steckfalz_tiefe + spiel + eps", "width": "steckfalz_breite + 2 * spiel", "height": "sitz_hoehe + 2 * spiel"}},
+    {"command": "solid.box", "params": {"name": "Right shoulder pocket at +Y", "operation": "cut", "targets": ["pfosten"], "corner": ["halb - steckfalz_tiefe - spiel", "riegel_breite / 2 - steckfalz_breite - spiel", "sitz_unten - spiel"], "length": "steckfalz_tiefe + spiel + eps", "width": "steckfalz_breite + 2 * spiel", "height": "sitz_hoehe + 2 * spiel"}},
+    {"command": "solid.box", "params": {"name": "Right bearing pocket below stave", "operation": "cut", "targets": ["pfosten"], "corner": ["halb - lastabsatz_tiefe - spiel", "-stab_breite / 2 - spiel", "sitz_unten - spiel"], "length": "lastabsatz_tiefe + spiel + eps", "width": "stab_breite + 2 * spiel", "height": "lastabsatz_hoehe + 2 * spiel"}},
+    {"command": "solid.box", "params": {"name": "Lower blind mortise for branch", "operation": "cut", "targets": ["pfosten"], "corner": ["-ast_zapfenbreite / 2 - spiel", "halb - ast_zapfentiefe - spiel", "sitz_unten - spiel"], "length": "ast_zapfenbreite + 2 * spiel", "width": "ast_zapfentiefe + spiel + eps", "height": "ast_hoehe + 2 * spiel"}},
+    {"command": "solid.box", "params": {"name": "Shallow branch seat", "operation": "cut", "targets": ["pfosten"], "corner": ["-riegel_breite / 2 - spiel", "halb - ast_sitztiefe - spiel", "sitz_unten - spiel"], "length": "riegel_breite + 2 * spiel", "width": "ast_sitztiefe + spiel + eps", "height": "sitz_hoehe + 2 * spiel"}},
+    {"command": "sketch.create", "params": {"name": "Post komisen channel plan", "plane": "XY", "offset": "komisen_unten - spiel"}},
+    {"command": "sketch.line", "params": {"closed": true, "points": [
+      ["-komisen_post_ende", "komisen_y_plus"],
+      ["-komisen_post_ende", "komisen_y_plus - komisen_spitze - komisen_anstieg * (komisen_x_kopf - komisen_post_ende) - spiel"],
+      ["komisen_post_ende", "komisen_y_plus - komisen_spitze - komisen_anstieg * (komisen_x_kopf + komisen_post_ende) - spiel"],
+      ["komisen_post_ende", "komisen_y_plus"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"name": "Cut through post for recessed komisen", "distance": "komisen_dicke + 2 * spiel", "operation": "cut", "targets": ["pfosten"]}},
+
+    {"command": "solid.box", "params": {"name": "Stave rail blank", "body_name": "stabzapfenriegel", "corner": ["-halb - riegel_laenge", "-riegel_breite / 2", "unterkante"], "length": "riegel_laenge", "width": "riegel_breite", "height": "riegel_hoehe"}},
+    {"command": "solid.box", "params": {"name": "Stave rail shoulder tab at -Y", "operation": "join", "targets": ["stabzapfenriegel"], "corner": ["-halb - eps", "-riegel_breite / 2", "sitz_unten"], "length": "steckfalz_tiefe + eps", "width": "steckfalz_breite", "height": "sitz_hoehe"}},
+    {"command": "solid.box", "params": {"name": "Stave rail shoulder tab at +Y", "operation": "join", "targets": ["stabzapfenriegel"], "corner": ["-halb - eps", "riegel_breite / 2 - steckfalz_breite", "sitz_unten"], "length": "steckfalz_tiefe + eps", "width": "steckfalz_breite", "height": "sitz_hoehe"}},
+    {"command": "solid.box", "params": {"name": "Stave rail bearing step", "operation": "join", "targets": ["stabzapfenriegel"], "corner": ["-halb - eps", "-stab_breite / 2", "sitz_unten"], "length": "lastabsatz_tiefe + eps", "width": "stab_breite", "height": "lastabsatz_hoehe"}},
+    {"command": "solid.box", "params": {"name": "Join long stave above branch tier", "operation": "join", "targets": ["stabzapfenriegel"], "corner": ["-halb - eps", "-stab_breite / 2", "stab_unten"], "length": "pfosten_querschnitt + stab_ueberstand + eps", "width": "stab_breite", "height": "stab_hoehe"}},
+
+    {"command": "solid.box", "params": {"name": "Receiving rail blank", "body_name": "aufnahmeriegel", "corner": ["halb", "-riegel_breite / 2", "unterkante"], "length": "riegel_laenge", "width": "riegel_breite", "height": "riegel_hoehe"}},
+    {"command": "solid.box", "params": {"name": "Receiving rail shoulder tab at -Y", "operation": "join", "targets": ["aufnahmeriegel"], "corner": ["halb - steckfalz_tiefe", "-riegel_breite / 2", "sitz_unten"], "length": "steckfalz_tiefe + eps", "width": "steckfalz_breite", "height": "sitz_hoehe"}},
+    {"command": "solid.box", "params": {"name": "Receiving rail shoulder tab at +Y", "operation": "join", "targets": ["aufnahmeriegel"], "corner": ["halb - steckfalz_tiefe", "riegel_breite / 2 - steckfalz_breite", "sitz_unten"], "length": "steckfalz_tiefe + eps", "width": "steckfalz_breite", "height": "sitz_hoehe"}},
+    {"command": "solid.box", "params": {"name": "Receiving rail bearing step", "operation": "join", "targets": ["aufnahmeriegel"], "corner": ["halb - lastabsatz_tiefe", "-stab_breite / 2", "sitz_unten"], "length": "lastabsatz_tiefe + eps", "width": "stab_breite", "height": "lastabsatz_hoehe"}},
+    {"command": "solid.box", "params": {"name": "Blind stave socket in receiving rail", "operation": "cut", "targets": ["aufnahmeriegel"], "corner": ["halb - eps", "-stab_breite / 2 - spiel", "stab_unten - spiel"], "length": "stab_ueberstand + spiel + eps", "width": "stab_breite + 2 * spiel", "height": "stab_hoehe + 2 * spiel"}},
+
+    {"command": "solid.box", "params": {"name": "Branch rail blank", "body_name": "abzweigriegel", "corner": ["-riegel_breite / 2", "halb", "unterkante"], "length": "riegel_breite", "width": "riegel_laenge", "height": "riegel_hoehe"}},
+    {"command": "solid.box", "params": {"name": "Join shallow branch seat", "operation": "join", "targets": ["abzweigriegel"], "corner": ["-riegel_breite / 2", "halb - ast_sitztiefe", "sitz_unten"], "length": "riegel_breite", "width": "ast_sitztiefe + eps", "height": "sitz_hoehe"}},
+    {"command": "solid.box", "params": {"name": "Join deep lower branch tenon", "operation": "join", "targets": ["abzweigriegel"], "corner": ["-ast_zapfenbreite / 2", "halb - ast_zapfentiefe", "sitz_unten"], "length": "ast_zapfenbreite", "width": "ast_zapfentiefe + eps", "height": "ast_hoehe"}},
+    {"command": "sketch.create", "params": {"name": "Branch komisen channel plan", "plane": "XY", "offset": "komisen_unten - spiel"}},
+    {"command": "sketch.line", "params": {"closed": true, "points": [
+      ["-komisen_ast_ende", "komisen_y_plus + spiel"],
+      ["-komisen_ast_ende", "komisen_y_plus - komisen_spitze - komisen_anstieg * (komisen_x_kopf - komisen_ast_ende)"],
+      ["komisen_ast_ende", "komisen_y_plus - komisen_spitze - komisen_anstieg * (komisen_x_kopf + komisen_ast_ende)"],
+      ["komisen_ast_ende", "komisen_y_plus + spiel"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"name": "Cut draw flank across branch tenon", "distance": "komisen_dicke + 2 * spiel", "operation": "cut", "targets": ["abzweigriegel"]}},
+    {"command": "sketch.create", "params": {"name": "Recessed komisen plan", "plane": "XY", "offset": "komisen_unten"}},
+    {"command": "sketch.line", "params": {"closed": true, "points": [
+      ["-komisen_x_kopf", "komisen_y_plus"],
+      ["-komisen_x_kopf", "komisen_y_plus - komisen_spitze"],
+      ["komisen_x_kopf", "komisen_y_plus - komisen_kopf"],
+      ["komisen_x_kopf", "komisen_y_plus"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"name": "Tapered branch komisen", "distance": "komisen_dicke", "body_name": "komisen"}},
+
+    {"command": "construct.plane.at_angle", "params": {"name": "Shachi plane at -Y", "base": "XZ", "axis": "Z", "angle": "keil_planwinkel"}},
+    {"command": "construct.plane.at_angle", "params": {"name": "Shachi plane at +Y", "base": "XZ", "axis": "Z", "angle": "-keil_planwinkel"}},
+    {"command": "sketch.create", "params": {"name": "Stave keyway profile at -Y", "plane": "Shachi plane at -Y", "offset": "keil_normal_hinten - keil_dicke / 2 - spiel"}},
+    {"command": "sketch.line", "params": {"closed": true, "points": [
+      ["keil_lokal_x_hinten - keil_spitze + keil_anstieg * eps - spiel", "-stab_unten + eps"],
+      ["keil_lokal_x_hinten", "-stab_unten + eps"],
+      ["keil_lokal_x_hinten", "-stab_oben - eps"],
+      ["keil_lokal_x_hinten - keil_breite_am_sitz - keil_anstieg * eps - spiel", "-stab_oben - eps"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"name": "Notch stave at -Y", "distance": "keil_dicke + 2 * spiel", "operation": "cut", "targets": ["stabzapfenriegel"]}},
+    {"command": "sketch.create", "params": {"name": "Stave keyway profile at +Y", "plane": "Shachi plane at +Y", "offset": "keil_normal_vorne - keil_dicke / 2 - spiel"}},
+    {"command": "sketch.line", "params": {"closed": true, "points": [
+      ["keil_lokal_x_vorne - keil_spitze + keil_anstieg * eps - spiel", "-stab_unten + eps"],
+      ["keil_lokal_x_vorne", "-stab_unten + eps"],
+      ["keil_lokal_x_vorne", "-stab_oben - eps"],
+      ["keil_lokal_x_vorne - keil_breite_am_sitz - keil_anstieg * eps - spiel", "-stab_oben - eps"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"name": "Notch stave at +Y", "distance": "keil_dicke + 2 * spiel", "operation": "cut", "targets": ["stabzapfenriegel"]}},
+
+    {"command": "sketch.create", "params": {"name": "Receiving keyway profile at -Y", "plane": "Shachi plane at -Y", "offset": "keil_normal_hinten - keil_dicke / 2 - spiel"}},
+    {"command": "sketch.line", "params": {"closed": true, "points": [
+      ["keil_lokal_x_hinten - keil_spitze + keil_anstieg * (spiel + eps)", "-stab_unten + spiel + eps"],
+      ["keil_lokal_x_hinten + spiel", "-stab_unten + spiel + eps"],
+      ["keil_lokal_x_hinten + spiel", "-oberkante - eps"],
+      ["keil_lokal_x_hinten - keil_spitze - keil_anstieg * (oberkante + eps - stab_unten)", "-oberkante - eps"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"name": "Open receiving rail keyway at -Y", "distance": "keil_dicke + 2 * spiel", "operation": "cut", "targets": ["aufnahmeriegel"]}},
+    {"command": "sketch.create", "params": {"name": "Receiving keyway profile at +Y", "plane": "Shachi plane at +Y", "offset": "keil_normal_vorne - keil_dicke / 2 - spiel"}},
+    {"command": "sketch.line", "params": {"closed": true, "points": [
+      ["keil_lokal_x_vorne - keil_spitze + keil_anstieg * (spiel + eps)", "-stab_unten + spiel + eps"],
+      ["keil_lokal_x_vorne + spiel", "-stab_unten + spiel + eps"],
+      ["keil_lokal_x_vorne + spiel", "-oberkante - eps"],
+      ["keil_lokal_x_vorne - keil_spitze - keil_anstieg * (oberkante + eps - stab_unten)", "-oberkante - eps"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"name": "Open receiving rail keyway at +Y", "distance": "keil_dicke + 2 * spiel", "operation": "cut", "targets": ["aufnahmeriegel"]}},
+
+    {"command": "sketch.create", "params": {"name": "Shachi wedge profile at -Y", "plane": "Shachi plane at -Y", "offset": "keil_normal_hinten - keil_dicke / 2"}},
+    {"command": "sketch.line", "params": {"closed": true, "points": [
+      ["keil_lokal_x_hinten - keil_spitze", "-stab_unten"],
+      ["keil_lokal_x_hinten", "-stab_unten"],
+      ["keil_lokal_x_hinten", "-keil_oben"],
+      ["keil_lokal_x_hinten - keil_kopf", "-keil_oben"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"name": "Shachi wedge at -Y", "distance": "keil_dicke", "body_name": "keil_hinten"}},
+    {"command": "sketch.create", "params": {"name": "Shachi wedge profile at +Y", "plane": "Shachi plane at +Y", "offset": "keil_normal_vorne - keil_dicke / 2"}},
+    {"command": "sketch.line", "params": {"closed": true, "points": [
+      ["keil_lokal_x_vorne - keil_spitze", "-stab_unten"],
+      ["keil_lokal_x_vorne", "-stab_unten"],
+      ["keil_lokal_x_vorne", "-keil_oben"],
+      ["keil_lokal_x_vorne - keil_kopf", "-keil_oben"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"name": "Shachi wedge at +Y", "distance": "keil_dicke", "body_name": "keil_vorne"}},
+
+    {"command": "appearance.assign", "params": {"bodies": ["pfosten"], "color": "#c99b69"}},
+    {"command": "appearance.assign", "params": {"bodies": ["stabzapfenriegel"], "color": "#e8bb84"}},
+    {"command": "appearance.assign", "params": {"bodies": ["aufnahmeriegel"], "color": "#f0ca96"}},
+    {"command": "appearance.assign", "params": {"bodies": ["abzweigriegel"], "color": "#dcb27c"}},
+    {"command": "appearance.assign", "params": {"bodies": ["komisen"], "color": "#925b36"}},
+    {"command": "appearance.assign", "params": {"bodies": ["keil_hinten", "keil_vorne"], "color": "#865437"}}
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "raehm_laenge", "expression": "112 mm", "favorite": true, "comment": "Lower beam length along X; must exceed the pocket length."}},
+    {"command": "parameters.add", "params": {"name": "raehm_breite", "expression": "32 mm", "favorite": true, "comment": "Lower beam width across Y; must exceed the upper groove width."}},
+    {"command": "parameters.add", "params": {"name": "raehm_hoehe", "expression": "30 mm", "favorite": true, "comment": "Lower beam height; must exceed the seat depth."}},
+    {"command": "parameters.add", "params": {"name": "dachbalken_laenge", "expression": "112 mm", "favorite": true, "comment": "Upper beam length along Y; must exceed the lower beam width."}},
+    {"command": "parameters.add", "params": {"name": "dachbalken_breite", "expression": "32 mm", "favorite": true, "comment": "Upper beam width across X; must be positive."}},
+    {"command": "parameters.add", "params": {"name": "dachbalken_hoehe", "expression": "28 mm", "favorite": true, "comment": "Upper beam height; must exceed the seat depth."}},
+    {"command": "parameters.add", "params": {"name": "sitztiefe", "expression": "7 mm", "favorite": true, "comment": "Depth of both lower seats and upper groove; must be positive."}},
+    {"command": "parameters.add", "params": {"name": "rueckenbreite", "expression": "16 mm", "favorite": true, "comment": "Width of the uncut centre ridge; must be positive."}},
+    {"command": "parameters.add", "params": {"name": "spiel_je_seite", "expression": "0.18 mm", "favorite": true, "comment": "Allowance per side of both the seats and the groove; must be nonnegative."}},
+
+    {"command": "parameters.add", "params": {"name": "sitzflaeche_z", "expression": "raehm_hoehe - sitztiefe", "comment": "Elevation of the seat floors and the seated upper beam underside."}},
+    {"command": "parameters.add", "params": {"name": "taschenlaenge", "expression": "dachbalken_breite + 2 * spiel_je_seite", "comment": "Seat length along the lower beam."}},
+    {"command": "parameters.add", "params": {"name": "taschenbreite", "expression": "(raehm_breite - rueckenbreite) / 2", "comment": "Width of each seat from the ridge to the outer edge."}},
+    {"command": "parameters.add", "params": {"name": "nutbreite", "expression": "rueckenbreite + 2 * spiel_je_seite", "comment": "Upper groove width along the upper beam."}},
+    {"command": "parameters.add", "params": {"name": "eps", "expression": "0.01 mm", "comment": "Cutter extension outside the stock only; does not add clearance."}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Lower beam blank", "body_name": "lower-beam",
+        "length": "raehm_laenge", "width": "raehm_breite", "height": "raehm_hoehe",
+        "corner": ["-raehm_laenge / 2", "-raehm_breite / 2", 0]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Negative Y seat", "operation": "cut", "targets": ["lower-beam"],
+        "length": "taschenlaenge", "width": "taschenbreite + eps", "height": "sitztiefe + eps",
+        "corner": ["-taschenlaenge / 2", "-raehm_breite / 2 - eps", "sitzflaeche_z"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Positive Y seat", "operation": "cut", "targets": ["lower-beam"],
+        "length": "taschenlaenge", "width": "taschenbreite + eps", "height": "sitztiefe + eps",
+        "corner": ["-taschenlaenge / 2", "rueckenbreite / 2", "sitzflaeche_z"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Upper beam blank", "body_name": "upper-beam",
+        "length": "dachbalken_breite", "width": "dachbalken_laenge", "height": "dachbalken_hoehe",
+        "corner": ["-dachbalken_breite / 2", "-dachbalken_laenge / 2", "sitzflaeche_z"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Groove over the ridge", "operation": "cut", "targets": ["upper-beam"],
+        "length": "dachbalken_breite + 2 * eps", "width": "nutbreite", "height": "sitztiefe + eps",
+        "corner": ["-dachbalken_breite / 2 - eps", "-nutbreite / 2", "sitzflaeche_z - eps"]
+      }
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["lower-beam"], "color": "#b88452"}},
+    {"command": "appearance.assign", "params": {"bodies": ["upper-beam"], "color": "#e6bc89"}}
+  ]
+}

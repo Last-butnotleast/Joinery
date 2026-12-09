@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "id": "sashi-gamoi-joint",
+  "title": "Sashi-gamoi joint",
+  "family": "Mortise and tenon",
+  "summary": "A stepped lintel tenon enters the side of a post. A tapered cross peg draws the lintel shoulder tight.",
+  "tags": [
+    "Japanese",
+    "lintel",
+    "blind",
+    "tapered peg"
+  ],
+  "parts": [
+    {
+      "id": "pfosten",
+      "label": "Post",
+      "description": "A stepped blind mortise opens on one face. A cross channel passes through both cheeks of the deeper pocket."
+    },
+    {
+      "id": "riegel",
+      "label": "Lintel",
+      "description": "The longer, wider upper tenon contains the tapered peg channel. The shorter lower tenon fits into the shallow pocket."
+    },
+    {
+      "id": "komisen",
+      "label": "Komisen (tapered peg)",
+      "description": "The straight flank bears against the post; the opposite flank draws the lintel inward."
+    }
+  ],
+  "dimensions": [
+    {
+      "label": "Post, depth × breadth × height",
+      "value": "30 mm × 30 mm × 120 mm"
+    },
+    {
+      "label": "Lintel, exposed length × breadth × height",
+      "value": "32 mm × 24 mm × 66 mm"
+    },
+    {
+      "label": "Upper tenon, projection × breadth × height",
+      "value": "24 mm × 12 mm × 36 mm"
+    },
+    {
+      "label": "Lower tenon, projection × breadth × height",
+      "value": "12 mm × 6 mm × 27 mm"
+    },
+    {
+      "label": "Peg length × height",
+      "value": "36 mm × 3 mm"
+    },
+    {
+      "label": "Peg width, tip to head",
+      "value": "2.3 mm → 5 mm"
+    },
+    {
+      "label": "Mortise clearance per wall",
+      "value": "0.15 mm"
+    }
+  ],
+  "views": {
+    "assembled": {
+      "title": "Lintel shoulder seated",
+      "text": "The tenon stops inside the post. Only the ends of the cross peg project from its side faces.",
+      "caption": "A one-sided T connection: one lintel enters one face of the post."
+    },
+    "exploded": {
+      "title": "Stepped tenon and tapered peg",
+      "text": "Orbit to the lintel side of the post to see the mortise opening. The peg is moved aside to show its taper, not aligned for insertion.",
+      "caption": "The long upper tenon takes the peg. The short lower tenon has no peg hole."
+    },
+    "section": {
+      "title": "Horizontal cut through the peg",
+      "text": "The peg crosses the upper tenon and both post cheeks. Its straight flank follows the straight post wall; the sloping flank meets the sloping tenon wall.",
+      "caption": "Horizontal section at peg height, through the upper mortise.",
+      "alt": "Cutaway of the post and lintel at peg height, exposing the tapered peg across the post cheeks and the lintel's blind upper tenon."
+    },
+    "assembly": {
+      "caption": "Leave a gap at the shoulder, feed the peg, then advance both parts together."
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "riegel": [
+        -0.045,
+        0,
+        0.012
+      ],
+      "komisen": [
+        0.02,
+        0.013,
+        -0.039
+      ]
+    },
+    "lintel-aligned": {
+      "riegel": [
+        -0.032,
+        0,
+        0
+      ],
+      "komisen": [
+        0,
+        0,
+        -0.041
+      ]
+    },
+    "shoulder-open": {
+      "riegel": [
+        -0.0008,
+        0,
+        0
+      ],
+      "komisen": [
+        0,
+        0,
+        -0.041
+      ]
+    },
+    "peg-engaged": {
+      "riegel": [
+        -0.0008,
+        0,
+        0
+      ],
+      "komisen": [
+        0,
+        0,
+        -0.010666666666666666
+      ]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Line up the stepped tenon",
+        "instruction": "Keep the deeper, broader tenon tier on top. Park the peg beside the post, with its narrow tip facing the cross channel and its straight flank toward the lintel shoulder.",
+        "pose": "lintel-aligned"
+      },
+      {
+        "id": "insert",
+        "title": "Insert the lintel partway",
+        "instruction": "Slide the lintel straight into the mortise but leave a small gap at the shoulder. The peg is still clear of the post.",
+        "pose": "shoulder-open",
+        "transition": "linear"
+      },
+      {
+        "id": "engage",
+        "title": "Feed the narrow tip",
+        "instruction": "Slide the peg sideways through the first post cheek and the tenon into the far cheek. Stop when the sloping faces meet, with the shoulder gap still open.",
+        "pose": "peg-engaged",
+        "transition": "linear"
+      },
+      {
+        "id": "draw",
+        "title": "Draw the shoulder closed",
+        "instruction": "Advance the peg and let the lintel move with it. The straight peg flank bears against the post, while the slope draws the shoulder against the post face.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  },
+  "woodGrain": {
+    "pfosten": [
+      0,
+      1,
+      0
+    ],
+    "riegel": [
+      1,
+      0,
+      0
+    ],
+    "komisen": [
+      0,
+      0,
+      -1
+    ]
+  },
+  "model": "joint.glb",
+  "poster": "poster.png",
+  "section": "section.png",
+  "downloads": {
+    "step": "joint.step",
+    "solidcraft": "joint.sc"
+  }
+}
