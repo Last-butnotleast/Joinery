@@ -1,0 +1,63 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "main_length", "expression": "400 mm", "favorite": true, "comment": "Main sill length along X; keep greater than branch_width."}},
+    {"command": "parameters.add", "params": {"name": "main_width", "expression": "140 mm", "favorite": true, "comment": "Width into the main sill from Y = 0; keep greater than tail_length to leave wood behind the socket."}},
+    {"command": "parameters.add", "params": {"name": "branch_length", "expression": "230 mm", "favorite": true, "comment": "Length along Y to the shoulders, excluding the projecting tenon."}},
+    {"command": "parameters.add", "params": {"name": "branch_width", "expression": "120 mm", "favorite": true, "comment": "Width across X; keep greater than tail_head."}},
+    {"command": "parameters.add", "params": {"name": "sill_height", "expression": "120 mm", "favorite": true, "comment": "Common stock and tenon height, centred at Z = 0."}},
+    {"command": "parameters.add", "params": {"name": "tail_length", "expression": "48 mm", "favorite": true, "comment": "Tenon projection past the shoulders, equal to the socket depth in plan."}},
+    {"command": "parameters.add", "params": {"name": "tail_neck", "expression": "56 mm", "favorite": true, "comment": "Tenon width at the side of the main sill, Y = 0."}},
+    {"command": "parameters.add", "params": {"name": "tail_flare", "expression": "14 mm", "favorite": true, "comment": "Increase in width on each flank between the neck and head."}},
+    {"command": "parameters.add", "params": {"name": "tail_head", "expression": "tail_neck + 2 * tail_flare"}},
+    {"command": "parameters.add", "params": {"name": "runout", "expression": "1 mm", "comment": "Cutter overtravel and overlap for joining the tail to the branch; not a fit allowance."}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Main sill blank", "body_name": "main-sill",
+        "length": "main_length", "width": "main_width", "height": "sill_height",
+        "corner": ["-main_length / 2", 0, "-sill_height / 2"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Branch sill blank", "body_name": "branch-sill",
+        "length": "branch_width", "width": "branch_length", "height": "sill_height",
+        "corner": ["-branch_width / 2", "-branch_length", "-sill_height / 2"]
+      }
+    },
+
+    {"command": "sketch.create", "params": {"plane": "XY", "name": "Shared dovetail plan"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["-tail_neck / 2", "-runout"],
+        ["tail_neck / 2", "-runout"],
+        ["tail_neck / 2", 0],
+        ["tail_head / 2", "tail_length"],
+        ["-tail_head / 2", "tail_length"],
+        ["-tail_neck / 2", 0]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Cut full-height side socket", "sketch": "Shared dovetail plan",
+        "direction": "symmetric", "distance": "sill_height + 2 * runout",
+        "operation": "cut", "targets": ["main-sill"]
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Form integral full-height tenon", "sketch": "Shared dovetail plan",
+        "direction": "symmetric", "distance": "sill_height",
+        "operation": "join", "targets": ["branch-sill"]
+      }
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["main-sill"], "color": "#c79660"}},
+    {"command": "appearance.assign", "params": {"bodies": ["branch-sill"], "color": "#e8bb84"}}
+  ]
+}

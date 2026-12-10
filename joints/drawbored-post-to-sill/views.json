@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "YZ", "at": "-peg_radius - 0.4 mm", "hatch": false, "save": "Longitudinal section just beside the peg"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

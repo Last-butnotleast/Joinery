@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "XY", "at": "-peg_drop", "hatch": true, "save": "Horizontal section through both apex laps and peg"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

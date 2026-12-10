@@ -1,0 +1,56 @@
+{
+  "title": "Square half-lapped sill corner",
+  "family": "Lap joints",
+  "summary": "Two ground-sill ends meet at right angles. A plain half-depth cut from the top of one end and from the underside of the other leaves both faces flush.",
+  "tags": ["German timber framing", "Ground sill", "Right angle", "Gerades Eckblatt", "Ecküberblattung"],
+  "parts": [
+    {"id": "underlap-sill", "label": "Underlap sill", "description": "Rebated from the top, leaving the lower half of the end.", "grainDirection": [1, 0, 0]},
+    {"id": "overlap-sill", "label": "Overlap sill", "description": "Rebated from the underside, leaving the upper half of the end.", "grainDirection": [0, 1, 0]}
+  ],
+  "dimensions": [
+    {"label": "Common stock section", "format": "{sill_width} wide × {sill_height} high"},
+    {"label": "Illustrative sill lengths", "format": "{underlap_length} underlap × {overlap_length} overlap"},
+    {"label": "Each end lap", "format": "{sill_width} square in plan × {lap_depth} deep"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "Two sill ends, one flush corner",
+      "text": "Each timber stops at the other’s outside face. Neither passes through the corner, and the tops and undersides finish flush.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "The same cut on opposite faces",
+      "text": "The darker sill has a seat cut down from the top. The lighter sill has the complementary cut up from the underside; orbit beneath it to see the rebate.",
+      "caption": "Display explosion · Lifted and shifted sideways to expose the cuts"
+    },
+    "section": {
+      "title": "The two half-laps meet at mid-height",
+      "text": "A vertical cut runs diagonally across the square overlap and through both shoulders. Follow the darker lower half and the lighter upper half back to full height on opposite sides of the corner.",
+      "caption": "Vertical diagonal section · Through both lap shoulders",
+      "alt": "Hatched diagonal section showing a dark lower lap under a light upper lap. The two sills return to full height at opposite ends of the overlap."
+    },
+    "assembly": {"caption": "Local seating of the two sills · No post or fastener shown"}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"overlap-sill": [75, 65, 185]},
+    "aligned": {"overlap-sill": [0, 0, 170]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align the two end laps",
+        "instruction": "Keep the underlap sill still. Hold the other sill level and at right angles, with its underside rebate directly above the up-facing seat.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Lower the overlap straight down",
+        "instruction": "Lower the overlap sill vertically without turning it or sliding it lengthwise. The two flat laps meet at mid-height and the top and bottom faces finish flush.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

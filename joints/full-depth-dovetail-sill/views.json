@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": {"origin": [0, 0, 0], "normal": [10, 0, 7]}, "save": "Oblique dovetail section"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Trenched purlin on a principal rafter",
+  "family": "Roof framing",
+  "summary": "A continuous purlin crosses a sloping principal rafter and bears in a trench cut across the principal’s roof-facing back. This two-timber model isolates the wood bearing; it does not reconstruct any fastening.",
+  "tags": ["Purlin bearing", "Open housing", "Teaching model"],
+  "parts": [
+    {"id": "principal", "label": "Principal rafter", "description": "Sloping truss timber with a trench cut across its roof-facing back and open at both sides", "grainDirection": [-1, 0, 1]},
+    {"id": "purlin", "label": "Through purlin", "description": "Straight, unnotched timber running parallel to the ridge, with its broad faces canted to the roof pitch", "grainDirection": [0, 1, 0]}
+  ],
+  "dimensions": [
+    {"label": "Illustrative roof pitch", "format": "{pitch}"},
+    {"label": "Illustrative principal stock", "format": "{rafter_width} across × {rafter_depth} deep × {rafter_length} along slope"},
+    {"label": "Illustrative purlin stock", "format": "{purlin_width} along slope × {purlin_depth} deep × {purlin_length} along ridge"},
+    {"label": "Illustrative trench", "format": "{trench_width} along slope × {trench_depth} deep normal to the back"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "The purlin bears on the principal",
+      "text": "The purlin runs level along the roof and continues past both sides of the principal. Its underside is parallel to the principal’s back and rests on the trench floor.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "The open trench in the principal",
+      "text": "The purlin is lifted and shifted along its length so you can see the floor and the two cheeks of the trench. This offset is for display, not an assembly step.",
+      "caption": "Exploded pose · Purlin lifted and shifted aside"
+    },
+    "section": {
+      "title": "The purlin seated between two cheeks",
+      "text": "The section runs along the principal and across the purlin. It shows the purlin bearing on the recessed floor between the uphill and downhill cheeks; the principal remains continuous beneath the cut.",
+      "caption": "Centre section · XZ plane at Y = 0",
+      "alt": "Section along the sloping principal rafter showing the canted rectangular purlin seated on the floor of a trench cut into the principal’s roof-facing back."
+    },
+    "assembly": {"caption": "Local seating only · Purlin already canted to the roof pitch"}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"purlin": [156, 260, 180]},
+    "aligned": {"purlin": [110, 0, 110]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Cant and align the purlin",
+        "instruction": "Before this pose, turn the level purlin about its long axis so its lower face is parallel to the principal’s back. Centre it above the opening with one side facing uphill and the other downhill. The handling and turn are not animated.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Seat it square to the principal’s back",
+        "instruction": "Keep that orientation and move inward perpendicular to the principal’s back, downward and toward the ridge. The purlin passes between the cheeks until its underside meets the trench floor. The model stops at bearing, not fastening.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

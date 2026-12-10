@@ -1,0 +1,67 @@
+{
+  "title": "Drawbored post-to-sill mortise and tenon",
+  "family": "Mortise and tenon",
+  "summary": "A wooden peg crosses the sill cheeks and the post tenon. The tenon hole is deliberately higher than the cheek holes, so driving the peg draws the post shoulder down onto the sill.",
+  "tags": ["European joinery", "Timber framing", "Pegged", "Illustrative model"],
+  "parts": [
+    {"id": "sill", "label": "Sill", "description": "Continuous sill with a blind mortise and two coaxial cheek holes", "grainDirection": [1, 0, 0]},
+    {"id": "post", "label": "Post", "description": "Upright with a rectangular foot tenon whose cross-bore is closer to the shoulder than the sill bores", "grainDirection": [0, 0, 1]},
+    {"id": "peg", "label": "Draw peg", "description": "One wooden peg, shown in a simplified bent shape after driving", "grainDirection": [0, 1, 0]}
+  ],
+  "dimensions": [
+    {"label": "Sill section", "format": "{sill_width} wide × {sill_height} high"},
+    {"label": "Post section", "format": "{post_width} along the sill × {post_thickness} across"},
+    {"label": "Tenon", "format": "{tenon_width} along the sill × {tenon_thickness} across × {tenon_length} deep"},
+    {"label": "Blind mortise depth", "format": "{mortise_depth}; {tip_gap} below the seated tenon tip"},
+    {"label": "Nominal bore diameter", "format": "{bore_diameter}; cheek axis {cheek_drop} below the sill top"},
+    {"label": "Nominal draw offset", "format": "{draw_offset} upward toward the shoulder at full seating"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "The shoulder bears on the sill",
+      "text": "The peg passes through the foot tenon; the tenon tip stops short of the mortise floor.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "Three parts, two bore heights",
+      "text": "The lift exposes the separate bore in the tenon. The peg is moved aside for inspection and still shows its simplified seated shape.",
+      "caption": "Display explosion · Not an insertion path"
+    },
+    "section": {
+      "title": "Follow the bore across both sill cheeks",
+      "text": "The cut passes along the bores just beside the peg, leaving their edges visible. Follow the lower cheek bore into the tenon: the opening steps up toward the shoulder, then drops back down at the far cheek.",
+      "caption": "Longitudinal section parallel to the bore axes, just beside the peg",
+      "alt": "Post and sill cut lengthwise along the bores, exposing a passage that steps up in the tenon between the two lower sill cheek holes."
+    },
+    "assembly": {"caption": "Assembly sequence · The post lowers vertically; peg driving is shown as a jump to the seated state"}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"post": [0, 0, 170], "peg": [135, -155, 20]},
+    "aligned": {"post": [0, 0, 130], "peg": [0, -235, 0]},
+    "offered": {"post": [0, 0, 2], "peg": [0, -235, 0]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align the post",
+        "instruction": "Start with the separately bored parts. Hold the foot tenon over the blind mortise and keep the peg out of the sill.",
+        "pose": "aligned"
+      },
+      {
+        "id": "lower",
+        "title": "Lower the tenon",
+        "instruction": "Lower the post straight into the mortise. This pose leaves a small shoulder gap to show what the draw peg will close; the tenon hole is higher than the cheek holes.",
+        "pose": "offered",
+        "transition": "linear"
+      },
+      {
+        "id": "draw",
+        "title": "Drive the tapered peg",
+        "instruction": "In real timber the narrow tip enters first. Drive the taper through the offset bores: it bears down on the lower edge of the tenon hole and draws the shoulder against the sill. The view jumps to a bent, seated peg rather than sliding a rigid one through.",
+        "pose": "assembled"
+      }
+    ]
+  }
+}

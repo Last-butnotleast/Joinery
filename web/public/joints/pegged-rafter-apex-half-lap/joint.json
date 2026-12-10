@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "id": "pegged-rafter-apex-half-lap",
+  "title": "Pegged common-rafter apex half-lap",
+  "family": "Notched crossing joints",
+  "summary": "Two common rafters overlap at the peak of an English coupled-rafter roof. Their tips are halved from opposite faces and joined directly with a wooden cross-peg.",
+  "tags": [
+    "English joinery",
+    "Roof framing",
+    "Pegged",
+    "Illustrative model"
+  ],
+  "parts": [
+    {
+      "id": "left-rafter",
+      "label": "Left common rafter",
+      "description": "Cropped inclined timber with a tip lap open toward the right rafter’s approach"
+    },
+    {
+      "id": "right-rafter",
+      "label": "Right common rafter",
+      "description": "Opposing inclined timber with its tip halved from the other face"
+    },
+    {
+      "id": "peg",
+      "label": "Wooden cross-peg",
+      "description": "Straight round peg through the two half-thickness tips"
+    }
+  ],
+  "dimensions": [
+    {
+      "label": "Model pitch",
+      "value": "50 deg above horizontal on each side"
+    },
+    {
+      "label": "Cropped rafters",
+      "value": "380 mm along the upper arris × 100 mm deep normal to the slope × 75 mm wide across the couple"
+    },
+    {
+      "label": "Each lap",
+      "value": "37.5 mm deep, cut from one side face"
+    },
+    {
+      "label": "Wooden cross-peg",
+      "value": "18 mm diameter × 91 mm long through a 18.5 mm bore"
+    }
+  ],
+  "views": {
+    "assembled": {
+      "title": "Two tips share the apex",
+      "text": "Each rafter keeps half its width in the overlap. The wooden peg passes through both laps from one side of the couple to the other. There is no ridge member between the rafters.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "Complementary open laps",
+      "text": "The parts are spread apart to expose the cut faces. Each lap opens on one side of its rafter, the reverse of the other.",
+      "caption": "Display explosion · Not the insertion path"
+    },
+    "section": {
+      "title": "Both laps and the cross-peg",
+      "text": "The horizontal cut runs along the peg’s axis. Follow the peg across the two half-width layers; on either side of the overlap the rafters return to their full width.",
+      "caption": "Horizontal section through the wooden peg’s centreline",
+      "alt": "Hatched horizontal cut at the apex exposing the lighter and darker rafter laps side by side and the wooden peg passing lengthwise through both."
+    },
+    "assembly": {
+      "caption": "One local assembly at preset roof pitch · Not a roof-raising sequence"
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "left-rafter": [
+        -0.1,
+        0,
+        0.065
+      ],
+      "right-rafter": [
+        0.1,
+        0.035,
+        -0.1
+      ],
+      "peg": [
+        0,
+        0,
+        0.145
+      ]
+    },
+    "aligned": {
+      "right-rafter": [
+        0,
+        0,
+        -0.11
+      ],
+      "peg": [
+        0,
+        0,
+        0.125
+      ]
+    },
+    "seated": {
+      "peg": [
+        0,
+        0,
+        0.125
+      ]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Set both rafters at their final pitch",
+        "instruction": "Keep the two apex outlines aligned in elevation, with the open laps facing each other across the width of the couple. Keep the peg fully withdrawn on the other side.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Bring the laps together sideways",
+        "instruction": "Slide the free rafter straight across the width of the couple until the laps meet and the bores line up. Do not slide it up the slope or rotate it.",
+        "pose": "seated",
+        "transition": "linear"
+      },
+      {
+        "id": "peg",
+        "title": "Insert the wooden cross-peg",
+        "instruction": "Slide the peg straight along the aligned bore through both half-thickness tips, leaving a little wood proud at each end.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  },
+  "woodGrain": {
+    "left-rafter": [
+      0.64278761,
+      0.76604444,
+      0
+    ],
+    "right-rafter": [
+      -0.64278761,
+      0.76604444,
+      0
+    ],
+    "peg": [
+      0,
+      0,
+      -1
+    ]
+  },
+  "model": "joint.glb",
+  "poster": "poster.png",
+  "section": "section.png",
+  "downloads": {
+    "step": "joint.step",
+    "solidcraft": "joint.sc"
+  }
+}

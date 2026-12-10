@@ -1,0 +1,66 @@
+{
+  "title": "Pegged common-rafter apex half-lap",
+  "family": "Notched crossing joints",
+  "summary": "Two common rafters overlap at the peak of an English coupled-rafter roof. Their tips are halved from opposite faces and joined directly with a wooden cross-peg.",
+  "tags": ["English joinery", "Roof framing", "Pegged", "Illustrative model"],
+  "parts": [
+    {"id": "left-rafter", "label": "Left common rafter", "description": "Cropped inclined timber with a tip lap open toward the right rafter’s approach", "grainDirection": [0.64278761, 0, 0.76604444]},
+    {"id": "right-rafter", "label": "Right common rafter", "description": "Opposing inclined timber with its tip halved from the other face", "grainDirection": [-0.64278761, 0, 0.76604444]},
+    {"id": "peg", "label": "Wooden cross-peg", "description": "Straight round peg through the two half-thickness tips", "grainDirection": [0, 1, 0]}
+  ],
+  "dimensions": [
+    {"label": "Model pitch", "format": "{pitch} above horizontal on each side"},
+    {"label": "Cropped rafters", "format": "{cropped_length} along the upper arris × {rafter_depth} deep normal to the slope × {rafter_width} wide across the couple"},
+    {"label": "Each lap", "format": "{half_width} deep, cut from one side face"},
+    {"label": "Wooden cross-peg", "format": "{peg_diameter} diameter × {peg_length} long through a {bore_diameter} bore"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "Two tips share the apex",
+      "text": "Each rafter keeps half its width in the overlap. The wooden peg passes through both laps from one side of the couple to the other. There is no ridge member between the rafters.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "Complementary open laps",
+      "text": "The parts are spread apart to expose the cut faces. Each lap opens on one side of its rafter, the reverse of the other.",
+      "caption": "Display explosion · Not the insertion path"
+    },
+    "section": {
+      "title": "Both laps and the cross-peg",
+      "text": "The horizontal cut runs along the peg’s axis. Follow the peg across the two half-width layers; on either side of the overlap the rafters return to their full width.",
+      "caption": "Horizontal section through the wooden peg’s centreline",
+      "alt": "Hatched horizontal cut at the apex exposing the lighter and darker rafter laps side by side and the wooden peg passing lengthwise through both."
+    },
+    "assembly": {"caption": "One local assembly at preset roof pitch · Not a roof-raising sequence"}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"left-rafter": [-100, -65, 0], "right-rafter": [100, 100, 35], "peg": [0, -145, 0]},
+    "aligned": {"right-rafter": [0, 110, 0], "peg": [0, -125, 0]},
+    "seated": {"peg": [0, -125, 0]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Set both rafters at their final pitch",
+        "instruction": "Keep the two apex outlines aligned in elevation, with the open laps facing each other across the width of the couple. Keep the peg fully withdrawn on the other side.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Bring the laps together sideways",
+        "instruction": "Slide the free rafter straight across the width of the couple until the laps meet and the bores line up. Do not slide it up the slope or rotate it.",
+        "pose": "seated",
+        "transition": "linear"
+      },
+      {
+        "id": "peg",
+        "title": "Insert the wooden cross-peg",
+        "instruction": "Slide the peg straight along the aligned bore through both half-thickness tips, leaving a little wood proud at each end.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

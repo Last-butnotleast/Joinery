@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "diminished-haunch-joist-tenon",
+  "title": "Diminished-haunch floor-joist tenon",
+  "family": "Mortise and tenon",
+  "summary": "The joist ends in a low tenon flush with its underside. The shoulder slopes down to the tenon, which enters a mortise in the side of a deeper bridging beam.",
+  "tags": [
+    "English timber framing",
+    "Floor framing",
+    "Illustrative model"
+  ],
+  "parts": [
+    {
+      "id": "bridging-beam",
+      "label": "Bridging beam",
+      "description": "Side housing with a sloping roof leading into a low stopped mortise"
+    },
+    {
+      "id": "joist",
+      "label": "Floor joist",
+      "description": "Diminished upper shoulder above an integral tenon that retains the joist’s underside"
+    }
+  ],
+  "dimensions": [
+    {
+      "label": "Bridging beam stock",
+      "value": "480 mm long × 210 mm wide × 230 mm deep"
+    },
+    {
+      "label": "Joist stock",
+      "value": "416 mm long × 125 mm wide × 95 mm deep"
+    },
+    {
+      "label": "Diminished shoulder",
+      "value": "36 mm horizontal run × 52 mm vertical fall"
+    },
+    {
+      "label": "Soffit tenon",
+      "value": "125 mm wide × 43 mm thick; 60 mm beyond the slope"
+    },
+    {
+      "label": "Depth from beam face",
+      "value": "96 mm to the blind end of the mortise"
+    }
+  ],
+  "views": {
+    "assembled": {
+      "title": "The joist ends at the bridging beam",
+      "text": "The model brings the top faces level. The diminished shoulder and soffit tenon disappear into the beam’s side.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "The underside continues to the tenon tip",
+      "text": "The upper shoulder slopes down towards the tip, leaving a flat-topped tongue low on the joist. The beam has the matching side opening.",
+      "caption": "Display pose · Not an assembly path"
+    },
+    "section": {
+      "title": "A sloping housing above a low tenon",
+      "text": "The upper slope meets the flat roof of the mortise. Below both, the joist’s unbroken underside rests on the horizontal seat. Beam wood remains behind the tip.",
+      "caption": "Vertical section along the joist centreline",
+      "alt": "Hatched centre section showing the joist shoulder sloping down into the bridging beam and the flat, low tenon ending in a blind mortise."
+    },
+    "assembly": {
+      "caption": "Modeled end-on insertion only · Far-end handling is not shown"
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "joist": [
+        -0.145,
+        0.135,
+        0.3
+      ]
+    },
+    "aligned": {
+      "joist": [
+        0,
+        0,
+        0.14
+      ]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Line up the tenon with the side opening",
+        "instruction": "Place the level joist at a right angle to the beam with the end clear of the face and its underside level with the seat. The drawing does not show how the far end was handled.",
+        "pose": "aligned"
+      },
+      {
+        "id": "insert",
+        "title": "Slide the joist in along its length",
+        "instruction": "The low tongue enters first. Continue straight in until the diminished shoulder occupies its sloping housing and the tongue reaches the end of the mortise.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  },
+  "woodGrain": {
+    "bridging-beam": [
+      1,
+      0,
+      0
+    ],
+    "joist": [
+      0,
+      0,
+      -1
+    ]
+  },
+  "model": "joint.glb",
+  "poster": "poster.png",
+  "section": "section.png",
+  "downloads": {
+    "step": "joint.step",
+    "solidcraft": "joint.sc"
+  }
+}

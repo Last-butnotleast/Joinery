@@ -1,0 +1,56 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "rail_length", "expression": "760 mm", "favorite": true, "comment": "Rail crop along X. Keep both ends beyond the full crossing."}},
+    {"command": "parameters.add", "params": {"name": "rail_height", "expression": "140 mm", "favorite": true, "comment": "Rail height in the vertical wall plane (XZ)."}},
+    {"command": "parameters.add", "params": {"name": "brace_length", "expression": "630 mm", "favorite": true, "comment": "Brace crop along its own axis. Keep both ends beyond the full crossing."}},
+    {"command": "parameters.add", "params": {"name": "brace_width", "expression": "110 mm", "favorite": true, "comment": "Across the brace, measured in the vertical wall plane."}},
+    {"command": "parameters.add", "params": {"name": "wall_depth", "expression": "100 mm", "favorite": true, "comment": "Common stock depth normal to the wall, centred on Y = 0."}},
+    {"command": "parameters.add", "params": {"name": "brace_angle", "expression": "50 deg", "unit": "deg", "favorite": true, "comment": "Illustrative acute angle from the horizontal, descending toward +X as in the right-hand crossing in Blair's E–E1 drawing."}},
+    {"command": "parameters.add", "params": {"name": "lap_depth", "expression": "wall_depth / 2", "comment": "The two opposing cuts meet on the wall mid-plane, Y = 0."}},
+    {"command": "parameters.add", "params": {"name": "tool_margin", "expression": "1 mm", "comment": "Extends the tools outside the faces they enter; not joint clearance."}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Horizontal rail stock", "body_name": "rail", "operation": "new",
+        "center": [0, 0, 0], "length": "rail_length", "width": "wall_depth", "height": "rail_height"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Straight brace stock", "body_name": "brace", "operation": "new",
+        "center": [0, 0, 0], "length": "brace_length", "width": "wall_depth", "height": "brace_width"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Brace footprint cutter for the rail", "body_name": "rail_lap_tool", "operation": "new",
+        "center": [0, "-(lap_depth + tool_margin) / 2", 0],
+        "length": "brace_length", "width": "lap_depth + tool_margin", "height": "brace_width"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "name": "Set brace and its footprint in the vertical wall plane",
+        "bodies": ["brace", "rail_lap_tool"], "axis": [0, 1, 0], "angle": "brace_angle"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {"target": "rail", "tools": ["rail_lap_tool"], "operation": "cut", "keep_tools": false}
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Cut the opposing lap in the brace", "operation": "cut", "targets": ["brace"],
+        "center": [0, "(lap_depth + tool_margin) / 2", 0],
+        "length": "rail_length", "width": "lap_depth + tool_margin", "height": "rail_height"
+      }
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["rail"], "color": "#ad7649"}},
+    {"command": "appearance.assign", "params": {"bodies": ["brace"], "color": "#e6b874"}}
+  ]
+}

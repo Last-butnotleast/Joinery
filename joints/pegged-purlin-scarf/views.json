@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "XY", "at": 0, "save": "Longitudinal section through both peg axes"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

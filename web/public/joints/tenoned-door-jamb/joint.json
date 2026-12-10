@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "tenoned-door-jamb",
+  "title": "Tenoned door jamb",
+  "family": "Mortise and tenon",
+  "summary": "A framing stud forms one door jamb. Its head tenon points up into the underside of the cross-beam, which continues across the opening as the door head.",
+  "tags": [
+    "English timber framing",
+    "Door openings",
+    "Illustrative model"
+  ],
+  "parts": [
+    {
+      "id": "cross-beam",
+      "label": "Cross-beam (door head)",
+      "description": "Continuous horizontal member with a mortise opening downward."
+    },
+    {
+      "id": "jamb",
+      "label": "Jamb stud",
+      "description": "Straight upright with an integral tenon at its top."
+    }
+  ],
+  "dimensions": [
+    {
+      "label": "Illustrative cross-beam section",
+      "value": "145 mm front to back × 155 mm high"
+    },
+    {
+      "label": "Illustrative jamb section",
+      "value": "110 mm along the wall × 115 mm front to back"
+    },
+    {
+      "label": "Reconstructed head tenon",
+      "value": "70 mm wide × 42 mm thick × 60 mm long"
+    },
+    {
+      "label": "Reconstructed blind mortise",
+      "value": "73 mm wide × 45 mm thick × 63 mm deep"
+    }
+  ],
+  "views": {
+    "assembled": {
+      "title": "The cross-beam continues over the jamb",
+      "text": "The jamb shoulder meets the underside of the beam. The tenon is hidden, and the longer beam projection forms the head over the opening.",
+      "caption": "Assembled detail · One jamb and a cropped cross-beam"
+    },
+    "exploded": {
+      "title": "Upward tenon, downward-facing socket",
+      "text": "The beam is lifted and shifted aside for display. Orbit below it to see the mortise in its underside and compare it with the upright tenon.",
+      "caption": "Exploded pose · Parts separated for display, not in assembly order"
+    },
+    "section": {
+      "title": "The tenon rises into the door head",
+      "text": "The section passes through the middle of the jamb and its tenon. In this reconstruction the socket stops short of the top of the beam, with a small gap above the tenon tip.",
+      "caption": "Centre section · XZ plane at Y = 0, parallel to the wall face",
+      "alt": "Hatched cutaway showing the jamb's upward tenon in a blind socket opening at the beam underside."
+    },
+    "assembly": {
+      "caption": "Seating one joint · Not a historical frame-raising sequence"
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "cross-beam": [
+        0.045,
+        0.12,
+        -0.07
+      ]
+    },
+    "aligned": {
+      "cross-beam": [
+        0,
+        0.085,
+        0
+      ]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align the socket above the jamb",
+        "instruction": "Keep the separate jamb upright and hold the beam level, with the opening of its mortise directly above the tenon tip.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Lower the beam onto the shoulder",
+        "instruction": "Lower the beam straight down so the tenon enters the socket from below. Stop when the underside meets the jamb shoulder.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  },
+  "woodGrain": {
+    "cross-beam": [
+      1,
+      0,
+      0
+    ],
+    "jamb": [
+      0,
+      1,
+      0
+    ]
+  },
+  "model": "joint.glb",
+  "poster": "poster.png",
+  "section": "section.png",
+  "downloads": {
+    "step": "joint.step",
+    "solidcraft": "joint.sc"
+  }
+}

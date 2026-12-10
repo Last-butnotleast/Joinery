@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "YZ", "at": "rail_height / (2 * tan(brace_angle))", "hatch": true, "save": "Vertical section through the lower lap shoulder"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

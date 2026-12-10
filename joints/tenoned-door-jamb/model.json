@@ -1,0 +1,54 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "beam_length", "expression": "450 mm", "favorite": true, "comment": "Displayed length, along X. The crop extends a third of this length to one side of the jamb centre and two thirds over the opening."}},
+    {"command": "parameters.add", "params": {"name": "beam_thickness", "expression": "145 mm", "favorite": true, "comment": "Front to back, along Y."}},
+    {"command": "parameters.add", "params": {"name": "beam_height", "expression": "155 mm", "favorite": true, "comment": "Keep greater than the mortise depth."}},
+    {"command": "parameters.add", "params": {"name": "jamb_width", "expression": "110 mm", "favorite": true, "comment": "Along X, centred under the mortise. Keep wider than the mortise."}},
+    {"command": "parameters.add", "params": {"name": "jamb_thickness", "expression": "115 mm", "favorite": true, "comment": "Front to back. Keep thicker than the mortise and no thicker than the beam."}},
+    {"command": "parameters.add", "params": {"name": "jamb_height", "expression": "245 mm", "favorite": true, "comment": "Displayed height below the shoulder. The shoulder and beam underside meet at Z = 0."}},
+    {"command": "parameters.add", "params": {"name": "tenon_width", "expression": "70 mm", "favorite": true, "comment": "Along the beam, centred on the jamb."}},
+    {"command": "parameters.add", "params": {"name": "tenon_thickness", "expression": "42 mm", "favorite": true, "comment": "Across the beam, centred on the jamb."}},
+    {"command": "parameters.add", "params": {"name": "tenon_length", "expression": "60 mm", "favorite": true, "comment": "Upward projection above the shoulder."}},
+    {"command": "parameters.add", "params": {"name": "wall_gap", "expression": "1.5 mm", "comment": "Illustrative gap per mortise wall, not a fitting tolerance."}},
+    {"command": "parameters.add", "params": {"name": "tip_gap", "expression": "3 mm", "comment": "Illustrative gap above the seated tenon tip."}},
+
+    {"command": "parameters.add", "params": {"name": "mortise_width", "expression": "tenon_width + 2 * wall_gap"}},
+    {"command": "parameters.add", "params": {"name": "mortise_thickness", "expression": "tenon_thickness + 2 * wall_gap"}},
+    {"command": "parameters.add", "params": {"name": "mortise_depth", "expression": "tenon_length + tip_gap"}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Cross-beam blank", "body_name": "cross-beam",
+        "length": "beam_length", "width": "beam_thickness", "height": "beam_height",
+        "corner": ["-beam_length / 3", "-beam_thickness / 2", 0]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Cut upward blind mortise", "operation": "cut", "targets": ["cross-beam"],
+        "length": "mortise_width", "width": "mortise_thickness", "height": "mortise_depth + 1 mm",
+        "corner": ["-mortise_width / 2", "-mortise_thickness / 2", "-1 mm"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Jamb below its shoulder", "body_name": "jamb",
+        "length": "jamb_width", "width": "jamb_thickness", "height": "jamb_height",
+        "corner": ["-jamb_width / 2", "-jamb_thickness / 2", "-jamb_height"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Form integral head tenon", "operation": "join", "targets": ["jamb"],
+        "length": "tenon_width", "width": "tenon_thickness", "height": "tenon_length + 1 mm",
+        "corner": ["-tenon_width / 2", "-tenon_thickness / 2", "-1 mm"]
+      }
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["cross-beam"], "color": "#a16e46"}},
+    {"command": "appearance.assign", "params": {"bodies": ["jamb"], "color": "#e3b777"}}
+  ]
+}

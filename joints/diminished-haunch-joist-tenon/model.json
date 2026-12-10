@@ -1,0 +1,55 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "beam_length", "expression": "480 mm", "comment": "Display length along X; keep greater than joist_width."}},
+    {"command": "parameters.add", "params": {"name": "beam_width", "expression": "210 mm", "favorite": true, "comment": "Depth into the receiving face along +Y; keep greater than housing_depth for a stopped mortise."}},
+    {"command": "parameters.add", "params": {"name": "beam_height", "expression": "230 mm", "favorite": true, "comment": "Keep greater than joist_height so there is wood below the mortise."}},
+    {"command": "parameters.add", "params": {"name": "joist_width", "expression": "125 mm", "favorite": true, "comment": "Width along X, shared by the joist, its bare-faced tenon and the housing."}},
+    {"command": "parameters.add", "params": {"name": "joist_height", "expression": "95 mm", "favorite": true, "comment": "Full joist depth at the mouth, with the tops modeled flush."}},
+    {"command": "parameters.add", "params": {"name": "joist_projection", "expression": "320 mm", "comment": "Display length outside the receiving face; not a span."}},
+    {"command": "parameters.add", "params": {"name": "haunch_run", "expression": "36 mm", "favorite": true, "comment": "Positive horizontal run of the diminished shoulder, starting at the beam face."}},
+    {"command": "parameters.add", "params": {"name": "tenon_length", "expression": "60 mm", "favorite": true, "comment": "Positive projection from the toe of the diminished shoulder, not from the beam face."}},
+    {"command": "parameters.add", "params": {"name": "tenon_height", "expression": "43 mm", "favorite": true, "comment": "Thickness of the low tongue; greater than zero and smaller than joist_height."}},
+    {"command": "parameters.add", "params": {"name": "housing_depth", "expression": "haunch_run + tenon_length"}},
+    {"command": "parameters.add", "params": {"name": "joist_length", "expression": "joist_projection + housing_depth"}},
+    {"command": "parameters.add", "params": {"name": "haunch_drop", "expression": "joist_height - tenon_height"}},
+    {"command": "parameters.add", "params": {"name": "soffit_z", "expression": "beam_height - joist_height"}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Bridging beam blank", "body_name": "bridging-beam",
+        "length": "beam_length", "width": "beam_width", "height": "beam_height",
+        "corner": ["-beam_length / 2", 0, 0]
+      }
+    },
+    {"command": "sketch.create", "params": {"plane": "YZ", "offset": "-joist_width / 2", "name": "Shared joist and socket profile"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["-joist_projection", "soffit_z"],
+        ["housing_depth", "soffit_z"],
+        ["housing_depth", "soffit_z + tenon_height"],
+        ["haunch_run", "soffit_z + tenon_height"],
+        [0, "beam_height"],
+        ["-joist_projection", "beam_height"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Cut sloping housing and stopped mortise", "sketch": "Shared joist and socket profile",
+        "distance": "joist_width", "operation": "cut", "targets": ["bridging-beam"]
+      }
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Form joist with integral soffit tenon", "sketch": "Shared joist and socket profile",
+        "distance": "joist_width", "operation": "new", "body_name": "joist"
+      }
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["bridging-beam"], "color": "#a66e40"}},
+    {"command": "appearance.assign", "params": {"bodies": ["joist"], "color": "#d9ad71"}}
+  ]
+}

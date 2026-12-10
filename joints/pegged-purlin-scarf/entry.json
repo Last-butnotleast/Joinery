@@ -1,0 +1,75 @@
+{
+  "title": "Face-halved, edge-pegged purlin scarf",
+  "family": "Scarf joints",
+  "summary": "Square-shouldered half-laps join two purlin ends in line. Two wooden pegs enter from the edge and pass through both laps.",
+  "tags": ["English timber framing", "Roof framing", "Purlin", "Wooden pegs"],
+  "parts": [
+    {"id": "left-purlin", "label": "Left purlin", "description": "Carries the outer half of the overlap, toward the rafters.", "grainDirection": [1, 0, 0]},
+    {"id": "right-purlin", "label": "Right purlin", "description": "Carries the inner half of the overlap, toward the roof space.", "grainDirection": [1, 0, 0]},
+    {"id": "left-peg", "label": "Left wooden peg", "description": "Crosses the overlap near its left shoulder.", "grainDirection": [0, 1, 0]},
+    {"id": "right-peg", "label": "Right wooden peg", "description": "Crosses the overlap near its right shoulder.", "grainDirection": [0, 1, 0]}
+  ],
+  "dimensions": [
+    {"label": "Illustrative purlin stock", "format": "{stock_size} square"},
+    {"label": "Length of each segment", "format": "{segment_length}, including its lap"},
+    {"label": "Overlap", "format": "{lap_length} between shoulders × {half_stock} across each lap"},
+    {"label": "Pegs and bores", "format": "{peg_diameter} peg diameter × {stock_size} long; {bore_diameter} bore diameter"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "Two ends make one purlin run",
+      "text": "The straight seam and square shoulders show on the face. The two peg ends show on the edge, not on the face.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "Two opposite laps and two edge pegs",
+      "text": "The purlin segments are spread apart to show the full-height laps. The bores cross the flat mating surfaces, not the square end shoulders.",
+      "caption": "Display explosion · Not an insertion path"
+    },
+    "section": {
+      "title": "Both pegs cross the same overlap",
+      "text": "The cut passes lengthwise between the face and soffit. It shows both square shoulders and the two pegs crossing the long seam from edge to edge.",
+      "caption": "Centre section · XY at Z = 0 in the unpitched model",
+      "alt": "Hatched section of a straight purlin splice showing two complementary laps, two square shoulders and two transverse wooden pegs."
+    },
+    "assembly": {"caption": "Local assembly · Seat the purlin laps sideways before inserting the wooden pegs"}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"right-purlin": [100, -175, 25], "left-peg": [0, -280, 85], "right-peg": [0, -280, 85]},
+    "aligned": {"right-purlin": [0, -145, 0], "left-peg": [0, -300, 0], "right-peg": [0, -300, 0]},
+    "seated": {"left-peg": [0, -300, 0], "right-peg": [0, -300, 0]},
+    "one-peg": {"right-peg": [0, -300, 0]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align the half-laps",
+        "instruction": "Keep the purlin lengths parallel at their final end-to-end position. Hold the right segment to the side, with the shoulders aligned and both pegs fully withdrawn.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Bring the laps together sideways",
+        "instruction": "Move the right segment straight across the width of the purlin, not along its length. Seat the two laps so the shoulders close and the bore halves line up.",
+        "pose": "seated",
+        "transition": "linear"
+      },
+      {
+        "id": "peg-left",
+        "title": "Insert the left peg from the edge",
+        "instruction": "Guide the left wooden peg straight through both laps from the inner edge. In the model it finishes flush at both ends.",
+        "pose": "one-peg",
+        "transition": "linear"
+      },
+      {
+        "id": "peg-right",
+        "title": "Insert the right peg from the same edge",
+        "instruction": "Guide the second wooden peg through the other bore without moving the seated purlin segments.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Passing-brace lap over a wall rail",
+  "family": "Notched crossing joints",
+  "summary": "A straight diagonal brace crosses a horizontal rail in the plane of a timber-framed wall. The two members continue past the crossing, where opposing face laps share the wall depth.",
+  "tags": ["English joinery", "Wall framing", "Medieval timber framing", "Illustrative model"],
+  "parts": [
+    {"id": "rail", "label": "Wall rail", "description": "Continuous horizontal member with an oblique face lap across its height", "grainDirection": [1, 0, 0]},
+    {"id": "brace", "label": "Passing brace", "description": "Continuous straight diagonal with shoulders that follow the rail edges", "grainDirection": [0.64278761, 0, -0.76604444]}
+  ],
+  "dimensions": [
+    {"label": "Illustrative rail", "format": "{rail_length} cropped length × {rail_height} high × {wall_depth} deep"},
+    {"label": "Illustrative brace", "format": "{brace_length} cropped length × {brace_width} wide × {wall_depth} deep"},
+    {"label": "Crossing angle", "format": "{brace_angle} from horizontal in the wall plane"},
+    {"label": "Face laps", "format": "{lap_depth} deep in each member, measured normal to the wall"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "A diagonal that passes the rail",
+      "text": "The rail stays horizontal and the brace continues above and below it. The joint is at the crossing, not at either end of the brace.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "Notches on opposing faces",
+      "text": "The rail’s notch follows the diagonal edges of the brace. The brace’s notch follows the horizontal edges of the rail. Orbit to see the notches from opposite faces.",
+      "caption": "Display explosion · Not the insertion direction"
+    },
+    "section": {
+      "title": "Half the depth from each face",
+      "text": "The cut passes through the lower shoulder of the brace lap. The darker rail and lighter brace meet at the wall’s mid-plane and step back to full depth outside the overlap.",
+      "caption": "Vertical section across the wall depth · Through the lower lap shoulder",
+      "alt": "Hatched vertical cut showing the two half-depths side by side where the brace and rail overlap, and the lighter brace returning to full depth below the rail."
+    },
+    "assembly": {"caption": "Inferred local seating of two free members · Not a wall-raising sequence"}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"brace": [130, -180, 160]},
+    "aligned": {"brace": [0, -145, 0]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align the two face laps",
+        "instruction": "Keep the rail horizontal. Hold the free brace at its final diagonal angle in front of the rail’s open notch, with the two notches facing each other. Match their outlines as seen in the wall elevation.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Seat the brace across the wall depth",
+        "instruction": "Move the brace straight towards the rail, perpendicular to the wall face. Keep its height and angle fixed as the two notches come together.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

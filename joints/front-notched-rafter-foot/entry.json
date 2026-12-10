@@ -1,0 +1,59 @@
+{
+  "title": "Single front-notch principal-rafter foot",
+  "family": "Roof framing",
+  "summary": "A principal rafter ends in a single full-width notch in its tie beam. The steep thrust face bears against timber left intact toward the outer end of the tie.",
+  "tags": ["Stirnversatz", "Single step", "European timber framing", "Illustrative model"],
+  "parts": [
+    {"id": "tie_beam", "label": "Tie beam", "description": "Horizontal member with an open notch and intact timber on its outer side", "grainDirection": [1, 0, 0]},
+    {"id": "principal_rafter", "label": "Principal rafter", "description": "Inclined member with a short thrust face and a long, shallow seat cut across its foot", "grainDirection": [0.8660254038, 0, 0.5]}
+  ],
+  "dimensions": [
+    {"label": "Tie blank", "format": "{timber_width} wide × {tie_depth} deep"},
+    {"label": "Rafter blank", "format": "{timber_width} wide × {rafter_depth} deep, normal to the slope"},
+    {"label": "Rafter pitch", "format": "{roof_pitch} above horizontal"},
+    {"label": "Thrust face", "format": "{thrust_face_angle} to the tie top"},
+    {"label": "Notch depth", "format": "{notch_depth} vertically below the tie top"},
+    {"label": "Retained end timber", "format": "{end_timber} along the tie top, from the outer end to the crest of the thrust face"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "The foot stops in the tie",
+      "text": "The principal rafter terminates at the notch. The tie continues past the foot toward the eaves; the rafter does not.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "Two matching faces, one notch",
+      "text": "The rafter is lifted and shifted sideways to expose the steep thrust face and the shallow seat on both timbers. The sideways shift is only for display.",
+      "caption": "Exploded pose · Full-width cut faces exposed"
+    },
+    "section": {
+      "title": "Thrust face and retained end timber",
+      "text": "Find the short, steep face beside the intact outer end of the tie. It descends to the notch corner; the longer seat rises gently from that corner back to the tie top on the inboard side.",
+      "caption": "Longitudinal centre section · XZ plane at Y = 0",
+      "alt": "Section showing the short, steep thrust face at the rafter foot, the intact tie end beyond it, and the longer, shallow seat rising inboard."
+    },
+    "assembly": {"caption": "Straight seating at fixed pitch · One isolated junction, not a roof raising"}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"principal_rafter": [0, -145, 175]},
+    "aligned": {"principal_rafter": [0, 0, 110]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align the foot above the notch",
+        "instruction": "Keep the tie still and hold the rafter at its final pitch. Centre it across the tie and place the corner of the foot directly above the bottom of the notch.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Lower the rafter straight down",
+        "instruction": "Keep the pitch fixed and lower the foot vertically, not along the rafter’s slope. Stop where the steep thrust face and the shallow seat meet their matching cuts.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

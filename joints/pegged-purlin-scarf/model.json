@@ -1,0 +1,58 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "stock_size", "expression": "120 mm", "favorite": true, "comment": "Square-edged purlin stock; X runs along the roof. In this unpitched frame, +Z is Currie's face (a), −Y is his inner edge (b), and −Z is his soffit (c)."}},
+    {"command": "parameters.add", "params": {"name": "segment_length", "expression": "420 mm", "favorite": true, "comment": "Length of each purlin segment including the overlap. Keep greater than lap_length."}},
+    {"command": "parameters.add", "params": {"name": "lap_length", "expression": "260 mm", "favorite": true, "comment": "Length between the two square shoulders. Keep greater than 2 × bore_diameter."}},
+    {"command": "parameters.add", "params": {"name": "peg_diameter", "expression": "20 mm", "favorite": true, "comment": "Illustrative round wooden peg; keep bore_diameter smaller than stock_size."}},
+    {"command": "parameters.add", "params": {"name": "peg_clearance", "expression": "0.2 mm", "favorite": true, "comment": "Nonnegative radial clearance for the rigid CAD illustration, not a workshop tolerance."}},
+    {"command": "parameters.add", "params": {"name": "half_stock", "expression": "stock_size / 2"}},
+    {"command": "parameters.add", "params": {"name": "half_lap", "expression": "lap_length / 2"}},
+    {"command": "parameters.add", "params": {"name": "end_x", "expression": "segment_length - half_lap"}},
+    {"command": "parameters.add", "params": {"name": "peg_offset", "expression": "lap_length / 4", "comment": "Both pegs cross Y at Z = 0, each one quarter lap length in from its nearest shoulder."}},
+    {"command": "parameters.add", "params": {"name": "bore_diameter", "expression": "peg_diameter + 2 * peg_clearance"}},
+    {"command": "parameters.add", "params": {"name": "bore_overrun", "expression": "0.1 mm", "comment": "Cutter starts and ends outside the stock; does not change the through-bore diameter."}},
+
+    {"command": "sketch.create", "params": {"plane": "XY", "name": "Left face profile"}},
+    {"command": "sketch.line", "params": {"closed": true, "infer": false, "points": [
+      ["-end_x", "-half_stock"], ["-half_lap", "-half_stock"], ["-half_lap", 0],
+      ["half_lap", 0], ["half_lap", "half_stock"], ["-end_x", "half_stock"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Extrude left purlin lap", "body_name": "left-purlin", "operation": "new",
+      "direction": "symmetric", "distance": "stock_size"
+    }},
+
+    {"command": "sketch.create", "params": {"plane": "XY", "name": "Right face profile"}},
+    {"command": "sketch.line", "params": {"closed": true, "infer": false, "points": [
+      ["-half_lap", "-half_stock"], ["end_x", "-half_stock"], ["end_x", "half_stock"],
+      ["half_lap", "half_stock"], ["half_lap", 0], ["-half_lap", 0]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Extrude right purlin lap", "body_name": "right-purlin", "operation": "new",
+      "direction": "symmetric", "distance": "stock_size"
+    }},
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "offset": "-half_stock - bore_overrun", "name": "Aligned edge bore locations"}},
+    {"command": "sketch.circle.center", "params": {"center": ["-peg_offset", 0], "diameter": "bore_diameter"}},
+    {"command": "sketch.circle.center", "params": {"center": ["peg_offset", 0], "diameter": "bore_diameter"}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Bore through both laps from the edge", "operation": "cut",
+      "targets": ["left-purlin", "right-purlin"], "distance": "stock_size + 2 * bore_overrun"
+    }},
+
+    {"command": "solid.cylinder", "params": {
+      "name": "Left wooden peg", "body_name": "left-peg", "operation": "new",
+      "diameter": "peg_diameter", "height": "stock_size", "base": ["-peg_offset", "-half_stock", 0], "axis": "Y"
+    }},
+    {"command": "solid.cylinder", "params": {
+      "name": "Right wooden peg", "body_name": "right-peg", "operation": "new",
+      "diameter": "peg_diameter", "height": "stock_size", "base": ["peg_offset", "-half_stock", 0], "axis": "Y"
+    }},
+    {"command": "appearance.assign", "params": {"bodies": ["left-purlin"], "color": "#bd8a58"}},
+    {"command": "appearance.assign", "params": {"bodies": ["right-purlin"], "color": "#e6bd8b"}},
+    {"command": "appearance.assign", "params": {"bodies": ["left-peg", "right-peg"], "color": "#85502c"}}
+  ]
+}

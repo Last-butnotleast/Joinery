@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "YZ", "at": 0, "save": "Along joist through diminished shoulder and soffit tenon"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

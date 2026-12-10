@@ -1,0 +1,45 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "pitch", "expression": "45 deg", "favorite": true, "comment": "Illustrative roof pitch rising toward -X; between 0 and 90 degrees."}},
+    {"command": "parameters.add", "params": {"name": "rafter_length", "expression": "660 mm", "favorite": true, "comment": "Principal length up the slope; keep greater than trench_width."}},
+    {"command": "parameters.add", "params": {"name": "rafter_width", "expression": "128 mm", "favorite": true, "comment": "Principal breadth along the purlin axis (Y); keep less than purlin_length."}},
+    {"command": "parameters.add", "params": {"name": "rafter_depth", "expression": "238 mm", "favorite": true, "comment": "Principal depth normal to its back; keep greater than trench_depth."}},
+    {"command": "parameters.add", "params": {"name": "purlin_length", "expression": "550 mm", "favorite": true, "comment": "Continuous display length along the roof (Y)."}},
+    {"command": "parameters.add", "params": {"name": "purlin_width", "expression": "120 mm", "favorite": true, "comment": "Breadth measured along the roof slope, across the purlin grain."}},
+    {"command": "parameters.add", "params": {"name": "purlin_depth", "expression": "110 mm", "favorite": true, "comment": "Depth normal to the roof slope; keep greater than trench_depth."}},
+    {"command": "parameters.add", "params": {"name": "trench_depth", "expression": "46 mm", "favorite": true, "comment": "Positive depth below the principal's back, measured normal to pitch."}},
+    {"command": "parameters.add", "params": {"name": "side_gap", "expression": "1 mm", "comment": "Illustrative nonnegative gap at each cheek, not a fabrication allowance."}},
+    {"command": "parameters.add", "params": {"name": "trench_width", "expression": "purlin_width + 2 * side_gap", "comment": "Opening measured up the slope; the trench runs through the full principal breadth along Y."}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Principal blank with its back at local Z = 0", "body_name": "principal", "operation": "new",
+        "length": "rafter_length", "width": "rafter_width", "height": "rafter_depth",
+        "corner": ["-rafter_length / 2", "-rafter_width / 2", "-rafter_depth"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Trench open to the back and both sides of the principal", "operation": "cut", "targets": ["principal"],
+        "length": "trench_width", "width": "rafter_width + 2 mm", "height": "trench_depth + 1 mm",
+        "corner": ["-trench_width / 2", "-rafter_width / 2 - 1 mm", "-trench_depth"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Continuous unnotched purlin seated on the trench floor", "body_name": "purlin", "operation": "new",
+        "length": "purlin_width", "width": "purlin_length", "height": "purlin_depth",
+        "corner": ["-purlin_width / 2", "-purlin_length / 2", "-trench_depth"]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {"name": "Cant both members to roof pitch about the purlin axis", "bodies": ["principal", "purlin"], "axis": [0, 1, 0], "origin": [0, 0, 0], "angle": "pitch"}
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["principal"], "color": "#ad794d"}},
+    {"command": "appearance.assign", "params": {"bodies": ["purlin"], "color": "#e6b781"}}
+  ]
+}

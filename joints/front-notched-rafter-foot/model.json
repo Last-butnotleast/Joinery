@@ -1,0 +1,52 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "timber_width", "expression": "80 mm", "favorite": true, "comment": "Common breadth of the two timbers across the full-width notch."}},
+    {"command": "parameters.add", "params": {"name": "tie_depth", "expression": "220 mm", "favorite": true, "comment": "Vertical depth of the rectangular tie blank."}},
+    {"command": "parameters.add", "params": {"name": "rafter_depth", "expression": "220 mm", "favorite": true, "comment": "Depth of the rectangular rafter blank measured normal to its slope."}},
+    {"command": "parameters.add", "params": {"name": "roof_pitch", "expression": "30 deg", "favorite": true, "comment": "Angle above +X. Keep between 0 and 90 degrees, with the rafter long enough to reach past the notch."}},
+    {"command": "parameters.add", "params": {"name": "notch_depth", "expression": "45 mm", "favorite": true, "comment": "Vertical depth below the tie top. Keep positive and less than both timber depths."}},
+    {"command": "parameters.add", "params": {"name": "end_timber", "expression": "422 mm", "favorite": true, "comment": "Horizontal distance from the outer end of the tie to the crest of the thrust face, along the top of the tie."}},
+    {"command": "parameters.add", "params": {"name": "tie_extension", "expression": "150 mm", "favorite": true, "comment": "Illustrative tie crop beyond the inboard edge of the notch."}},
+    {"command": "parameters.add", "params": {"name": "rafter_length", "expression": "900 mm", "favorite": true, "comment": "Illustrative rafter crop measured along the upper edge from the crest of the thrust face. Keep rafter_length * sin(roof_pitch) > rafter_depth * cos(roof_pitch)."}},
+
+    {"command": "parameters.add", "params": {"name": "thrust_face_angle", "expression": "90 deg - roof_pitch / 2", "unit": "deg", "comment": "The acute angle to the tie; the face is normal to the pitch bisector."}},
+    {"command": "parameters.add", "params": {"name": "notch_corner_x", "expression": "notch_depth / tan(thrust_face_angle)", "comment": "The short thrust face slopes from the origin down and inboard to this corner."}},
+    {"command": "parameters.add", "params": {"name": "seat_exit_x", "expression": "rafter_depth / sin(roof_pitch)", "comment": "The original rafter underside meets the top of the tie here. The long seat rises from the notch corner to this point."}},
+    {"command": "parameters.add", "params": {"name": "rafter_end_top_x", "expression": "rafter_length * cos(roof_pitch)"}},
+    {"command": "parameters.add", "params": {"name": "rafter_end_top_z", "expression": "rafter_length * sin(roof_pitch)"}},
+    {"command": "parameters.add", "params": {"name": "rafter_end_bottom_x", "expression": "rafter_end_top_x + rafter_depth * sin(roof_pitch)"}},
+    {"command": "parameters.add", "params": {"name": "rafter_end_bottom_z", "expression": "rafter_end_top_z - rafter_depth * cos(roof_pitch)"}},
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Tie profile with one open notch (X, −Z)"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "points": [
+        ["-end_timber", "tie_depth"],
+        ["seat_exit_x + tie_extension", "tie_depth"],
+        ["seat_exit_x + tie_extension", 0],
+        ["seat_exit_x", 0],
+        ["notch_corner_x", "notch_depth"],
+        [0, 0],
+        ["-end_timber", 0]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"name": "Extrude notched tie", "body_name": "tie_beam", "operation": "new", "direction": "symmetric", "distance": "timber_width"}},
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Rafter profile with two matching cuts (X, −Z)"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "points": [
+        [0, 0],
+        ["notch_corner_x", "notch_depth"],
+        ["seat_exit_x", 0],
+        ["rafter_end_bottom_x", "-rafter_end_bottom_z"],
+        ["rafter_end_top_x", "-rafter_end_top_z"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"name": "Extrude principal rafter", "body_name": "principal_rafter", "operation": "new", "direction": "symmetric", "distance": "timber_width"}},
+    {"command": "appearance.assign", "params": {"bodies": ["tie_beam"], "color": "#99643b"}},
+    {"command": "appearance.assign", "params": {"bodies": ["principal_rafter"], "color": "#e6ba82"}}
+  ]
+}

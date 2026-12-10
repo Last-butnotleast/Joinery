@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "XZ", "at": 0, "flip": true, "save": "Centre section along the principal through the trench"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

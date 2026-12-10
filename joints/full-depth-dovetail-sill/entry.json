@@ -1,0 +1,65 @@
+{
+  "title": "Full-depth dovetail sill T-joint",
+  "family": "Dovetail joints",
+  "summary": "A full-height dovetail drops into the side of a continuous sill, joining a branch sill at right angles without a socket floor or housing.",
+  "tags": ["European timber framing", "Sill framing", "Right angle", "Illustrative model"],
+  "parts": [
+    {"id": "main-sill", "label": "Main sill", "description": "Continuous sill with a side socket open through its full height", "grainDirection": [1, 0, 0]},
+    {"id": "branch-sill", "label": "Branch sill", "description": "Perpendicular sill ending in an integral, full-height dovetail tenon", "grainDirection": [0, 1, 0]}
+  ],
+  "dimensions": [
+    {"label": "Main sill stock", "format": "{main_length} × {main_width} × {sill_height}"},
+    {"label": "Branch sill to shoulders", "format": "{branch_length} × {branch_width} × {sill_height}"},
+    {"label": "Tenon projection and height", "format": "{tail_length} long × {sill_height} high"},
+    {"label": "Dovetail widths", "format": "{tail_neck} at the neck, {tail_head} at the head"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "A full-height dovetail in a sill T",
+      "text": "The branch shoulders meet the flat side of the main sill. The outline of the dovetail is visible on both the top and the underside.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "An open socket, with no shelf",
+      "text": "The socket widens behind its narrow side mouth. Its walls run straight from the top face to the underside, matching the full-height head of the tenon.",
+      "caption": "Display explosion · Branch sill lifted and shifted aside"
+    },
+    "section": {
+      "title": "From the narrow neck to the wide head",
+      "text": "The section tilts across the width of the branch to show the flare while spanning the height of the cut. The slope belongs to the section plane, not to the tenon walls.",
+      "caption": "Oblique section · Across the flare from top to underside",
+      "alt": "Hatched oblique section showing the dovetail widening behind the mouth of the full-height socket."
+    },
+    "assembly": {"caption": "Assembly sequence · The main sill stays fixed"}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"branch-sill": [-110, -95, 115]},
+    "aligned": {"branch-sill": [0, 0, 160]},
+    "engaged": {"branch-sill": [0, 0, 55]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align above the socket",
+        "instruction": "Keep the branch level and square to the main sill. Place the wide head directly above the wide end of the socket.",
+        "pose": "aligned"
+      },
+      {
+        "id": "engage",
+        "title": "Drop the tenon straight down",
+        "instruction": "Lower the branch vertically with the neck and head aligned. The wide head cannot pass through the narrow mouth from the side.",
+        "pose": "engaged",
+        "transition": "linear"
+      },
+      {
+        "id": "flush",
+        "title": "Bring the sills flush",
+        "instruction": "Continue down until the top faces and undersides are flush. There is no socket floor to stop the drop.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

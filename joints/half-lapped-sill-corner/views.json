@@ -1,0 +1,11 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {
+      "plane": {"normal": [1, -1, 0]},
+      "offset": "-sill_width / (2 * sqrt(2))",
+      "hatch": true,
+      "save": "Diagonal section through both lap shoulders"
+    }},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

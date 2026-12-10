@@ -1,0 +1,66 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "pitch", "expression": "50 deg", "favorite": true, "comment": "Illustrative equal pitch of both rafters above horizontal. Use an acute angle; the crop must be downhill of the entire overlap."}},
+    {"command": "parameters.add", "params": {"name": "cropped_length", "expression": "380 mm", "favorite": true, "comment": "Length along each upper arris from the square downhill crop to the outer apex. Not a full rafter length. Keep greater than max(lap_run / cos(pitch), 2 * peg_drop * sin(pitch))."}},
+    {"command": "parameters.add", "params": {"name": "rafter_depth", "expression": "100 mm", "favorite": true, "comment": "Depth measured perpendicular to the rafter slope in the XZ elevation."}},
+    {"command": "parameters.add", "params": {"name": "rafter_width", "expression": "75 mm", "favorite": true, "comment": "Width along Y, across the couple."}},
+    {"command": "parameters.add", "params": {"name": "peg_diameter", "expression": "18 mm", "favorite": true, "comment": "Illustrative round wooden peg. The bore must fit entirely inside the overlap; bore_diameter must be less than rafter_depth."}},
+    {"command": "parameters.add", "params": {"name": "peg_projection", "expression": "8 mm", "favorite": true, "comment": "Peg left proud of each outer face."}},
+    {"command": "parameters.add", "params": {"name": "radial_clearance", "expression": "0.25 mm", "comment": "Display clearance per side of the coaxial bore; not a drawbore or a specified working fit."}},
+
+    {"command": "parameters.add", "params": {"name": "half_width", "expression": "rafter_width / 2"}},
+    {"command": "parameters.add", "params": {"name": "lap_run", "expression": "rafter_depth / (2 * sin(pitch))", "comment": "X distance from the apex centreline to either side corner of the diamond where the two slopes cross."}},
+    {"command": "parameters.add", "params": {"name": "peg_drop", "expression": "rafter_depth / (2 * cos(pitch))", "comment": "The overlap centre is this far vertically below the outer apex; the inner apex is twice as far below."}},
+    {"command": "parameters.add", "params": {"name": "crop_x", "expression": "-cropped_length * cos(pitch)"}},
+    {"command": "parameters.add", "params": {"name": "crop_z", "expression": "-cropped_length * sin(pitch)"}},
+    {"command": "parameters.add", "params": {"name": "bore_diameter", "expression": "peg_diameter + 2 * radial_clearance"}},
+    {"command": "parameters.add", "params": {"name": "peg_length", "expression": "rafter_width + 2 * peg_projection"}},
+    {"command": "parameters.add", "params": {"name": "cut_overrun", "expression": "1 mm", "comment": "Extends bore cutter past the outside faces, with no change to the part dimensions."}},
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "offset": "-half_width", "name": "Left rafter blank (X, −Z)"}},
+    {"command": "sketch.line", "params": {"closed": true, "infer": false, "points": [
+      ["crop_x", "-crop_z"],
+      [0, 0],
+      ["lap_run", "peg_drop"],
+      ["crop_x + rafter_depth * sin(pitch)", "-crop_z + rafter_depth * cos(pitch)"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Left blank with tip trimmed to opposite roof slope", "body_name": "left-rafter",
+      "distance": "rafter_width", "operation": "new"
+    }},
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Overlap bounded by the four rafter edges (X, −Z)"}},
+    {"command": "sketch.line", "params": {"closed": true, "infer": false, "points": [
+      [0, 0],
+      ["lap_run", "peg_drop"],
+      [0, "2 * peg_drop"],
+      ["-lap_run", "peg_drop"]
+    ]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Halve the left tip from its +Y face", "distance": "half_width", "operation": "cut",
+      "targets": ["left-rafter"]
+    }},
+    {"command": "solid.pattern.circular", "params": {
+      "name": "Oppose the pitch and reverse the lap face", "bodies": ["left-rafter"], "axis": "Z", "count": 2
+    }},
+    {"command": "body.rename", "params": {"body": "left-rafter (2)", "name": "right-rafter"}},
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "offset": "-half_width - cut_overrun", "name": "Coaxial peg bore (X, −Z)"}},
+    {"command": "sketch.circle.center", "params": {"center": [0, "peg_drop"], "diameter": "bore_diameter"}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Bore through the two laps", "distance": "rafter_width + 2 * cut_overrun", "operation": "cut",
+      "targets": ["left-rafter", "right-rafter"]
+    }},
+    {"command": "solid.cylinder", "params": {
+      "name": "Round wooden peg", "body_name": "peg", "base": [0, "-peg_length / 2", "-peg_drop"],
+      "axis": "Y", "diameter": "peg_diameter", "height": "peg_length", "operation": "new"
+    }},
+
+    {"command": "appearance.assign", "params": {"bodies": ["left-rafter"], "color": "#e6bc89"}},
+    {"command": "appearance.assign", "params": {"bodies": ["right-rafter"], "color": "#b88452"}},
+    {"command": "appearance.assign", "params": {"bodies": ["peg"], "color": "#77472c"}}
+  ]
+}
