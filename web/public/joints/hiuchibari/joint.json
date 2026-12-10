@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "hiuchibari",
+  "title": "Hiuchibari (火打梁)",
+  "family": "Floor framing",
+  "summary": "One end of a horizontal timber angle tie fits a triangular housing in a perimeter beam. This modern squared-stock detail shows the wood cuts and the bore for a steel through-bolt.",
+  "tags": [
+    "Japanese joinery",
+    "Horizontal framing",
+    "Modern timber detail",
+    "Illustrative model"
+  ],
+  "parts": [
+    {
+      "id": "beam",
+      "label": "Perimeter beam",
+      "description": "Receiving timber with a triangular side housing and a cross-bolt bore"
+    },
+    {
+      "id": "tie",
+      "label": "Hiuchibari (angle tie)",
+      "description": "Cropped square-stock diagonal with a two-faced oblique end and matching bore"
+    }
+  ],
+  "dimensions": [
+    {
+      "label": "Illustrative perimeter beam",
+      "value": "520 mm cropped length × 105 mm wide × 180 mm high"
+    },
+    {
+      "label": "Tie stock and crop",
+      "value": "90 mm square × 360 mm from housing mouth to square crop, along the tie axis"
+    },
+    {
+      "label": "Triangular housing",
+      "value": "20 mm maximum penetration into the beam face × 90 mm high"
+    },
+    {
+      "label": "Illustrative through-bore",
+      "value": "13 mm diameter, normal to the beam face"
+    }
+  ],
+  "views": {
+    "assembled": {
+      "title": "One end of a horizontal angle tie",
+      "text": "The tie runs at 45° to the beam in plan. Its angled end bears inside the beam rather than stopping at the face. The fastener is not modeled.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "Two faces on the nose and in its housing",
+      "text": "The tie is lifted clear to show the shallow, asymmetric nose and the matching pocket in the beam’s inside face.",
+      "caption": "Display explosion · Not the insertion direction"
+    },
+    "section": {
+      "title": "The triangular bearing in plan",
+      "text": "The long oblique face and the short return form the triangular end inside the beam. The bore crosses the long face and continues through both timbers.",
+      "caption": "Horizontal section · Through the cross-bolt axis",
+      "alt": "Hatched plan section through the two timbers, showing the shallow triangular tie end nested in the beam and a straight bore crossing the long bearing face."
+    },
+    "assembly": {
+      "caption": "Local wood seating only · Keep the tie level and at its final angle"
+    }
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {
+      "tie": [
+        0.055,
+        0.105,
+        0.125
+      ]
+    },
+    "aligned": {
+      "tie": [
+        0.105,
+        0,
+        0.105
+      ]
+    }
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Orient the tie in plan",
+        "instruction": "Start with the tie level and at 45° to the beam. Present the triangular nose to the opening, with the longer face on the cornerward side.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Slide towards the corner",
+        "instruction": "Keeping the angle and height fixed, slide the tie across its width, towards the beam and towards the corner along the beam. The two oblique faces seat together and the bore lines up.",
+        "pose": "assembled",
+        "transition": "linear"
+      },
+      {
+        "id": "fasten",
+        "title": "Through-bolt the seated end",
+        "instruction": "The modern detail shows a steel hex-head bolt passing from the outside of the beam through the tie, with the nut on the exposed side of the tie. Only the timber bore is shown.",
+        "pose": "assembled"
+      }
+    ]
+  },
+  "woodGrain": {
+    "beam": [
+      1,
+      0,
+      0
+    ],
+    "tie": [
+      -0.70710678,
+      0,
+      0.70710678
+    ]
+  },
+  "model": "joint.glb",
+  "poster": "poster.png",
+  "section": "section.png",
+  "downloads": {
+    "step": "joint.step",
+    "solidcraft": "joint.sc"
+  }
+}

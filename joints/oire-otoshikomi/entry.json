@@ -1,0 +1,56 @@
+{
+  "title": "Flush housed floor joist (ōire otoshikomi)",
+  "family": "Housed joints",
+  "summary": "In this modern Japanese detail (大入れ落し込み), a square-cut joist end drops into a stopped recess in the side of a floor beam. The two top faces finish flush.",
+  "tags": ["Japanese joinery", "Floor framing", "Modern detail", "Illustrative model"],
+  "parts": [
+    {"id": "floor-beam", "label": "Floor beam (yukabari, 床ばり)", "description": "Carries the top-open housing with a flat seat and a stopped back wall", "grainDirection": [1, 0, 0]},
+    {"id": "joist", "label": "Floor joist (neda, 根太)", "description": "Full-section square-cut end; no lap, tenon or dovetail", "grainDirection": [0, -1, 0]}
+  ],
+  "dimensions": [
+    {"label": "Floor beam stock", "format": "{beam_length} long × {beam_width} wide × {beam_height} high"},
+    {"label": "Joist stock", "format": "{joist_length} long × {joist_width} wide × {joist_height} high"},
+    {"label": "Housing", "format": "{joist_width} wide × {joist_height} down from top; {housing_inset} in from beam face"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "Two top faces at one level",
+      "text": "The joist ends inside the beam rather than passing across it. The two top faces share the same plane under the subfloor.",
+      "caption": "Drag to orbit · Scroll or pinch to zoom"
+    },
+    "exploded": {
+      "title": "All of the housing is cut into the beam",
+      "text": "The lifted and offset joist exposes the straight side walls, flat seat and closed back of the recess. The joist end is an unnotched rectangle.",
+      "caption": "Display pose · Not an assembly path"
+    },
+    "section": {
+      "title": "The joist stops inside the beam",
+      "text": "The cut along the centre of the joist shows its full-depth end on the flat seat. Beam wood remains under the seat and behind the end; only the tops are flush.",
+      "caption": "Vertical section along the joist centreline",
+      "alt": "Hatched section showing the square joist end filling the top-open recess, flush tops, and beam wood below and behind the end."
+    },
+    "assembly": {"caption": "Illustrative seating motion · Fasteners and the far support are not shown"}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"joist": [-80, -85, 145]},
+    "aligned": {"joist": [0, 0, 140]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Align the end over the housing",
+        "instruction": "Bring the level joist across the beam at a right angle. Set its end directly over the recess, lined up with its sides and back. Handling the far end is outside this view.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Lower the joist until the tops are flush",
+        "instruction": "Lower the end straight down onto the bearing seat. The modern detail calls for separate skew nailing after seating; the animation shows only the wood.",
+        "pose": "assembled",
+        "transition": "linear"
+      }
+    ]
+  }
+}

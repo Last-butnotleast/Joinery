@@ -1,0 +1,40 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "beam_length", "expression": "420 mm", "comment": "Display length along X; not a beam span."}},
+    {"command": "parameters.add", "params": {"name": "beam_width", "expression": "120 mm", "favorite": true, "comment": "Across the beam, from the receiving side at Y = 0."}},
+    {"command": "parameters.add", "params": {"name": "beam_height", "expression": "180 mm", "favorite": true, "comment": "Must exceed joist_height so there is wood below the seat."}},
+    {"command": "parameters.add", "params": {"name": "joist_width", "expression": "45 mm", "favorite": true, "comment": "Joist and housing width along X; keep smaller than beam_length."}},
+    {"command": "parameters.add", "params": {"name": "joist_height", "expression": "105 mm", "favorite": true, "comment": "Full joist depth; also the vertical depth of the housing below the common top."}},
+    {"command": "parameters.add", "params": {"name": "joist_projection", "expression": "320 mm", "comment": "Display length out from the beam face; not a joist span."}},
+    {"command": "parameters.add", "params": {"name": "housing_inset", "expression": "18 mm", "favorite": true, "comment": "Illustrative horizontal bearing length; keep smaller than beam_width so the cut stops inside the beam."}},
+    {"command": "parameters.add", "params": {"name": "joist_length", "expression": "joist_projection + housing_inset"}},
+    {"command": "parameters.add", "params": {"name": "seat_height", "expression": "beam_height - joist_height", "comment": "Elevation of the bearing surface above the beam bottom."}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Floor beam blank", "body_name": "floor-beam",
+        "length": "beam_length", "width": "beam_width", "height": "beam_height",
+        "corner": ["-beam_length / 2", 0, 0]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Top-open stopped housing", "operation": "cut", "targets": ["floor-beam"],
+        "length": "joist_width", "width": "housing_inset + 1 mm", "height": "joist_height + 1 mm",
+        "corner": ["-joist_width / 2", "-1 mm", "seat_height"]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Plain square-cut joist", "body_name": "joist",
+        "length": "joist_width", "width": "joist_length", "height": "joist_height",
+        "corner": ["-joist_width / 2", "-joist_projection", "seat_height"]
+      }
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["floor-beam"], "color": "#a66e40"}},
+    {"command": "appearance.assign", "params": {"bodies": ["joist"], "color": "#d9ad71"}}
+  ]
+}

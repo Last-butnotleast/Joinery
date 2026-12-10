@@ -1,0 +1,10 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {
+      "plane": {"normal": [0, -0.42, 1]},
+      "offset": "-0.73 * sill_size / sqrt(1 + 0.42 * 0.42)",
+      "save": "Oblique plan through register and wedge"
+    }},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

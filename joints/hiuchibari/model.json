@@ -1,0 +1,71 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "beam_length", "expression": "520 mm", "favorite": true, "comment": "Length of the cropped receiving beam along X. Keep both ends clear of the housing."}},
+    {"command": "parameters.add", "params": {"name": "beam_width", "expression": "105 mm", "favorite": true, "comment": "Beam plan width along +Y from its inside face at Y = 0. Keep greater than the housing depth."}},
+    {"command": "parameters.add", "params": {"name": "beam_height", "expression": "180 mm", "favorite": true, "comment": "Height of the cropped beam. Keep greater than the tie stock so the housing remains closed above and below."}},
+    {"command": "parameters.add", "params": {"name": "tie_stock", "expression": "90 mm", "favorite": true, "comment": "Square timber section specified in the HOWTEC plan. The tie runs at 45 degrees in XY and is centred on Z = 0."}},
+    {"command": "parameters.add", "params": {"name": "tie_stub_length", "expression": "360 mm", "favorite": true, "comment": "Crop length along the tie axis, from the midpoint of the beam opening to the free end. Not a full tie length."}},
+    {"command": "parameters.add", "params": {"name": "housing_depth", "expression": "20 mm", "favorite": true, "comment": "Maximum penetration normal to the beam face. Keep positive and less than short_run for the illustrated cornerward slide."}},
+    {"command": "parameters.add", "params": {"name": "bore_diameter", "expression": "13 mm", "favorite": true, "comment": "Illustrative common bore diameter, not a specified bolt size. Keep the bore inside the tie stock and clear of both triangle tips at Y = 0."}},
+
+    {"command": "parameters.add", "params": {"name": "mouth_span", "expression": "tie_stock * sqrt(2)", "comment": "Projection of the 45-degree tie width on the beam face."}},
+    {"command": "parameters.add", "params": {"name": "long_run", "expression": "3 * mouth_span / 4", "comment": "X-coordinate of the triangle apex, measured from the cornerward end of the opening. The ratio approximates the HOWTEC plan."}},
+    {"command": "parameters.add", "params": {"name": "short_run", "expression": "mouth_span - long_run"}},
+    {"command": "parameters.add", "params": {"name": "stub_run", "expression": "tie_stub_length / sqrt(2) - mouth_span / 4", "comment": "Run of the cornerward stock edge from the housing mouth to the square crop."}},
+    {"command": "parameters.add", "params": {"name": "bore_x", "expression": "mouth_span / 4", "comment": "Bore passes through the long bearing face, near the cornerward end of the opening as in the HOWTEC plan."}},
+    {"command": "parameters.add", "params": {"name": "overrun", "expression": "1 mm", "comment": "Cutter extension outside the wood. Does not change the mating faces or bore."}},
+
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Perimeter beam stock", "body_name": "beam",
+        "length": "beam_length", "width": "beam_width", "height": "beam_height",
+        "corner": ["-beam_length / 2", 0, "-beam_height / 2"]
+      }
+    },
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "-tie_stock / 2", "name": "Triangular side housing (plan)"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["-long_run * overrun / housing_depth", "-overrun"],
+        ["long_run", "housing_depth"],
+        ["mouth_span + short_run * overrun / housing_depth", "-overrun"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {"name": "Cut triangular housing", "operation": "cut", "targets": ["beam"], "distance": "tie_stock"}
+    },
+
+    {"command": "sketch.create", "params": {"plane": "XY", "offset": "-tie_stock / 2", "name": "Tie with oblique end and square crop (plan)"}},
+    {
+      "command": "sketch.line",
+      "params": {"closed": true, "infer": false, "points": [
+        ["-stub_run", "-stub_run"],
+        [0, 0],
+        ["long_run", "housing_depth"],
+        ["mouth_span", 0],
+        ["-stub_run + mouth_span / 2", "-stub_run - mouth_span / 2"]
+      ]}
+    },
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {"name": "Extrude diagonal tie", "body_name": "tie", "operation": "new", "distance": "tie_stock"}
+    },
+
+    {"command": "sketch.create", "params": {"plane": "XZ", "offset": "-mouth_span - overrun", "name": "Cross-bolt bore (X, −Z)"}},
+    {"command": "sketch.circle.center", "params": {"center": ["bore_x", 0], "diameter": "bore_diameter"}},
+    {"command": "sketch.finish", "params": {}},
+    {
+      "command": "solid.extrude",
+      "params": {
+        "name": "Bore through beam and tie", "operation": "cut", "targets": ["beam", "tie"],
+        "distance": "beam_width + mouth_span + 2 * overrun"
+      }
+    },
+    {"command": "appearance.assign", "params": {"bodies": ["beam"], "color": "#b68150"}},
+    {"command": "appearance.assign", "params": {"bodies": ["tie"], "color": "#e6b874"}}
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "title": "Warikusabi sill corner",
+  "family": "Mortise and tenon",
+  "summary": "A square-shouldered corner between two ground sills, with one wedge driven from outside into the split end of a horizontal tenon.",
+  "tags": ["Japanese framing", "Ground sill", "Split wedge"],
+  "parts": [
+    {"id": "mortised-sill", "label": "Mortised sill", "description": "The side face houses the register and broad root; the narrow mortise opens on the outside face.", "grainDirection": [0, -1, 0]},
+    {"id": "tenoned-sill", "label": "Tenoned sill", "description": "The square shoulder has an edge register. The broad horizontal root steps down in width to a blade with one longitudinal kerf.", "grainDirection": [-1, 0, 0]},
+    {"id": "wedge", "label": "Split wedge (warikusabi)", "description": "One wood wedge, tapering across its width, enters the kerf from outside.", "grainDirection": [-1, 0, 0]}
+  ],
+  "dimensions": [
+    {"label": "Square sill stock", "format": "{sill_size} × {sill_size}"},
+    {"label": "Square edge register", "format": "{register_width} wide × {register_width} deep"},
+    {"label": "Broad root depth", "format": "{root_depth} from the main shoulder"},
+    {"label": "Through blade", "format": "{blade_width} wide × {tenon_height} thick"},
+    {"label": "Exposed nose", "format": "{nose_projection} beyond the outside face"},
+    {"label": "Displayed wedge length", "format": "{wedge_length}"}
+  ],
+  "views": {
+    "assembled": {
+      "title": "Two square sills, one outside wedge",
+      "text": "The sills meet at right angles without a miter. On the outside face, look for the blade’s exposed end and the head of the single wedge.",
+      "caption": "Nominal wedged state · The CAD does not model wood deformation."
+    },
+    "exploded": {
+      "title": "The register, broad root and split blade",
+      "text": "The tenoned sill has a stepped shoulder, a full-width root and a narrower blade. The mating sill has a stepped rebate and a mortise that narrows beyond the root housing.",
+      "caption": "Display explosion · The wedge is set aside to show the kerf."
+    },
+    "section": {
+      "title": "The shoulder register and the split blade",
+      "text": "The cut tilts down from the inside edge of the corner so it shows the square shoulder register above the root as well as the split blade. The dark wedge is seated in the open end of the kerf.",
+      "caption": "Oblique plan section · Above the root at the inside edge, through the wedge at the split",
+      "alt": "Hatched oblique plan cut showing the stepped shoulder register, broad root and exposed split blade. One dark wedge tapers inward from the outside, with open kerf remaining beyond its tip."
+    },
+    "assembly": {"caption": "The sill slides straight in. Wedge setting is shown only as a before-and-after change."}
+  },
+  "poses": {
+    "assembled": {},
+    "exploded": {"tenoned-sill": [-185, 0, 36], "wedge": [62, 37, 31]},
+    "aligned": {"tenoned-sill": [-195, 0, 0], "wedge": [85, 0, 0]},
+    "seated": {"wedge": [85, 0, 0]}
+  },
+  "assembly": {
+    "steps": [
+      {
+        "id": "align",
+        "title": "Line up the square sills",
+        "instruction": "Keep the sills level at right angles. Aim the split blade into the narrow part of the mortise and leave the wedge out, on the far side.",
+        "pose": "aligned"
+      },
+      {
+        "id": "seat",
+        "title": "Seat the tenoned sill",
+        "instruction": "Slide the sill along its length. The blade passes through first, then the broad root and shoulder register seat in their housings. The split nose is now accessible on the outside.",
+        "pose": "seated",
+        "transition": "linear"
+      },
+      {
+        "id": "set-wedge",
+        "title": "Set the wedge from outside",
+        "instruction": "In the wood joint the wedge is driven thin end first into the exposed kerf, spreading the split blade across its width. This step jumps to the nominal wedged state; it does not show hammering, spreading or compression.",
+        "pose": "assembled"
+      }
+    ]
+  }
+}

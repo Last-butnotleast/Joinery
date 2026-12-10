@@ -1,46 +1,46 @@
 {
   "commands": [
     {"command": "parameters.add", "params": {"name": "purlin_length", "expression": "330 mm", "favorite": true, "comment": "Display length along Y; keep greater than the way width."}},
-    {"command": "parameters.add", "params": {"name": "purlin_diameter", "expression": "150 mm", "favorite": true, "comment": "Idealized circular section, not a measured profile."}},
-    {"command": "parameters.add", "params": {"name": "rafter_length", "expression": "420 mm", "favorite": true, "comment": "Display length along the slope; keep both ends beyond the purlin."}},
+    {"command": "parameters.add", "params": {"name": "purlin_width", "expression": "120 mm", "favorite": true, "comment": "Horizontal width in the roof run (X, eaves to ridge)."}},
+    {"command": "parameters.add", "params": {"name": "purlin_height", "expression": "120 mm", "favorite": true, "comment": "Vertical height of the squared blank (Z)."}},
+    {"command": "parameters.add", "params": {"name": "rafter_length", "expression": "420 mm", "favorite": true, "comment": "Display length along the slope; keep half_run greater than purlin_width / 2."}},
     {"command": "parameters.add", "params": {"name": "rafter_width", "expression": "45 mm", "favorite": true, "comment": "Illustrative breadth along Y."}},
-    {"command": "parameters.add", "params": {"name": "rafter_depth", "expression": "60 mm", "favorite": true, "comment": "Depth normal to pitch, a rounded metric approximation of the reported two sun."}},
-    {"command": "parameters.add", "params": {"name": "pitch", "expression": "18 deg", "favorite": true, "comment": "Illustrative local pitch rising toward +X; the rafter and the seat share it."}},
-    {"command": "parameters.add", "params": {"name": "seat_depth", "expression": "12 mm", "favorite": true, "comment": "Vertical cut depth at the uncut crown (X = 0), not the maximum depth. Keep it positive and the seat above the purlin axis across the cut."}},
-    {"command": "parameters.add", "params": {"name": "side_gap", "expression": "0.5 mm", "favorite": true, "comment": "Nominal gap at each cheek in the model, not a historic dimension or fabrication tolerance."}},
+    {"command": "parameters.add", "params": {"name": "rafter_depth", "expression": "60 mm", "favorite": true, "comment": "Depth normal to pitch, roughly the two sun reported at Kamigyō."}},
+    {"command": "parameters.add", "params": {"name": "pitch", "expression": "18 deg", "favorite": true, "comment": "Illustrative local pitch rising toward +X; keep between 0 and 90 degrees, exclusive."}},
+    {"command": "parameters.add", "params": {"name": "seat_depth", "expression": "18 mm", "favorite": true, "comment": "Maximum vertical cut depth at the eave-side edge. Keep positive and less than both purlin_height and purlin_width * slope so the cut opens onto the flat top before the ridge-side edge."}},
+    {"command": "parameters.add", "params": {"name": "side_gap", "expression": "0.5 mm", "favorite": true, "comment": "Illustrative nonnegative gap at each cheek, not a fabrication tolerance."}},
 
-    {"command": "parameters.add", "params": {"name": "purlin_radius", "expression": "purlin_diameter / 2"}},
     {"command": "parameters.add", "params": {"name": "way_width", "expression": "rafter_width + 2 * side_gap"}},
-    {"command": "parameters.add", "params": {"name": "seat_z", "expression": "purlin_radius - seat_depth"}},
     {"command": "parameters.add", "params": {"name": "slope", "expression": "tan(pitch)", "unit": ""}},
+    {"command": "parameters.add", "params": {"name": "seat_z", "expression": "purlin_height / 2 - seat_depth + purlin_width / 2 * slope", "comment": "Bearing plane height at X = 0; the plane is seat_depth below the flat top at X = -purlin_width / 2."}},
     {"command": "parameters.add", "params": {"name": "half_run", "expression": "rafter_length / 2 * cos(pitch)"}},
     {"command": "parameters.add", "params": {"name": "half_rise", "expression": "rafter_length / 2 * sin(pitch)"}},
     {"command": "parameters.add", "params": {"name": "depth_x", "expression": "rafter_depth * sin(pitch)"}},
     {"command": "parameters.add", "params": {"name": "depth_z", "expression": "rafter_depth * cos(pitch)"}},
 
     {
-      "command": "solid.cylinder",
+      "command": "solid.box",
       "params": {
-        "name": "Purlin blank", "body_name": "purlin", "operation": "new",
-        "diameter": "purlin_diameter", "height": "purlin_length",
-        "base": [0, "-purlin_length / 2", 0], "axis": "Y"
+        "name": "Squared purlin blank", "body_name": "purlin", "operation": "new",
+        "length": "purlin_width", "width": "purlin_length", "height": "purlin_height",
+        "center": [0, 0, 0]
       }
     },
     {"command": "sketch.create", "params": {"plane": "XZ", "name": "Open cutter above the pitched bearing plane (X, −Z)"}},
     {
       "command": "sketch.line",
       "params": {"closed": true, "infer": false, "points": [
-        ["-purlin_diameter", "-seat_z + purlin_diameter * slope"],
-        ["purlin_diameter", "-seat_z - purlin_diameter * slope"],
-        ["purlin_diameter", "-purlin_diameter * (1 + slope)"],
-        ["-purlin_diameter", "-purlin_diameter * (1 + slope)"]
+        ["-purlin_width", "-seat_z + purlin_width * slope"],
+        ["purlin_width", "-seat_z - purlin_width * slope"],
+        ["purlin_width", "-seat_z - purlin_width * slope - 1 mm"],
+        ["-purlin_width", "-seat_z - purlin_width * slope - 1 mm"]
       ]}
     },
     {"command": "sketch.finish", "params": {}},
     {
       "command": "solid.extrude",
       "params": {
-        "name": "Cut rafter way across the purlin crown", "operation": "cut",
+        "name": "Cut rafter way into eave-side top corner", "operation": "cut",
         "targets": ["purlin"], "direction": "symmetric", "distance": "way_width"
       }
     },

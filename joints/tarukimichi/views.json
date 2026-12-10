@@ -1,6 +1,6 @@
 {
   "commands": [
-    {"command": "inspect.section", "params": {"plane": "XZ", "at": 0, "flip": true, "save": "Centre section along the rafter way"}},
+    {"command": "inspect.section", "params": {"plane": "XZ", "at": 0, "flip": true, "save": "Centre section through the pitched seat and flat top"}},
     {"command": "inspect.section", "params": {"clear": true}}
   ]
 }

@@ -1,0 +1,117 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"name": "sill_size", "expression": "120 mm", "favorite": true, "comment": "Side of both square sill sections."}},
+    {"command": "parameters.add", "params": {"name": "tenoned_run", "expression": "320 mm", "favorite": true, "comment": "Displayed length from the main shoulder to the cutaway end."}},
+    {"command": "parameters.add", "params": {"name": "mortised_run", "expression": "220 mm", "favorite": true, "comment": "Displayed run beyond the inside edge of the crossing sill."}},
+    {"command": "parameters.add", "params": {"name": "end_margin", "expression": "sill_size / 2", "comment": "Squared-off end beyond the far edge of the crossing sill, as in the plan."}},
+    {"command": "parameters.add", "params": {"name": "tenon_height", "expression": "sill_size / 4"}},
+    {"command": "parameters.add", "params": {"name": "blade_width", "expression": "sill_size / 2"}},
+    {"command": "parameters.add", "params": {"name": "root_depth", "expression": "sill_size / 3", "comment": "Depth of the full-width root, from the main shoulder."}},
+    {"command": "parameters.add", "params": {"name": "register_width", "expression": "sill_size * 0.15", "comment": "Width and depth of the full-height square step at the inside edge."}},
+    {"command": "parameters.add", "params": {"name": "nose_projection", "expression": "sill_size / 5", "comment": "Nose beyond the outside face, left exposed for the wedge."}},
+    {"command": "parameters.add", "params": {"name": "nose_x", "expression": "-sill_size - nose_projection"}},
+    {"command": "parameters.add", "params": {"name": "tenon_floor", "expression": "(sill_size - tenon_height) / 2"}},
+    {"command": "parameters.add", "params": {"name": "clearance", "expression": "0.5 mm", "comment": "Display relief around the nominal rigid sill geometry, not a workshop tolerance."}},
+    {"command": "parameters.add", "params": {"name": "outlet_flare", "expression": "sill_size / 40", "comment": "Illustrative relief at the split-side cheek of the exterior outlet."}},
+    {"command": "parameters.add", "params": {"name": "flare_start", "expression": "-2 * sill_size / 3"}},
+    {"command": "parameters.add", "params": {"name": "kerf_depth", "expression": "sill_size * 0.45"}},
+    {"command": "parameters.add", "params": {"name": "kerf_width", "expression": "sill_size / 20", "comment": "Opened display kerf for a rigid wedge, not the initial saw cut."}},
+    {"command": "parameters.add", "params": {"name": "kerf_center", "expression": "blade_width - sill_size / 12", "comment": "Split toward the far edge of the horizontal blade."}},
+    {"command": "parameters.add", "params": {"name": "wedge_length", "expression": "sill_size * 0.36"}},
+    {"command": "parameters.add", "params": {"name": "wedge_tail_x", "expression": "nose_x - sill_size / 30"}},
+    {"command": "parameters.add", "params": {"name": "wedge_height", "expression": "tenon_height - 2 * clearance"}},
+
+    {"command": "solid.box", "params": {
+      "name": "Receiving sill blank", "body_name": "mortised-sill", "operation": "new",
+      "corner": ["-sill_size", "-mortised_run", 0],
+      "length": "sill_size", "width": "mortised_run + sill_size + end_margin", "height": "sill_size"
+    }},
+    {"command": "solid.box", "params": {
+      "name": "House the full-height shoulder register", "operation": "cut", "targets": ["mortised-sill"],
+      "corner": ["-register_width", "-clearance", -1],
+      "length": "register_width + 1 mm", "width": "register_width + 2 * clearance", "height": "sill_size + 2 mm"
+    }},
+    {"command": "sketch.create", "params": {"name": "Stepped mortise in plan", "plane": "XY", "offset": "tenon_floor - clearance"}},
+    {"command": "sketch.line", "params": {
+      "points": [
+        ["-sill_size - 1 mm", "-clearance"],
+        ["sill_size / 10", "-clearance"],
+        ["sill_size / 10", "sill_size + clearance"],
+        ["-root_depth - clearance", "sill_size + clearance"],
+        ["-root_depth - clearance", "blade_width + clearance"],
+        ["flare_start", "blade_width + clearance"],
+        ["-sill_size", "blade_width + clearance + outlet_flare"],
+        ["-sill_size - 1 mm", "blade_width + clearance + outlet_flare"]
+      ],
+      "closed": true
+    }},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Cut root housing and through mortise", "sketch": "Stepped mortise in plan",
+      "operation": "cut", "targets": ["mortised-sill"], "distance": "tenon_height + 2 * clearance"
+    }},
+
+    {"command": "sketch.create", "params": {"name": "Square shoulder and register in plan", "plane": "XY"}},
+    {"command": "sketch.line", "params": {
+      "points": [
+        ["-register_width", 0],
+        ["tenoned_run", 0],
+        ["tenoned_run", "sill_size"],
+        [0, "sill_size"],
+        [0, "register_width"],
+        ["-register_width", "register_width"]
+      ],
+      "closed": true
+    }},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Raise the square-shouldered sill", "body_name": "tenoned-sill", "sketch": "Square shoulder and register in plan",
+      "operation": "new", "distance": "sill_size"
+    }},
+    {"command": "sketch.create", "params": {"name": "Horizontal tenon in plan", "plane": "XY", "offset": "tenon_floor"}},
+    {"command": "sketch.line", "params": {
+      "points": [
+        ["nose_x", 0],
+        ["sill_size / 10", 0],
+        ["sill_size / 10", "sill_size"],
+        ["-root_depth", "sill_size"],
+        ["-root_depth", "blade_width"],
+        ["nose_x", "blade_width"]
+      ],
+      "closed": true
+    }},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Join broad root and narrow blade", "sketch": "Horizontal tenon in plan",
+      "operation": "join", "targets": ["tenoned-sill"], "distance": "tenon_height"
+    }},
+    {"command": "solid.box", "params": {
+      "name": "Open the longitudinal kerf", "operation": "cut", "targets": ["tenoned-sill"],
+      "corner": ["nose_x - 1 mm", "kerf_center - kerf_width / 2", "tenon_floor - 1 mm"],
+      "length": "kerf_depth + 1 mm", "width": "kerf_width", "height": "tenon_height + 2 mm"
+    }},
+
+    {"command": "sketch.create", "params": {"name": "Split wedge taper in plan", "plane": "XY", "offset": "tenon_floor + clearance"}},
+    {"command": "sketch.line", "params": {
+      "points": [
+        ["wedge_tail_x", "kerf_center - kerf_width / 2 + clearance"],
+        ["wedge_tail_x + wedge_length", "kerf_center - kerf_width / 2 + clearance"],
+        ["wedge_tail_x + wedge_length", "kerf_center - kerf_width / 4"],
+        ["wedge_tail_x", "kerf_center + kerf_width / 2 - clearance"]
+      ],
+      "closed": true
+    }},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {
+      "name": "Raise the single split wedge", "body_name": "wedge", "sketch": "Split wedge taper in plan",
+      "operation": "new", "distance": "wedge_height"
+    }},
+    {"command": "solid.move", "params": {
+      "name": "Face the exposed nose toward the catalogue view",
+      "bodies": ["mortised-sill", "tenoned-sill", "wedge"], "axis": [0, 0, 1], "angle": "180 deg"
+    }},
+    {"command": "appearance.assign", "params": {"bodies": ["mortised-sill"], "color": "#a66e40"}},
+    {"command": "appearance.assign", "params": {"bodies": ["tenoned-sill"], "color": "#d9ad71"}},
+    {"command": "appearance.assign", "params": {"bodies": ["wedge"], "color": "#69351f"}}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "commands": [
+    {"command": "inspect.section", "params": {"plane": "XY", "at": 0, "save": "Plan section through triangular housing and cross-bolt bore"}},
+    {"command": "inspect.section", "params": {"clear": true}}
+  ]
+}

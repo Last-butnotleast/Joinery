@@ -1,50 +1,44 @@
 {
   "commands": [
-    {"command": "parameters.add", "params": {"name": "obiki_diameter", "expression": "150 mm", "favorite": true, "comment": "Nominal round stock size, based on approximately 150 mm in Mifune p. 476."}},
-    {"command": "parameters.add", "params": {"name": "neda_diameter", "expression": "90 mm", "favorite": true, "comment": "Nominal round stock diameter, approximately 90 mm in Mifune p. 476."}},
-    {"command": "parameters.add", "params": {"name": "top_difference", "expression": "36 mm", "favorite": true, "comment": "Neda top above the obiki top (Mifune p. 476 and early phase in Fig. 5)."}},
-    {"command": "parameters.add", "params": {"name": "obiki_length", "expression": "380 mm", "favorite": true, "comment": "Illustrative crop along X."}},
-    {"command": "parameters.add", "params": {"name": "neda_length", "expression": "310 mm", "favorite": true, "comment": "Illustrative crop along Y; keep longer than the sleeper stock diameter."}},
-    {"command": "parameters.add", "params": {"name": "obiki_top_trim", "expression": "20 mm", "comment": "Illustrative amount removed from the circular blank to represent the adzed top."}},
-    {"command": "parameters.add", "params": {"name": "neda_top_trim", "expression": "16 mm", "comment": "Illustrative flat above the round underside; keep between zero and the stock radius."}},
+    {"command": "parameters.add", "params": {"name": "obiki_width", "expression": "132 mm", "favorite": true, "comment": "Sleeper breadth along Y. Saitō’s general stock ratio is 1.1 times the post width; the model assumes a 120 mm post."}},
+    {"command": "parameters.add", "params": {"name": "obiki_height", "expression": "156 mm", "favorite": true, "comment": "Sleeper height along Z, 1.3 times the assumed post width."}},
+    {"command": "parameters.add", "params": {"name": "neda_size", "expression": "60 mm", "favorite": true, "comment": "Joist stock, rounded from the nominal 2-sun square option in Saitō’s general stock notes; not an actual dressed size."}},
+    {"command": "parameters.add", "params": {"name": "obiki_length", "expression": "380 mm", "favorite": true, "comment": "Illustrative crop along X; keep longer than the seat opening."}},
+    {"command": "parameters.add", "params": {"name": "neda_length", "expression": "310 mm", "favorite": true, "comment": "Illustrative crop along Y; keep longer than the sleeper breadth."}},
+    {"command": "parameters.add", "params": {"name": "seat_depth", "expression": "15 mm", "favorite": true, "comment": "Illustrative depth of each sleeper seat and the joist’s underside notch. Keep positive and less than both stock heights."}},
+    {"command": "parameters.add", "params": {"name": "ridge_width", "expression": "84 mm", "favorite": true, "comment": "Illustrative width of the intact sleeper top between the edge seats. Keep positive and leave a seat wider than the clearance on each side."}},
+    {"command": "parameters.add", "params": {"name": "side_clearance", "expression": "0.3 mm", "favorite": true, "comment": "CAD-only allowance per side at each pair of vertical shoulders. Use a nonnegative value. No allowance at the horizontal bearing faces."}},
 
-    {"command": "parameters.add", "params": {"name": "obiki_top", "expression": "obiki_diameter - obiki_top_trim"}},
-    {"command": "parameters.add", "params": {"name": "obiki_top_half", "expression": "sqrt(obiki_top_trim * (obiki_diameter - obiki_top_trim))"}},
-    {"command": "parameters.add", "params": {"name": "neda_radius", "expression": "neda_diameter / 2"}},
-    {"command": "parameters.add", "params": {"name": "neda_top", "expression": "obiki_top + top_difference"}},
-    {"command": "parameters.add", "params": {"name": "neda_axis_z", "expression": "neda_top - neda_radius + neda_top_trim", "comment": "Keep above the sleeper top so the seat is open to vertical placement."}},
-    {"command": "parameters.add", "params": {"name": "neda_bottom", "expression": "neda_axis_z - neda_radius", "comment": "Keep below the sleeper top and above its bottom."}},
-    {"command": "parameters.add", "params": {"name": "neda_top_half", "expression": "sqrt(neda_top_trim * (neda_diameter - neda_top_trim))"}},
-    {"command": "parameters.add", "params": {"name": "seat_depth", "expression": "obiki_top - neda_bottom"}},
+    {"command": "parameters.add", "params": {"name": "seat_floor", "expression": "obiki_height - seat_depth"}},
+    {"command": "parameters.add", "params": {"name": "seat_width", "expression": "(obiki_width - ridge_width) / 2"}},
+    {"command": "parameters.add", "params": {"name": "seat_opening", "expression": "neda_size + 2 * side_clearance"}},
+    {"command": "parameters.add", "params": {"name": "notch_width", "expression": "ridge_width + 2 * side_clearance"}},
+    {"command": "parameters.add", "params": {"name": "overcut", "expression": "1 mm", "comment": "Boolean cutter extension outside the blanks only; not a clearance between members."}},
 
-    {"command": "sketch.create", "params": {"plane": "YZ", "name": "Sleeper section with adzed top"}},
-    {"command": "sketch.arc.three_point", "params": {
-      "start": ["-obiki_top_half", "obiki_top"], "through": "origin", "end": ["obiki_top_half", "obiki_top"]
+    {"command": "solid.box", "params": {
+      "name": "Rectangular sleeper blank", "body_name": "obiki",
+      "length": "obiki_length", "width": "obiki_width", "height": "obiki_height",
+      "corner": ["-obiki_length / 2", "-obiki_width / 2", 0]
     }},
-    {"command": "sketch.line", "params": {"points": ["a1.end", "a1.start"], "infer": false}},
-    {"command": "sketch.finish", "params": {}},
-    {"command": "solid.extrude", "params": {
-      "name": "Form round sleeper with flat top", "body_name": "obiki",
-      "operation": "new", "direction": "symmetric", "distance": "obiki_length"
+    {"command": "solid.box", "params": {
+      "name": "Cut negative Y sleeper edge seat", "operation": "cut", "targets": ["obiki"],
+      "length": "seat_opening", "width": "seat_width + overcut", "height": "seat_depth + overcut",
+      "corner": ["-seat_opening / 2", "-obiki_width / 2 - overcut", "seat_floor"]
     }},
-
-    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Circular envelope of joist underside (X, −Z)"}},
-    {"command": "sketch.circle.center", "params": {"center": [0, "-neda_axis_z"], "radius": "neda_radius"}},
-    {"command": "sketch.finish", "params": {}},
-    {"command": "solid.extrude", "params": {
-      "name": "Cut open bearing across sleeper top", "operation": "cut", "targets": ["obiki"],
-      "direction": "symmetric", "distance": "obiki_diameter + 2 mm"
+    {"command": "solid.box", "params": {
+      "name": "Cut positive Y sleeper edge seat", "operation": "cut", "targets": ["obiki"],
+      "length": "seat_opening", "width": "seat_width + overcut", "height": "seat_depth + overcut",
+      "corner": ["-seat_opening / 2", "ridge_width / 2", "seat_floor"]
     }},
-
-    {"command": "sketch.create", "params": {"plane": "XZ", "name": "Joist section, rounded below a flat top (X, −Z)"}},
-    {"command": "sketch.arc.three_point", "params": {
-      "start": ["-neda_top_half", "-neda_top"], "through": [0, "-neda_bottom"], "end": ["neda_top_half", "-neda_top"]
+    {"command": "solid.box", "params": {
+      "name": "Square joist blank in bearing position", "body_name": "neda",
+      "length": "neda_size", "width": "neda_length", "height": "neda_size",
+      "corner": ["-neda_size / 2", "-neda_length / 2", "seat_floor"]
     }},
-    {"command": "sketch.line", "params": {"points": ["a1.end", "a1.start"], "infer": false}},
-    {"command": "sketch.finish", "params": {}},
-    {"command": "solid.extrude", "params": {
-      "name": "Form the continuous joist", "body_name": "neda",
-      "operation": "new", "direction": "symmetric", "distance": "neda_length"
+    {"command": "solid.box", "params": {
+      "name": "Cut transverse notch across joist underside", "operation": "cut", "targets": ["neda"],
+      "length": "neda_size + 2 * overcut", "width": "notch_width", "height": "seat_depth + overcut",
+      "corner": ["-neda_size / 2 - overcut", "-notch_width / 2", "seat_floor - overcut"]
     }},
     {"command": "appearance.assign", "params": {"bodies": ["obiki"], "color": "#ae784a"}},
     {"command": "appearance.assign", "params": {"bodies": ["neda"], "color": "#e0b685"}}

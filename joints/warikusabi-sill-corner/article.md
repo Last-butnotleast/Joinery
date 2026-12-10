@@ -1,0 +1,19 @@
+## A square corner with an outside wedge
+
+A *dodai* (土台) is a ground sill: a horizontal timber at the base of a timber frame. Figure 28 of Saitō Heijirō’s *Nihon kaoku kōzō* shows two such sills meeting at right angles. The arriving sill has a **square shoulder**, with a narrow edge step that registers in a matching rebate. A broad, shallow root projects at mid-height and narrows in plan to a horizontal *konehozo* (小根ほぞ). The receiving sill has a housing for the broad root and a narrow mortise that opens through its outside face. There is no diagonal miter: the mitered Fig. 30 in the same book is a different corner.
+
+In the plan, **one wedge** enters the exposed end of the blade. The perspective shows the kerf running back from the tip along the tenon. The wedge tapers across the blade’s width in plan, not up and down. In §4 Saitō calls for a *mechigai* register (目違ひ入れ) and a *konehozo* and says to tighten it with a split wedge **from the outside face** (外面より割楔にて締め堅む). The sills can therefore be seated before the wedge is driven. In the wood joint, driving the *warikusabi* (割楔) spreads the split end against the mortise cheeks. This is not the blind version described under *warikusabi* in JAANUS, where the wedges are started before the tenon goes in and become inaccessible.
+
+Hayashi’s Hida workshop documents a modern sill corner it calls *eriwa konehozo* (襟輪小根ほぞ) and identifies the split wedging. JAANUS uses *eriwa* (襟輪) for the collar and its matching housing, including forms combined with a haunched tenon. The workshop example supports the joint family; the model follows Saitō’s Fig. 28, not the details of that building.
+
+## What the model shows
+
+The drawing gives the blade about half the sill width and a quarter of its height. The metric stock, member lengths, register and wedge details, mortise relief and clearances are illustrative, not dimensions surveyed from a building. The model isolates the two sill cuts and wedge; it leaves out the corner-post detail indicated in the plan.
+
+The oblique section passes through the register above the root, then slopes down across the width of the blade to reveal the wedge. The kerf is drawn already open so the wedge and the remaining slot are visible; the blade’s outside dimensions stay nominal and the mortise outlet has a small relief on the split side. The seated wedge marks where the locking action happens; the CAD does not show the actual spread or interference that holds the joint. Only the rigid sill approach is animated. The final step jumps to the nominal wedged pose rather than simulating hammer blows, compression or deformation. The model is not a cutting specification or evidence of physical fit or structural strength.
+
+## References
+
+- Saitō Heijirō (斎藤兵次郎), *Nihon kaoku kōzō* (日本家屋構造), Shinyūdō, 1904: [Fig. 28, plate scan 17](https://dl.ndl.go.jp/pid/846327/1/17), *dodai sumi hozosashi* (土台隅枘差), and [§4, text scan 18, p. 13](https://dl.ndl.go.jp/pid/846328/1/18), National Diet Library. The plate shows the sill cuts and one wedge in plan; the text specifies outside wedging. [Fig. 30, plate scan 18](https://dl.ndl.go.jp/pid/846327/1/18) is the mitered comparison.
+- JAANUS: [*dodai* (土台)](https://aisf.or.jp/~jaanus/deta/d/dodai.htm), [*konehozo* (小根ほぞ)](https://projects.mcah.columbia.edu/jaanus/record/konehozo), [*mechigaitsugi* (目違継)](https://projects.mcah.columbia.edu/jaanus/record/mechigaitsugi) for *mechigaiire*, [*eriwa* (襟輪)](https://projects.mcah.columbia.edu/jaanus/record/eriwa), and [*warikusabi* (割楔)](https://projects.mcah.columbia.edu/jaanus/record/warikusabi) for the contrasting blind form.
+- Hayashi Kenchiku, [*3間飛ばし複合梁車庫建て方*](https://www.hayashikenchiku.jp/2023/04/23/3%E9%96%93%E9%A3%9B%E3%81%B0%E3%81%97%E8%A4%87%E5%90%88%E6%A2%81%E8%BB%8A%E5%BA%AB%E5%BB%BA%E3%81%A6%E6%96%B9/), 23 April 2023: a modern Hida workshop example.

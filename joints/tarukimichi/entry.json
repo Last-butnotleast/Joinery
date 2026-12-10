@@ -1,17 +1,17 @@
 {
   "title": "Tarukimichi (垂木道)",
   "family": "Roof framing",
-  "summary": "A common rafter rests at roof pitch in an open seat cut across the crown of a purlin. This model isolates the bearing detail from a Kyoto machiya roof repair.",
-  "tags": ["Kyoto machiya", "Rafter bearing", "Illustrative model"],
+  "summary": "An unnotched common rafter rests at roof pitch in an open seat cut into the eave-side top corner of a squared purlin. This square-stock teaching model is not a reconstruction of the Kyoto repair.",
+  "tags": ["Rafter bearing", "Square stock", "Teaching model"],
   "parts": [
-    {"id": "purlin", "label": "Purlin (moya)", "description": "Horizontal receiving timber with an open, sloping rafter way", "grainDirection": [0, 1, 0]},
-    {"id": "rafter", "label": "Common rafter (taruki)", "description": "Unnotched, pitched timber bearing in the way", "grainDirection": [0.9510565, 0, 0.309017]}
+    {"id": "purlin", "label": "Purlin (moya)", "description": "Squared horizontal timber with a pitched seat open to the top and the eave-side face", "grainDirection": [0, 1, 0]},
+    {"id": "rafter", "label": "Common rafter (taruki)", "description": "Straight rectangular timber whose unnotched underside bears in the way", "grainDirection": [0.9510565, 0, 0.309017]}
   ],
   "dimensions": [
-    {"label": "Illustrative local pitch", "format": "{pitch}"},
-    {"label": "Idealized purlin", "format": "{purlin_diameter} diameter × {purlin_length} long"},
+    {"label": "Illustrative roof pitch", "format": "{pitch}"},
+    {"label": "Illustrative purlin", "format": "{purlin_width} wide × {purlin_height} high × {purlin_length} long"},
     {"label": "Illustrative rafter", "format": "{rafter_width} wide × {rafter_depth} deep × {rafter_length} long"},
-    {"label": "Illustrative way", "format": "{way_width} wide × {seat_depth} deep at the uncut crown"}
+    {"label": "Illustrative way", "format": "{way_width} wide × {seat_depth} vertically deep at the eave-side face"}
   ],
   "views": {
     "assembled": {
@@ -21,14 +21,14 @@
     },
     "exploded": {
       "title": "The open rafter way",
-      "text": "Lifting the rafter aside exposes the sloping floor and two cheeks cut into the purlin crown.",
+      "text": "Lifting the rafter aside exposes the sloping floor and two cheeks cut into the purlin’s eave-side top corner.",
       "caption": "Exploded pose · Lifted and offset to expose the cut"
     },
     "section": {
-      "title": "Through the rafter and its seat",
-      "text": "The cut follows the rafter centreline. Its straight underside meets the sloping floor cut below the purlin’s uncut crown.",
+      "title": "The pitched seat below the flat top",
+      "text": "Along the rafter centreline, the bearing floor starts below the flat top at the eave-side face and rises to meet the top before the ridge-side face.",
       "caption": "Centre section · XZ plane at Y = 0",
-      "alt": "Section along the sloping rafter, showing its unnotched underside bearing on an inclined cut in the rounded purlin."
+      "alt": "Section along the rafter, showing its plain underside on a pitched cut that removes the eave-side top corner of a rectangular purlin."
     },
     "assembly": {"caption": "Illustrative seating motion · Keep the rafter at pitch"}
   },
@@ -48,7 +48,7 @@
       {
         "id": "seat",
         "title": "Lower onto the seat",
-        "instruction": "Keep the pitch fixed and lower the rafter straight down until its underside bears on the sloping floor. No fastening is shown.",
+        "instruction": "Keep the pitch fixed and lower the rafter straight down until its plain underside bears on the pitched floor. No fastening is shown.",
         "pose": "assembled",
         "transition": "linear"
       }
